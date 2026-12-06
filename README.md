@@ -1,6 +1,6 @@
 # SWE Personal Website
 
-A KBTU coursework website in Kazakh, Russian and English. The course assessor is the primary reader. They should be able to find each required profile item, try the private section and follow the evidence behind the submitted release.
+A KBTU coursework website in Kazakh, Russian and English. The course assessor is the primary reader. They should be able to find every required item on the student’s public profile, sign in to see their own profile and private profiles shared with them, and trace the submitted release to its evidence.
 
 [Requirements and scope](docs/requirements.md) · [Agile backlog](https://linear.app/islamkhanx/project/swe-personal-website-1be25c688f77) · [Repository instructions](AGENTS.md)
 
@@ -16,4 +16,4 @@ The course brief is attached to the Linear project as `pasted.md`. Its requireme
 
 ## Review and handoff
 
-Follow a requirement ID to its story and acceptance criterion, then to the design, GitHub change and test result. At launch, the course submission includes the report, source link, AI evidence PDF and demo text file. Use the private submission channel for any required demo credentials. This GitHub repository is public.
+Follow a requirement ID to its story and acceptance criterion, then to the design, GitHub change and test result. At launch, the course submission includes the report, source link, AI evidence PDF and demo text file. The demo explains how the assessor signs in with the supported provider and tests a share. Use the private submission channel for any dedicated test credentials required by the course. This GitHub repository is public.
