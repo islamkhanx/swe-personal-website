@@ -1,0 +1,84 @@
+.vi {
+  --bg: #101317; --panel: #161b22; --raised: #1e242b; --ink: #eceef2;
+  --muted: #aeb6c1; --amber: #eeb05e; --line: #343b45; --control: #778190;
+  min-height: 100vh; color: var(--ink); background: var(--bg); color-scheme: dark;
+  font: 16px/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased; overflow-wrap: anywhere;
+}
+.vi *, .vi *::after, .vi *::before { box-sizing: border-box; }
+.vi a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.vi :focus-visible { outline: 3px solid #ffca82; outline-offset: 4px; }
+.vi button, .vi select { font: inherit; color: var(--ink); }
+.vi button, .vi select, .vi a.vi-primary {
+  border-radius: 5px; border: 1px solid var(--control); padding: .6rem .9rem;
+  background: var(--raised); cursor: pointer; min-height: 44px; line-height: 1.35;
+}
+.vi button:hover, .vi select:hover { border-color: var(--ink); }
+.vi button:disabled { opacity: .65; cursor: wait; }
+.vi a.vi-primary, .vi button.vi-primary {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem;
+  background: var(--amber); border-color: var(--amber); color: #15110e;
+  font-weight: 650; text-decoration: none; padding: .72rem 1.1rem;
+}
+.vi .vi-primary:hover { background: #ffc679; }
+.vi h1, .vi h2, .vi h3, .vi p, .vi blockquote { margin: 0; }
+.vi h1 { font-size: clamp(2.4rem, 5.5vw, 4.6rem); letter-spacing: -.055em; line-height: 1.04; font-weight: 625; }
+.vi h2 { font-size: 1.22rem; font-weight: 620; line-height: 1.35; letter-spacing: -.02em; }
+.vi h3, .vi label { font-size: .84rem; font-weight: 650; color: var(--muted); }
+.vi .vi-skip { position: absolute; z-index: 10; left: 1rem; top: -8rem; background: var(--ink); color: var(--bg); padding: .7rem; }
+.vi .vi-skip:focus { top: .5rem; }
+.vi-top { background: #11151a; border-bottom: 1px solid var(--line); }
+.vi-top-inner, .vi main { width: min(1136px, 100%); margin: 0 auto; padding-inline: clamp(16px, 4vw, 48px); }
+.vi-top-inner { min-height: 70px; display: flex; align-items: center; flex-wrap: wrap; gap: 1.4rem; }
+.vi-top-inner nav, .vi-langs, .vi-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
+.vi-top-inner nav { margin-left: auto; gap: 1.1rem; }
+.vi-top-inner a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+.vi-top-inner nav a { color: var(--muted); font-size: .89rem; }
+.vi-top-inner nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: .42rem; }
+.vi-brand { font-weight: 650; gap: .7rem; font-size: 1rem; }
+.vi-monogram { display: grid; place-content: center; font: 600 .95rem/1 ui-monospace, monospace; letter-spacing: -.07em; color: var(--amber); width: 31px; height: 31px; border: 1px solid #876d47; border-radius: 5px; }
+.vi-langs { gap: 0; }
+.vi-langs a { padding: .4rem; font: .77rem/1 ui-monospace, monospace; color: var(--muted); }
+.vi-langs a[aria-current="true"] { color: var(--amber); text-decoration: underline; }
+.vi main { padding-block: clamp(38px, 6vw, 76px) 4.5rem; }
+.vi-intro { margin-bottom: 2.35rem; }
+.vi-intro > p { color: var(--muted); font-size: 1.12rem; margin-top: 1rem; max-width: 60ch; }
+.vi-grid { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); align-items: start; gap: clamp(1rem, 3vw, 2.35rem); }
+.vi-panel { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); min-width: 0; }
+.vi-panel-head, .vi-line, .vi-recorder, .vi-padded, .vi-auth { padding: 1.35rem clamp(1rem, 2.7vw, 2rem); }
+.vi-panel-head { background: #1b2027; border-radius: 10px 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.vi-panel-head > span, .vi-history span, .vi-footnote { color: var(--muted); font-size: .82rem; }
+.vi-line, .vi-recorder { border-top: 1px solid var(--line); }
+.vi-line h3 { margin-bottom: .45rem; }
+.vi .vi-question { font-size: clamp(1.15rem, 2vw, 1.46rem); line-height: 1.4; letter-spacing: -.018em; }
+.vi-coach { background: #211f1d; }
+.vi-coach h3, .vi-back { color: var(--amber); }
+.vi-coach blockquote { border-left: 2px solid var(--amber); padding-left: .8rem; color: var(--muted); margin: .6rem 0 1rem; }
+.vi-aside { min-width: 0; border-top: 2px solid var(--amber); padding: 1.2rem .2rem; }
+.vi-aside > p, .vi-recorder > p:not(.vi-state), .vi-note p, .vi-dialogue p { margin: .65rem 0 1.25rem; color: var(--muted); }
+.vi-padded form { display: grid; justify-items: start; gap: .7rem; margin-top: 1.5rem; }
+.vi-padded select { min-width: min(100%, 13rem); }
+.vi-note { margin-top: 1.8rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.vi-heading-row { display: flex; justify-content: space-between; align-items: start; gap: .8rem; }
+.vi .vi-back { display: inline-block; margin-bottom: 1rem; }
+.vi .vi-error { border: 1px solid #d2a370; background: #28221d; border-radius: 6px; padding: .9rem 1rem; margin-block: .6rem 1.4rem; }
+.vi-error button, .vi-auth button { margin-top: .65rem; }
+.vi-state { display: flex; align-items: center; gap: .6rem; font-weight: 650; }
+.vi-state i { display: block; width: 10px; height: 10px; border: 2px solid var(--amber); border-radius: 50%; }
+.vi-state .active { background: var(--amber); }
+.vi-meter { height: 5px; border-radius: 2px; background: #454a4f; margin-top: .7rem; }
+.vi-meter i { display: block; height: 100%; background: var(--amber); }
+.vi-footnote { padding: 1rem 1.6rem; }
+.vi-history, .vi-dialogue { padding: 0; list-style: none; margin: .7rem 0 0; }
+.vi-history li, .vi-dialogue li { border-bottom: 1px solid var(--line); padding: .8rem 0; }
+.vi-history li > * { display: block; }
+.vi-history a { margin-bottom: .3rem; }
+@media (max-width: 720px) {
+  .vi-top-inner { padding-block: .6rem .25rem; gap: .15rem .6rem; }
+  .vi-top-inner nav { width: 100%; order: 3; margin-left: 0; }
+  .vi-langs { margin-left: auto; }
+  .vi-grid { grid-template-columns: minmax(0, 1fr); }
+  .vi-aside { margin-top: .5rem; }
+  .vi-intro { margin-bottom: 1.5rem; }
+  .vi-heading-row { flex-wrap: wrap; margin-bottom: .8rem; }
+}

@@ -21,3 +21,28 @@ The feature can run on its own origin during development. Its standalone entry p
 | Question playback | Authored questions have matching recorded synthetic prompts in kk, ru and en. The text beside the playback control is the accessible alternative. |
 
 Keep the interview language fixed once a session exists. Speech processing uses memory, and PostgreSQL holds text and progress. A disconnect or failed transcription leaves the current turn available to repeat. A competing commit can only advance the current turn once. The public demo, private history and production speech engine have separate verification cases. The [traceability matrix](traceability.md) records the full site's ACs and the voice evidence each contributes.
+
+## Run and integrate
+
+Use Node 22+, Python 3.12, a UTF-8 PostgreSQL database and `psql`. From the repository root:
+
+```sh
+python3.12 -m venv backend/voice_interview/.venv
+. backend/voice_interview/.venv/bin/activate
+python -m pip install -r backend/voice_interview/requirements.txt
+npm ci --prefix frontend/voice-interview
+npm --prefix frontend/voice-interview run build
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f backend/voice_interview/schema.sql
+uvicorn backend.voice_interview.app:app --host 127.0.0.1 --port 8012
+```
+
+Open [the English example](http://127.0.0.1:8012/en/projects/interview), [the Kazakh example](http://127.0.0.1:8012/kk/projects/interview) or [the Russian example](http://127.0.0.1:8012/ru/projects/interview). The public example works without account configuration. The live standalone room uses `DATABASE_URL`, the dedicated PWS application's `CLERK_PUBLISHABLE_KEY` and `CLERK_ISSUER`, and an explicit comma-separated `CLERK_AUTHORIZED_PARTIES` list of browser origins. Configure Google as the only provider in the shared Clerk application. The verifier reads the instance JWKS or an optional pinned PEM public key in `CLERK_JWT_KEY`. No Clerk secret or speech API key is required. The first model load downloads weights unless `VOICE_WHISPER_MODEL` points to a prepared local directory. Provision the model before serving candidates.
+
+| Integration | What to mount |
+| --- | --- |
+| FastAPI | `app.include_router(create_router(dsn, owner_dependency=verified_owner))` from `backend.voice_interview.api`. The dependency returns an immutable, verified account subject. Use one namespace per issuer. Run the schema migration before serving requests. |
+| Vue | Import `VoiceInterview.vue` and `matchVoiceRoute` from `frontend/voice-interview/src`. Supply `route` and `auth`. The reactive `auth.state` has `status` (loading, guest, member or unavailable) and `user` (stable ID or null). Supply `token()`, `signIn()`, `signOut()` and `load()`. |
+| Static assets | Serve `frontend/voice-interview/public/voice-assets/` at `/voice-assets/`; keep versioned question files available to older sessions. The standalone build includes these assets. The feature CSS is scoped to its surface. |
+| Private workspace | Use the authenticated list endpoint for candidate-owned entries. Use `/:locale/app/interviews/:id` for resume/review. History and direct reads use the same verified owner. |
+| Audio and feedback | The browser records 16 kHz mono WAV in memory and stops after a speech pause or manual completion. The backend recognizes speech locally and commits text before acknowledging. Two authored questions have pre-rendered speech in each language. Coaching selects excerpts from each answer and offers a localized next step based on actions, measurements or observations. [Speech assets and credits](assets.md) |
+| Release | The actual Google sign-in, production PostgreSQL and Render deployment belong to the shared release workstream. The decision on 6 December was to keep deployment pending and run this implementation locally. |

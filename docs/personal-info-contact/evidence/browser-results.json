@@ -1,0 +1,245 @@
+[
+  {
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "completed": "2026-12-06T16:13:19.921Z",
+    "viewportMeasurements": {
+      "320": [
+        320
+      ],
+      "768": [
+        768
+      ],
+      "1440": [
+        1440
+      ]
+    },
+    "results": [
+      {
+        "id": "PC-01",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-02",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-03",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-04",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-05",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-06",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-07",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-08",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-09",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-10",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-11",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-12",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-20",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-21",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-23",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-24",
+        "result": "Pass"
+      }
+    ]
+  },
+  {
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:141.0) Gecko/20100101 Firefox/141.0",
+    "completed": "2026-12-06T16:13:27.945Z",
+    "viewportMeasurements": {
+      "320": [
+        320
+      ],
+      "768": [
+        768
+      ],
+      "1440": [
+        1440
+      ]
+    },
+    "results": [
+      {
+        "id": "PC-01",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-02",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-03",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-04",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-05",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-06",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-07",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-08",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-09",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-10",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-11",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-12",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-20",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-21",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-23",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-24",
+        "result": "Pass"
+      }
+    ]
+  },
+  {
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15",
+    "completed": "2026-12-06T16:13:33.302Z",
+    "viewportMeasurements": {
+      "320": [
+        320
+      ],
+      "768": [
+        768
+      ],
+      "1440": [
+        1440
+      ]
+    },
+    "results": [
+      {
+        "id": "PC-01",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-02",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-03",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-04",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-05",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-06",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-07",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-08",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-09",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-10",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-11",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-12",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-20",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-21",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-23",
+        "result": "Pass"
+      },
+      {
+        "id": "PC-24",
+        "result": "Pass"
+      }
+    ]
+  }
+]

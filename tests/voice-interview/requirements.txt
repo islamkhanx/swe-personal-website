@@ -1,0 +1,4 @@
+-r ../../backend/voice_interview/requirements.txt
+pytest==9.2.0
+httpx==0.28.1
+playwright==1.55.0

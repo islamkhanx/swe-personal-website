@@ -201,6 +201,6 @@ The education editorial checks found **12 unique public education IDs, 46 comple
 
 The **T2 documentation package is prepared and authorized for publication**. This does not mark every profile fact, the wider design checkpoint, final coursework compliance or runtime security as complete. The selected-grade coursework conflict is retained from the education decision; it creates no new request for owner publication permission.
 
-These records support **FR-01–08, FR-10; NFR-03–05, NFR-07–08 and NFR-10; US-01/AC-15–16 and US-06/AC-11**, and provide inputs to **TC-08, TC-11, TC-13, TC-14, TC-20, TC-23 and TC-26**. All 26 runtime acceptance checks remain **Planned**. See the [T2 editorial review](evidence/t2-content-review-2026-12-06.md) for the content-only checks on this change.
+These records support **FR-01–08, FR-10; NFR-03–05, NFR-07–08 and NFR-10; US-01/AC-15–16 and US-06/AC-11**, and provide inputs to **TC-08, TC-11, TC-13, TC-14, TC-20, TC-23 and TC-26**. The full hosted acceptance register remains pending; the [local profile matrix](personal-info-contact/traceability.md) records the implemented checks. See the [T2 editorial review](evidence/t2-content-review-2026-12-06.md) for the content-only checks on this change.
 
 Follow-up implementation and release verification remain under [ISL-7](https://linear.app/islamkhanx/issue/ISL-7) and [ISL-13](https://linear.app/islamkhanx/issue/ISL-13). The next factual corrections should update the same content/source IDs rather than restart the inventory.

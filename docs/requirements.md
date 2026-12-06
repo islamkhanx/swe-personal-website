@@ -1,5 +1,7 @@
 # Requirements and release scope
 
+ISL-11 implements the [video generation workstream](video-generation/README.md). Its [local traceability matrix](video-generation/traceability.md) covers all 19 existing criteria and records the scope of each result.
+
 ISL-12 is the first implementation workstream. The [voice interview contract](voice-interview/README.md) assigns separate frontend, backend and verification paths for parallel development. The [traceability matrix](voice-interview/traceability.md) tracks all 19 acceptance criteria.
 
 **Owner interview, 6 December 2026 · Static work-first profile; structured product-interface redesign; profile excluded from MCP**
@@ -50,9 +52,9 @@ The [inventory](content-inventory.md) and [privacy assessment](privacy-and-ethic
 
 The owner supplied **“VP, Ironman, father”** as public future goals and then instructed **“it is not so sensitive so push”**. [Profile copy](content/profile-overview.md) and [structured profile content](../content/profile/overview.json) provide an introduction from existing facts, a physics-focused school description, training-camp participation and those three aspirations. VP is a future role; Ironman is a future finish; fatherhood is a personal goal. The school’s exact name/city and the IELTS/olympiad figures were unclear in the transcribed account and are not invented. This fulfills supplied portions of existing FR-01–03 and FR-05 without changing their IDs.
 
-[Project copy and fictional examples](content/projects.md) provide text for the two accepted services in kk/ru/en; integration remains planned, and the examples are labelled illustrative. [The visitor privacy notice](content/privacy-notice.md) is a development-state draft for FR-06, with retention, actual provider settings and contact gaps recorded for implementation. No privacy behavior is presented as verified.
+[Project copy and fictional examples](content/projects.md) provide text for the two accepted services in kk/ru/en; integration remains planned, and the examples are labelled illustrative. [The visitor privacy notice](content/privacy-notice.md) is a development-state draft for FR-06, with retention and provider settings awaiting launch review. The public contact flow is covered by the local ISL-13 tests.
 
-The [site-wide inventory](content-inventory.md), [asset/license register](content/assets-and-licenses.md) and [risk assessment](privacy-and-ethics.md) now provide all four T2 documentation areas. Publication is authorized. Additional interests, an exact public contact destination and protected-profile facts remain missing; final language review and hosted checks remain separate. [D-22](design.md#accepted-direction-and-current-status) records this content decision. The content-only checks are in the [T2 review](evidence/t2-content-review-2026-12-06.md).
+The [site-wide inventory](content-inventory.md), [asset/license register](content/assets-and-licenses.md) and [risk assessment](privacy-and-ethics.md) now provide all four T2 documentation areas. Publication is authorized. The owner selected running, swimming and GitHub contact for ISL-13, and chose to keep both protected fields empty. Final language review and hosted checks remain open. [D-22](design.md#accepted-direction-and-current-status) records this content decision. The content-only checks are in the [T2 review](evidence/t2-content-review-2026-12-06.md).
 
 ## First-release boundaries
 
@@ -216,7 +218,7 @@ The single static owner profile, its exclusion from MCP, the long-page structure
 | Decision | Why it matters | Where it will be resolved |
 | --- | --- | --- |
 | Which exact additional background and future-plan facts require sign-in | The categories are selected. Approve the actual fixed content for its audience and keep required public coursework summaries available to everyone. | Content inventory |
-| Which remaining public contact destination, biographical facts, assets and samples may be used | Work and KBTU education facts are supplied. Previous high school, interests, extracurricular activities, future plans, contact, final assets and exact translation review remain open. | Requirements and content inventory |
+| Which biographical details and final assets remain open | The public school description, training camps, running, swimming, future goals and GitHub contact are selected. Exact school name/city, final service assets and owner translation review remain open. | Requirements and content inventory |
 | How the selected grade disclosure is treated in the course assessment | The owner authorized the selected GPA history and anecdote; the original brief excludes grades. No teacher waiver is recorded. Preserve the unresolved conflict until actual assessment guidance or a content revision resolves it. | Course review and TC-11 |
 | Which side-project operations MCP exposes | Clerk OAuth and Google sign-in are selected. The exact service tool catalogue, write capabilities and delegated permissions remain to be defined; the profile is excluded. | Design Q&A |
 | Which final imagery, content and service controls to use | The work-first opening, large project modules and revised product-interface direction are selected. Approve actual imagery/copy, refine the current mockup and specify meaningful storyboard/interview controls. | Styled design review, content inventory and service Q&A |

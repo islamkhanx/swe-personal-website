@@ -51,4 +51,4 @@ On a Mac that prevents child browsers from launching, the same public build also
 backend/personal_info_contact/.venv/bin/python -m uvicorn host:app --app-dir tests/personal-info-contact/browser --host 127.0.0.1 --port 8432
 ```
 
-PC-22 is reserved for the deployed release. Set `PROFILE_DEPLOY_URL` to its HTTPS origin and `PROFILE_EXPECT_REVISION` to the full Render Git SHA, then run `npm --prefix tests/personal-info-contact run test:hosted`. No deployment was requested for this iteration.
+PC-22 is reserved for the deployed release. Set `PROFILE_DEPLOY_URL` to its HTTPS origin and `PROFILE_EXPECT_REVISION` to the full Render Git SHA, then run `npm --prefix tests/personal-info-contact run test:hosted`. The owner deferred deployment for this iteration.

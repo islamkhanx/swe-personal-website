@@ -1,21 +1,23 @@
-# Design and content evidence index
+# Design, content and implementation evidence index
 
 The [first voice implementation prompt and output](../voice-interview/implementation-evidence.md) and [acceptance matrix](../voice-interview/traceability.md) extend the design history into implementation.
 
-**Captured: 6 December 2026 · Asia/Almaty · Design task ISL-7**
+The [video generation dialogue](design-dialogue-2026-12-06.md#video-generation-dialogue) records the request, local-only testing decision, implementation handoff and publication request. The [iteration record](design-iterations-2026-12-06.md#video-generation-iteration) links the tests-first commit, working interface and retry correction to their results.
 
-The owner gave positive feedback after the graphite visual redesign (EX-09), then repeated the same archival instruction after the work/education content publication (EX-20):
+**6 December 2026 · Asia/Almaty · ISL-7 and ISL-11**
+
+The owner gave the following archival instruction after the graphite redesign (EX-09), the work/education publication (EX-20) and the local storyboard implementation (VG-EX-04).
 
 > Nice push also dialogue and iteration in this conversation to respective evidence docs
 
-These are distinct feedback messages about their respective stages and explicit instructions to publish the corresponding conversation evidence. The later content publication also has a separate, destination-specific permission record, SRC-EDU-07. Neither feedback message establishes teacher approval or demonstrates a working application.
+Each occurrence refers to the work delivered in that conversation. The education publication permission is recorded separately in SRC-EDU-07. The storyboard's working output and test evidence are linked below.
 
 After the design feedback, the owner corrected the iteration audit in [EX-10](design-dialogue-2026-12-06.md#ex-10), before the later T2 content passes: the general website concept and the later focused personal website are two completed iterations. The earlier blanket Pending status has been replaced.
 
 ## Evidence and baseline
 
-- [Design and content dialogue · 6 December 2026](design-dialogue-2026-12-06.md): twenty curated exchanges, preserving available owner wording and identifying assistant excerpts or summaries. [EX-11–EX-20](design-dialogue-2026-12-06.md#t2-content-dialogue) cover the work/education conversation.
-- [Design and content iterations · 6 December 2026](design-iterations-2026-12-06.md): the two owner-confirmed project iterations, three visual stages and subsequent T2 work/education refinements, with artifact links and actual review findings.
+- The [dialogue record](design-dialogue-2026-12-06.md) includes twenty design and content exchanges and four entries from video generation. [Work and education](design-dialogue-2026-12-06.md#t2-content-dialogue) · [Video generation](design-dialogue-2026-12-06.md#video-generation-dialogue)
+- The [iteration record](design-iterations-2026-12-06.md) traces the two owner-confirmed project iterations, three visual stages, two T2 content passes and the storyboard implementation refinements.
 - [Requirements interview](../requirements-interview.md): decisions and later corrections.
 - [Design specification](../design.md): current scope, architecture and page structure.
 - [Visual system](../visual-system.md): current interface treatment and design rules.
@@ -44,12 +46,12 @@ These are authored-content refinements of the selected website direction. They d
 
 | Required record | Status |
 | --- | --- |
-| Design and content dialogue | Twenty curated exchanges captured, including the T1 audit correction and T2 work/education decisions; available owner wording and questions are distinguished from assistant excerpts and summaries. |
+| Design, content and implementation dialogue | EX-01–EX-20 cover design and content. VG-EX-01–04 preserve the video generation conversation and the owner's decision to defer deployment. |
 | Full chat / six complete AI responses | This record is not a full chat export or the final PDF containing six complete AI responses; that submission evidence remains pending. |
-| First implementation prompt and first usable application output | Pending implementation; design mockups do not satisfy these records. |
-| Code review: three accepted, one corrected and one rejected AI suggestion | Pending actual code review. Design-choice dispositions are not substitutes. |
-| Acceptance and quality tests | All 26 tests remain **Planned**. |
-| Actual manual test results and teacher feedback | Pending; owner design feedback is recorded separately above. |
+| First implementation prompt and first usable feature output | The storyboard record includes the exact prompt, the tests-first commit and a screenshot of the running Vue demo. [Implementation record](../video-generation/implementation-evidence.md) |
+| Code review dispositions required by the course | The [storyboard review](../video-generation/implementation-evidence.md#implementation-review) records specific corrections. The full set of dispositions required for the submission remains pending. |
+| Acceptance and quality tests | The [feature matrix](../video-generation/traceability.md) maps all 19 criteria to site procedures and local results. The [JUnit report](../video-generation/local-test-results.xml) records 50 passes, two runner failures and five skips across two suites. Hosted verification is pending. |
+| Manual testing and teacher feedback | A [native Safari check](../video-generation/traceability.md#storyboard-case-register) passed locally. Independent participant testing and teacher checkpoint feedback are pending. |
 | Iteration completion | **Two completed product/requirements/design iterations, confirmed by the owner:** general website concept → focused personal website with services/current design. [Change record](design-iterations-2026-12-06.md#two-completed-project-iterations). Teacher checkpoint evidence remains separate. |
 | T2 content refinement | CI-01 and CI-02 preserve the work and education content passes, their corrections, actual editorial checks, publication approval and immutable commits. Remaining content, exact translation review and the coursework grade-disclosure conflict remain open. |
 | Render release | Pending deployment and verification. |
@@ -60,3 +62,7 @@ These are authored-content refinements of the selected website direction. They d
 ## T2 content review
 
 [6 December 2026 content review](t2-content-review-2026-12-06.md) records the site-wide inventory, source/rights reconciliation, school/goals update, fictional project examples and privacy/ethics coverage. It distinguishes editorial checks and publication authorization from final personal inputs and runtime acceptance.
+
+## Personal profile and contact implementation
+
+[Owner decisions, exact first prompt, capture descriptions and executed checks](../personal-info-contact/evidence.md) · [Requirements-to-test matrix](../personal-info-contact/traceability.md) · [Public/private implementation contract](../personal-info-contact/README.md)
