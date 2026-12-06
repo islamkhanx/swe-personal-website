@@ -1,6 +1,6 @@
 # Requirements and release scope
 
-**Owner interview, 6 December 2026 · Single static owner profile; profile excluded from MCP**
+**Owner interview, 6 December 2026 · Single static owner profile; work-first layout selected; profile excluded from MCP**
 
 My website introduces me through the things I build. Alongside my portfolio, visitors will be able to plan a video from notes or practice an interview aloud. Both tools will support Kazakh, Russian and English.
 
@@ -18,7 +18,7 @@ My website introduces me through the things I build. Alongside my portfolio, vis
 
 ## Latest design answers
 
-The owner selected **more detailed background and future plans** as the additional information unlocked after sign-in, and **one longer profile page with separate project and tool pages**. The public profile retains the mandatory coursework topics and a concise public account of future plans. Exact protected facts and copy still require approval.
+The owner selected **more detailed background and future plans** as the additional information unlocked after sign-in, and **one longer profile page with separate project and tool pages**. The public profile retains the mandatory coursework topics and a concise public account of future plans. The owner selected **B: a brief introduction with projects higher**, on desktop and mobile; detailed background follows the project showcase. Exact protected facts and copy still require approval.
 
 The owner clarified: “1.st profile doesn’t need mcp, 2nd profile is single and static, it is my profile”. The profile is fixed authored content, with no runtime editor, CMS or profile MCP tools/resources. Fixed protected sections are served through authenticated HTTP after sign-in. The accepted live storyboard and interview workflows remain in scope; MCP is for side-project services only. [Design Q-16](design.md#qa-record-and-next-decisions) is resolved.
 
@@ -107,7 +107,7 @@ These IDs cover the course requirements and the owner’s choices for the person
 
 | ID | Requirement | Observable check |
 | --- | --- | --- |
-| FR-01 | Present the owner’s profile as one longer home page, with section navigation, a language selector and separate project/tool pages. | A portfolio visitor can identify whose site this is, navigate the profile sections and open a separate project/demo page. See AC-01 and AC-15. |
+| FR-01 | Present one longer owner-profile page with a brief introduction followed by selected projects before detailed background, with section navigation, a language selector and separate project/tool pages. | On desktop and mobile, a portfolio visitor can identify whose site this is, reach the selected projects before detailed background, navigate the profile sections and open a separate project/demo page. See AC-01 and AC-15. |
 | FR-02 | Present KBTU, the major, previous high school and selected completed subjects or learning portfolio. | A portfolio visitor can find the owner’s education and read accurate descriptions of selected subjects. |
 | FR-03 | Present interests, achievements and extracurricular activities. | A portfolio visitor can find an approved example or description for each topic. |
 | FR-04 | Present projects or evidence of skills, with safe links where the owner approves them. | A portfolio visitor can identify a skill and the project that demonstrates it. |
@@ -176,14 +176,14 @@ The [design draft and decision queue](design.md) records the resulting architect
 
 ## Open decisions
 
-The single static owner profile, its exclusion from MCP, the long-page structure and the protected-content categories are settled. Next compare the two profile wireframe options. Exact facts/copy and the detailed service interactions remain open.
+The single static owner profile, its exclusion from MCP, the long-page structure and the protected-content categories are settled. The owner selected the work-first wireframe (B): brief introduction, then projects. Visual styling, exact facts/copy and the detailed service interactions remain open.
 
 | Decision | Why it matters | Where it will be resolved |
 | --- | --- | --- |
 | Which exact additional background and future-plan facts require sign-in | The categories are selected. Approve the actual fixed content for its audience and keep required public coursework summaries available to everyone. | Content inventory |
 | Which public contact destination, biographical facts, assets and samples may be used | The owner supplies or approves actual content for its intended audience and all three languages. | Requirements and content inventory |
 | Which side-project operations MCP exposes | Clerk OAuth and Google sign-in are selected. The exact service tool catalogue, write capabilities and delegated permissions remain to be defined; the profile is excluded. | Design Q&A |
-| Which opening hierarchy, visual direction and service controls to use | The single long profile structure is selected. Compare its two desktop/mobile wireframes, then specify styling and meaningful storyboard/interview controls. | Design Q&A |
+| Which visual styling and service controls to use | The long profile and work-first opening (B) are selected. Specify the visual treatment and meaningful storyboard/interview controls. | Design Q&A |
 | How the selected stack is deployed and connects to the existing services | PostgreSQL-only application storage/queues, Clerk, static Vue and FastAPI/FastMCP are selected. Service adapters, worker arrangement, browser origin, hosting plans and monthly cost need a concrete design. | Design review |
 
 ## Two-iteration backlog

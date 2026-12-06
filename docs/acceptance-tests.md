@@ -12,7 +12,7 @@ A portfolio visitor starts at home to learn about the owner, explore the work or
 
 | Test | Requirement | Story and criterion | Check on the hosted site | Result |
 | --- | --- | --- | --- | --- |
-| TC-15 | FR-01, FR-02, FR-03, FR-04, FR-05, FR-10 | US-01 / AC-15 | Start on the single long profile page in a fresh browser. Navigate its sections to find the owner’s public background, interests and future-plans summary. Choose a project and identify the skill it demonstrates. These paths open without an account. | Planned |
+| TC-15 | FR-01, FR-02, FR-03, FR-04, FR-05, FR-10 | US-01 / AC-15 | Start on the single long profile page in a fresh browser. On desktop and mobile, verify a brief introduction followed by the selected projects before detailed background. Navigate its sections to find the owner’s public background, interests and future-plans summary. Choose a project and identify the skill it demonstrates. These paths open without an account. | Planned |
 | TC-01 | FR-01, FR-16, NFR-03 | US-01 / AC-01 | Open both project demos from home without signing in. Each shows a sample input and the corresponding result. A recording has captions or a text walkthrough. | Planned |
 | TC-16 | FR-06, FR-07, FR-08, NFR-04 | US-01 / AC-16 | In each language, follow the public contact route and read the privacy statement. Verify the owner-approved destination. If a form is selected, use controlled test data. | Planned |
 | TC-02 | FR-09, FR-16, NFR-05 | US-01 / AC-02 | From each public demo, try the live action while signed out. The site offers Google-only sign-in through the PWS Clerk application and starts no job or interview. A direct service request without valid authentication also leaves the operation unstarted. | Planned |

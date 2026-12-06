@@ -107,13 +107,23 @@ Record one fixed, authored profile belonging to the owner. There is no profile C
 
 The previously selected additional background and future-plan sections remain fixed content delivered through authenticated HTTP after Clerk/Google sign-in. Static authoring does not put protected text in the public bundle or repository. The clarification does not cancel the accepted editable-storyboard or voice-interview workflows. Their exact interaction controls and service MCP catalogue remain design choices.
 
-Two editable desktop/mobile profile wireframe options—introduction first and work first—are prepared for the next visual choice. All personal facts are placeholders; producing a layout does not approve content or record teacher design feedback.
+Two editable desktop/mobile profile wireframe options—introduction first and work first—were prepared for the next visual choice, resolved in section 9. All personal facts are placeholders; producing a layout does not approve content or record teacher design feedback.
+
+### 9. Work-first profile opening
+
+| Question | Owner answer |
+| --- | --- |
+| Which opening layout should we develop for your profile? | “B · Brief introduction, projects higher” |
+
+Use option B on desktop and mobile: a concise introduction followed directly by the selected project showcase, with education/background and the remaining profile sections below. On mobile, stack the project cards before the detailed background. Retain A as an unselected design alternative and B as the selected editable wireframe. Record D-16 and resolve the opening-hierarchy part of Q-09.
+
+This approves the page hierarchy. Visual styling, actual content, detailed service interactions and teacher design review remain open.
 
 ## Handoff and open decisions
 
 The current baseline contains 19 functional requirements, 10 non-functional requirements and eight stories. Each of the 19 acceptance criteria maps to a planned test. Seven additional quality checks bring the register to 26. AC-17 / TC-24 covers a lost storyboard acknowledgment and retry, including recovery of stalled PostgreSQL-backed jobs. AC-18 / TC-25 covers an interrupted interview and reconnect. AC-19 / TC-26 covers Clerk/Google connection of an external MCP client, service API/MCP permission equivalence and the absence of profile tools/resources. The website tests and teacher checkpoints await execution and review.
 
-The protected categories are more detailed background and future plans; the structure is one longer profile page with separate project and tool pages. The owner confirmed that the profile is single, static and outside MCP; Q-16 is resolved and no profile-editor decision remains. The next visual choice compares the introduction-first and work-first wireframes. Still open are the exact additional owner-profile content, approved contact destination, facts, assets and demo samples; the side-project MCP tool catalogue and write capabilities; service integration; storyboard and interview controls; styling and deployment details. The provider is Clerk with Google only. Reader-profile and sharing decisions are superseded rather than pending. The application storage and queue baseline is PostgreSQL alone, with Valkey only an accepted fallback if required. The coursework privacy and publication boundaries apply to both demos and release evidence.
+The protected categories are more detailed background and future plans; the structure is one longer profile page with separate project and tool pages. The owner confirmed that the profile is single, static and outside MCP; Q-16 is resolved and no profile-editor decision remains. The owner selected B, the work-first wireframe, with a brief introduction and projects higher on the page. The next visual choice concerns styling. Still open are the exact additional owner-profile content, approved contact destination, facts, assets and demo samples; the side-project MCP tool catalogue and write capabilities; service integration; storyboard and interview controls; styling and deployment details. The provider is Clerk with Google only. Reader-profile and sharing decisions are superseded rather than pending. The application storage and queue baseline is PostgreSQL alone, with Valkey only an accepted fallback if required. The coursework privacy and publication boundaries apply to both demos and release evidence.
 
 The project plan has two iterations and five checkpoints covering requirements, design, prototype, quality and launch. The requirements document carries the risks, exclusions and mandatory coursework deliverables. Linear tracks scope (ISL-5), requirements (ISL-6), design (ISL-7), integration (ISL-8), QA (ISL-9), release (ISL-10), storyboard (ISL-11), interview (ISL-12) and public portfolio (ISL-13).
 

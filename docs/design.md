@@ -1,6 +1,6 @@
 # Website design and decision Q&A
 
-**6 December 2026 · ISL-7 · Single static owner profile; profile excluded from MCP; two layout options for review**
+**6 December 2026 · ISL-7 · Work-first profile layout selected; visual styling remains open**
 
 [Requirements](requirements.md) · [Acceptance tests](acceptance-tests.md) · [Decision history](requirements-interview.md) · [Design task](https://linear.app/islamkhanx/issue/ISL-7)
 
@@ -29,6 +29,7 @@ The owner prefers **PostgreSQL alone if it can cover state and queues**, and acc
 | D-13 | One longer profile page, with separate project and tool pages. | Accepted |
 | D-14 | Sign-in unlocks more detailed background and future plans. | Accepted categories; exact content remains to be approved |
 | D-15 | MCP serves side-project services only; the profile is not exposed through MCP tools or resources. | Accepted scope; exact service tool catalogue remains open |
+| D-16 | Use option B: a brief introduction with the selected projects higher on the profile page. | Accepted by the owner; applies to desktop and mobile |
 
 **Scope clarification Q-16 resolved.** The owner clarified: “1.st profile doesn’t need mcp, 2nd profile is single and static, it is my profile”. This selects one fixed owner profile and excludes profile read, edit, publication and visibility operations from MCP. It does not cancel the previously accepted live storyboard and interview workflows. Exact service MCP operations remain an open design choice.
 
@@ -265,14 +266,26 @@ The owner chose one longer profile page. Do not create a separate About page. Us
 
 ### Profile layout options
 
-Two editable low-fidelity options are ready for review. Each contains a desktop and mobile arrangement of the same single owner profile, with placeholders instead of personal facts. These are design alternatives, not approved final styling or implemented screens.
+**Selected: B · Work first.** The owner answered “B · Brief introduction, projects higher”. Use this opening hierarchy on desktop and mobile. Both editable wireframes remain available as design evidence; A is the unselected alternative. The selection approves the layout direction, not placeholder copy, final styling, implementation or teacher design feedback.
 
 | Option | Opening and order | Trade-off | Editable source and preview |
 | --- | --- | --- | --- |
-| A · Introduction first | A personal introduction leads, followed by selected work and background; the long page continues through the required public topics, future plans and contact. | Recommended for the primary portfolio audience: establishes who built the work before visitors explore it. Projects remain one navigation action away. | [SVG](wireframes/profile-intro-first.svg) · [PNG](wireframes/profile-intro-first.png) |
-| B · Work first | A compact identity block leads directly into the project showcase; background and the other profile sections follow. | Makes project discovery faster while giving the personal introduction less initial space. | [SVG](wireframes/profile-work-first.svg) · [PNG](wireframes/profile-work-first.png) |
+| A · Introduction first — unselected | A personal introduction leads, followed by selected work and background; the long page continues through the required public topics, future plans and contact. | Gives the introduction more space and places the project showcase farther down. Retained as an explored alternative. | [SVG](wireframes/profile-intro-first.svg) · [PNG](wireframes/profile-intro-first.png) |
+| B · Work first — selected | A compact identity block leads directly into the project showcase; background and the other profile sections follow. | Prioritizes project discovery while retaining a concise personal introduction and the complete long profile. | [SVG](wireframes/profile-work-first.svg) · [PNG](wireframes/profile-work-first.png) |
 
-Both preserve separate project/tool pages, Google-only sign-in, language selection and fixed additional background/future-plan sections revealed after sign-in. They contain no profile-editing controls. Any signed-in content shown in a design state is sample text only.
+The selected page order is:
+
+1. Header with owner identity, project/tool navigation, language selection and Google sign-in.
+2. Brief introduction: name and one concise statement.
+3. Selected projects: the Video Presentation Generator and Interview Platform, each linking to its project page and live-tool entry.
+4. Education and public background.
+5. Interests, achievements and activities.
+6. Public future-plans summary and the entry to additional background/plans after sign-in.
+7. Contact route and privacy/footer information.
+
+On mobile, the two project cards stack directly below the brief introduction; detailed background follows them. Keep the project context/demo path usable without sign-in and require Google sign-in when a visitor starts a live tool. Preserve the selected section when changing language or returning from sign-in.
+
+Both wireframes preserve separate project/tool pages and fixed additional background/future-plan sections. They contain no profile-editing controls. Any signed-in content shown in a design state is sample text only.
 
 Other service wireframes remain to be produced. Include empty, loading, invalid-input, denied-access, microphone-waiting/denied, listening, transcribing, speaking, disconnect/resume and failed-generation states.
 
@@ -288,7 +301,7 @@ Other service wireframes remain to be produced. Include empty, loading, invalid-
 | Q-06 · Exact MCP operations | Open for side-project services only; profile tools and resources are excluded |
 | Q-07 · Editable storyboard scene fields | Exact fields remain open under the accepted editable-storyboard requirement; Q-16 clarified the fixed profile, not scene controls |
 | Q-08 · Interview preparation and interaction | Open |
-| Q-09 · Visual direction and navigation | Two editable desktop/mobile profile options drafted; opening hierarchy awaits owner choice |
+| Q-09 · Visual direction and navigation | Opening hierarchy resolved: B, brief introduction with projects higher, on desktop and mobile. Visual styling remains open |
 | Q-10 · Exact public/protected facts, assets and contact destination | Protected categories selected: more detailed background and future plans. Exact content and public contact/assets remain open |
 | Q-11 · Existing engine contracts and deployment readiness | Inspect before selecting adapters |
 | Q-12 · Deployment arrangement and concrete monthly cost | Open; PostgreSQL-only topology selected |
@@ -297,7 +310,7 @@ Other service wireframes remain to be produced. Include empty, loading, invalid-
 | Q-15 · How the owner updates content | Retired as a product question: fixed authored content, no runtime profile editor or CMS |
 | Q-16 · Target of “Nothing only my profile read” | Resolved: one static owner profile; no profile MCP interface |
 
-Next compare the introduction-first and work-first wireframes. Profile ownership, static authoring, the absence of profile MCP, additional-content categories and the long-page structure are settled. Exact facts/assets still require approval for their audience; selecting a category does not approve publishing personal material from conversation history.
+Next choose the visual styling for the selected work-first layout. The opening hierarchy, profile ownership, static authoring, the absence of profile MCP, additional-content categories and the long-page structure are settled. Exact facts/assets still require approval for their audience; selecting a category does not approve publishing personal material from conversation history.
 
 Then resolve styling, storyboard/interview interaction details, side-project MCP operations, engine integration and priced deployment. No answer is inferred from silence.
 
