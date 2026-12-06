@@ -1,6 +1,6 @@
 # Website design and decision Q&A
 
-**6 December 2026 · ISL-7 · Work-first profile, warm off-white background and large visual project panels selected**
+**6 December 2026 · ISL-7 · Palantir/Bloomberg-inspired interface direction with Linear-like restraint; work-first profile retained**
 
 [Requirements](requirements.md) · [Acceptance tests](acceptance-tests.md) · [Decision history](requirements-interview.md) · [Design task](https://linear.app/islamkhanx/issue/ISL-7)
 
@@ -30,8 +30,10 @@ The owner prefers **PostgreSQL alone if it can cover state and queues**, and acc
 | D-14 | Sign-in unlocks more detailed background and future plans. | Accepted categories; exact content remains to be approved |
 | D-15 | MCP serves side-project services only; the profile is not exposed through MCP tools or resources. | Accepted scope; exact service tool catalogue remains open |
 | D-16 | Use option B: a brief introduction with the selected projects higher on the profile page. | Accepted by the owner; applies to desktop and mobile |
-| D-17 | Warm off-white is the background direction for the first styled version. | Accepted by the owner; no theme-switching feature implied |
-| D-18 | Present the two featured projects as large visual panels with prominent imagery and minimal text. | Accepted by the owner; supersedes the proposed product-preview card treatment |
+| D-17 | Warm off-white was the background direction for the first styled version. | Superseded by the owner's redesign request in D-19; retained in decision history |
+| D-18 | Present the two featured projects as large visual panels with prominent imagery and minimal text. | Retained; D-19 replaces decorative illustrations with structured interface concepts |
+| D-19 | Redesign the UI using Palantir/Bloomberg product-interface cues and Linear's restraint. | User-directed replacement of the warm illustrated treatment; graphite/amber is the concrete design interpretation |
+| D-20 | Primary navigation is Profile / Projects / Contact. Each project has View project and Open app; remove the separate Tools navigation label. | Applied in the requested redo following the project-versus-tool clarification |
 
 **Scope clarification Q-16 resolved.** The owner clarified: “1.st profile doesn’t need mcp, 2nd profile is single and static, it is my profile”. This selects one fixed owner profile and excludes profile read, edit, publication and visibility operations from MCP. It does not cancel the previously accepted live storyboard and interview workflows. Exact service MCP operations remain an open design choice.
 
@@ -268,7 +270,7 @@ The owner chose one longer profile page. Do not create a separate About page. Us
 
 ### Profile layout options
 
-**Selected: B · Work first.** The owner answered “B · Brief introduction, projects higher”. Use this opening hierarchy on desktop and mobile. Both editable wireframes remain available as design evidence; A is the unselected alternative. The selection approves the layout direction. The later decisions in the styled-profile section select the warm off-white background and large visual panel treatment; placeholder copy, final imagery, implementation and teacher design feedback are not approved by these choices.
+**Selected: B · Work first.** The owner answered “B · Brief introduction, projects higher”. Use this opening hierarchy on desktop and mobile. Both editable wireframes remain available as design evidence; A is the unselected alternative. The selection approves the layout direction. The latest styled-profile direction replaces the warm treatment with a more structured product-interface design. Large project modules and the brief introduction remain. Placeholder copy, final imagery, implementation and teacher design feedback are not approved by these choices.
 
 | Option | Opening and order | Trade-off | Editable source and preview |
 | --- | --- | --- | --- |
@@ -277,15 +279,15 @@ The owner chose one longer profile page. Do not create a separate About page. Us
 
 The selected page order is:
 
-1. Header with owner identity, project/tool navigation, language selection and Google sign-in.
+1. Header with owner identity, Profile / Projects / Contact navigation, language selection and Google sign-in.
 2. Brief introduction: name and one concise statement.
-3. Selected projects: two large visual panels for the Video Presentation Generator and Interview Platform, each linking to its project page and live-tool entry.
+3. Selected projects: two large interface-preview modules for the Video Presentation Generator and Interview Platform. View project opens the public explanation/demo; Open app starts the authenticated workflow.
 4. Education and public background.
 5. Interests, achievements and activities.
 6. Public future-plans summary and the entry to additional background/plans after sign-in.
 7. Contact route and privacy/footer information.
 
-On desktop and mobile, the two large visual project panels follow the brief introduction; detailed background follows both projects. The styled draft uses broad stacked panels on desktop and a fitted single-column treatment on mobile. Keep the project context/demo path usable without sign-in and require Google sign-in when a visitor starts a live tool. Preserve the selected section when changing language or returning from sign-in.
+On desktop and mobile, the two large visual project panels follow the brief introduction; detailed background follows both projects. The revised draft uses aligned graphite interface modules, quieter section navigation and a reflowed single-column treatment on mobile. Keep the project context/demo path usable without sign-in and require Google sign-in when a visitor starts a live tool. Preserve the selected section when changing language or returning from sign-in.
 
 Both wireframes preserve separate project/tool pages and fixed additional background/future-plan sections. They contain no profile-editing controls. Any signed-in content shown in a design state is sample text only.
 
@@ -293,27 +295,27 @@ Other service wireframes remain to be produced. Include empty, loading, invalid-
 
 ### Styled profile direction
 
-The owner selected **“Warm off-white — recommended”** and **“Large visual panels — prominent imagery, minimal text”**. Apply these decisions to the work-first layout. The background and panel treatment are settled; exact colour tokens, type scale and illustration composition below are design choices expressed in this first draft.
+The owner requested: **“Redo please. The ui must look like palantir / Bloomberg and be as tasteful as linear”**. This supersedes the warm off-white/olive treatment. Keep the work-first opening and prominent projects, and rebuild the presentation around structured product interfaces, clear hierarchy and restrained colour.
 
-The [styled desktop/mobile mockup](wireframes/profile-work-first-styled.png) and its [editable SVG source](wireframes/profile-work-first-styled.svg) show the proposed result. The earlier A/B files remain low-fidelity design history. Sample profile text and artwork labelled **Concept preview** are placeholders, not approved biography, actual product screenshots or proof of implemented features.
+The current [desktop/mobile redesign](wireframes/profile-work-first-terminal.png) and [editable SVG](wireframes/profile-work-first-terminal.svg) show the concrete interpretation. The [visual system](visual-system.md) defines palette, typography, navigation, panel structure and design QA. The previous [warm mockup](wireframes/profile-work-first-styled.png) is retained as a superseded exploration.
 
-| Element | Proposed treatment | Purpose |
-| --- | --- | --- |
-| Page | Warm off-white `#F6F2EA` | Calm base behind colourful project imagery |
-| Primary text | Dark ink `#222521` | Clear headings, titles and body copy |
-| Secondary text | Muted `#62655E` | Readable supporting copy |
-| Actions | Muted olive `#435641`, white label | A restrained accent for the main action and keyboard focus |
-| Separators | `#DAD6CE` | Decorative separation; not the sole control boundary or focus indicator |
-| Typography | Clear sans-serif with a system fallback; final font must render Kazakh, Russian and English | Consistent legibility across languages |
-| Project artwork | Two broad, individually visible panels with generous image area | Makes both projects the primary visual feature |
+| Reference | Design interpretation for this website |
+| --- | --- |
+| [Palantir navigation](https://www.palantir.com/docs/foundry/getting-started/orientation-and-nav) | Stable destinations and coherent working surfaces; a quiet section index supports the long profile |
+| [Bloomberg Terminal](https://professional.bloomberg.com/products/bloomberg-terminal/) | Compact information hierarchy, aligned panes and an economical use of accent colour |
+| [Linear's interface refresh](https://linear.app/now/behind-the-latest-design-refresh) | Predictable controls, reduced emphasis on navigation, fewer competing icons and subtle structural separation |
 
-Each panel contains the project title, at most a short purpose statement, a project/detail link and the live-tool entry. Detailed descriptions belong on the separate project page. Put titles and controls on a solid surface outside the artwork; do not bake essential text or actions into images. The concept uses a storyboard/timeline composition for the video tool and a dialogue/waveform composition for interview practice, without fabricated performance metrics or personal data.
+These are design inferences from the references, not a copied interface or an affiliation claim. The new mockup uses independently drawn native interface concepts rather than third-party screenshots.
 
-On narrow screens, preserve the subject with a deliberate crop or simplified composition and move all essential copy below the visual. Do not shrink an entire desktop product screen until its text is unreadable. Both projects stay in ordinary page flow before detailed background; no carousel, autoplay or hover-only discovery is required by this choice. Any later motion remains optional and must respect reduced-motion preferences.
+Primary navigation becomes **Profile / Projects / Contact**. The project image/title and **View project** lead to the public project page and demo. **Open app** leads to the live service and offers Clerk/Google sign-in when required. There is no separate Tools menu; the existing project pages and application routes remain distinct destinations.
 
-Palette calculation for solid colours gives 13.88:1 for primary text/page, 5.31:1 for secondary text/page, 7.94:1 for white/action and 7.11:1 for accent/page. The decorative border/page ratio is only 1.30:1. These calculations validate the proposed pairs; actual focus, image crops, translated content and rendered controls still need implementation checks. They are not a completed accessibility audit.
+Use graphite surfaces `#0C0E11`, `#11151B` and `#171C24`, near-white text `#ECEEF2`, muted text `#A2A9B4`, and restrained amber `#EEA547`. Amber-filled buttons use dark `#0C0E11` labels. Hairlines `#2B313B` are decorative structure, not the only control boundary or focus treatment. Content uses readable sans-serif type; monospace is limited to short labels and meaningful structured metadata.
 
-Keep the existing three-language navigation, Google-only sign-in, fixed protected sections and separate project/tool pages. Nothing in these styling decisions changes the service permissions or introduces profile editing.
+The storyboard preview shows scenes, selected-scene content and its preview; it must not imply a full video editor or export workflow. The interview preview shows sample dialogue, voice representation and qualitative feedback. Both are explicitly labelled **Interface concept**. No fabricated live state, user counts, performance scores or financial data are introduced to make the page appear active.
+
+Keep the title, short purpose statement and both project actions as readable text. On mobile, reflow or simplify the interface preview instead of shrinking a full desktop screen. Both projects stay in normal page flow before detailed background. Preserve three-language navigation, Google-only sign-in and the fixed protected content boundary.
+
+The proposed palette calculates at 14.72–16.64:1 for primary text on the three surfaces, 7.22–8.16:1 for secondary text, and 9.30:1 for dark text on amber. Near-white on amber is only 1.79:1 and is not used for button labels. The quiet border has only 1.31–1.48:1 contrast and is not an essential control outline. These are design calculations; runtime accessibility and interaction tests remain planned.
 
 ## Q&A record and next decisions
 
@@ -327,7 +329,7 @@ Keep the existing three-language navigation, Google-only sign-in, fixed protecte
 | Q-06 · Exact MCP operations | Open for side-project services only; profile tools and resources are excluded |
 | Q-07 · Editable storyboard scene fields | Exact fields remain open under the accepted editable-storyboard requirement; Q-16 clarified the fixed profile, not scene controls |
 | Q-08 · Interview preparation and interaction | Open |
-| Q-09 · Visual direction and navigation | Resolved direction: work-first B, warm off-white background and large visual project panels. Review/refine the styled draft and approve final content/assets |
+| Q-09 · Visual direction and navigation | Revised by the owner: Palantir/Bloomberg interface cues with Linear-like restraint. Graphite interface modules replace the warm illustrated draft; Profile / Projects / Contact and Open app resolve the navigation ambiguity |
 | Q-10 · Exact public/protected facts, assets and contact destination | Protected categories selected: more detailed background and future plans. Exact content and public contact/assets remain open |
 | Q-11 · Existing engine contracts and deployment readiness | Inspect before selecting adapters |
 | Q-12 · Deployment arrangement and concrete monthly cost | Open; PostgreSQL-only topology selected |
@@ -336,7 +338,7 @@ Keep the existing three-language navigation, Google-only sign-in, fixed protecte
 | Q-15 · How the owner updates content | Retired as a product question: fixed authored content, no runtime profile editor or CMS |
 | Q-16 · Target of “Nothing only my profile read” | Resolved: one static owner profile; no profile MCP interface |
 
-The work-first layout, warm off-white background and large visual project panels are selected. The styled draft now makes those choices reviewable. Next approve the actual profile content and project imagery, and design the remaining project/tool screens. Profile ownership, static authoring, the absence of profile MCP, additional-content categories and the long-page structure are settled. Exact facts/assets still require approval for their audience; selecting a category does not approve publishing personal material from conversation history.
+The work-first layout and large project modules remain selected. The latest redesign replaces the warm illustrated treatment with structured graphite interfaces, restrained amber and simplified navigation. Next approve the actual profile content and project imagery, and design the remaining project/tool screens. Profile ownership, static authoring, the absence of profile MCP, additional-content categories and the long-page structure are settled. Exact facts/assets still require approval for their audience; selecting a category does not approve publishing personal material from conversation history.
 
 Then resolve storyboard/interview interaction details, side-project MCP operations, engine integration and priced deployment. No answer is inferred from silence.
 

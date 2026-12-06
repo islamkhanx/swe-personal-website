@@ -1,0 +1,377 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1760" height="3010" viewBox="0 0 1760 3010" role="img" aria-labelledby="title desc">
+<title id="title">Work-first profile — graphite modular interface concept</title>
+<desc id="desc">Editable desktop and mobile concept of a single static owner profile. Compact identity, quiet section navigation and two large native interface concepts lead the page. Storyboard shows scenes, scene content and preview; interview shows dialogue, voice and qualitative assessment. Public project details and Google-authenticated app entry are distinct. Profile facts are sample content.</desc>
+<style>text{text-rendering:optimizeLegibility} svg{shape-rendering:geometricPrecision}</style>
+<defs><clipPath id="clip-866-372" clipPathUnits="userSpaceOnUse"><rect width="866" height="372" rx="5"/></clipPath><clipPath id="clip-392-366" clipPathUnits="userSpaceOnUse"><rect width="392" height="366" rx="5"/></clipPath>
+<symbol id="storyboard-desktop" viewBox="0 0 866 372"><g clip-path="url(#clip-866-372)">
+<rect x="0" y="0" width="866" height="372" rx="5" fill="#11151B" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="866" height="44" rx="0" fill="#171C24" stroke="none" stroke-width="1" />
+<text x="18" y="28" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="13" font-weight="400" fill="#ECEEF2" >STORYBOARD / SCENE WORKSPACE</text>
+<rect x="694" y="8" width="154" height="28" rx="3" fill="#232B36" stroke="none" stroke-width="1" />
+<text x="771.0" y="26.5" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="12" font-weight="400" fill="#ECEEF2" text-anchor="middle">Interface concept</text>
+<line x1="0" y1="44" x2="866" y2="44" stroke="#2B313B" stroke-width="1" />
+<rect x="0" y="44" width="164" height="328" rx="0" fill="#10141A" stroke="none" stroke-width="1" />
+<line x1="164" y1="44" x2="164" y2="372" stroke="#2B313B" stroke-width="1" />
+<text x="18" y="76" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="14" font-weight="400" fill="#A2A9B4" >SCENES</text>
+<rect x="10" y="94" width="144" height="52" rx="3" fill="#252B34" stroke="none" stroke-width="1" />
+<rect x="10" y="94" width="3" height="52" rx="0" fill="#EEA547" stroke="none" stroke-width="1" />
+<text x="23" y="125" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="12" font-weight="400" fill="#EEA547" >01</text>
+<text x="53" y="125" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="500" fill="#ECEEF2" >Opening</text>
+<text x="23" y="179" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="12" font-weight="400" fill="#A2A9B4" >02</text>
+<text x="53" y="179" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="400" fill="#A2A9B4" >Context</text>
+<text x="23" y="233" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="12" font-weight="400" fill="#A2A9B4" >03</text>
+<text x="53" y="233" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="400" fill="#A2A9B4" >Closing</text>
+<line x1="18" y1="268" x2="146" y2="268" stroke="#2B313B" stroke-width="1" />
+<text x="18" y="299" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="14" font-weight="400" fill="#A2A9B4" >SELECTED SCENE</text>
+<text x="18" y="326" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="500" fill="#ECEEF2" >Opening</text>
+<line x1="434" y1="44" x2="434" y2="372" stroke="#2B313B" stroke-width="1" />
+<text x="184" y="78" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="600" fill="#ECEEF2" >Scene content</text>
+<text x="184" y="114" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="14" font-weight="400" fill="#A2A9B4" >TITLE</text>
+<rect x="184" y="126" width="230" height="42" rx="3" fill="#1C222B" stroke="none" stroke-width="1" />
+<text x="196" y="153" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#ECEEF2" >Opening idea</text>
+<text x="184" y="198" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="14" font-weight="400" fill="#A2A9B4" >NARRATION</text>
+<text x="184" y="231" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#ECEEF2" >Introduce the main</text>
+<text x="184" y="256" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#ECEEF2" >point, then add one</text>
+<text x="184" y="281" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#ECEEF2" >supporting detail.</text>
+<text x="184" y="341" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="12" font-weight="400" fill="#A2A9B4" >Sample scene content</text>
+<text x="454" y="78" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="600" fill="#ECEEF2" >Preview</text>
+<text x="846" y="78" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="12" font-weight="400" fill="#A2A9B4" text-anchor="end">SCENE 01</text>
+<rect x="454" y="99" width="392" height="220" rx="3" fill="#090C10" stroke="#2B313B" stroke-width="1" />
+<rect x="476" y="123" width="3" height="24" rx="0" fill="#EEA547" stroke="none" stroke-width="1" />
+<text x="490" y="140" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="12" font-weight="400" fill="#A2A9B4" >OPENING</text>
+<text x="476" y="192" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="30" font-weight="500" fill="#ECEEF2" >A clear</text>
+<text x="476" y="231" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="30" font-weight="500" fill="#ECEEF2" >opening idea.</text>
+<text x="476" y="274" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Supporting text for the scene.</text>
+<text x="454" y="347" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="12" font-weight="400" fill="#A2A9B4" >CONTENT + PREVIEW</text>
+</g></symbol>
+<symbol id="storyboard-mobile" viewBox="0 0 392 366"><g clip-path="url(#clip-392-366)">
+<rect x="0" y="0" width="392" height="366" rx="5" fill="#11151B" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="392" height="44" rx="0" fill="#171C24" stroke="none" stroke-width="1" />
+<text x="16" y="28" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="13" font-weight="400" fill="#ECEEF2" >STORYBOARD</text>
+<rect x="222" y="8" width="154" height="28" rx="3" fill="#232B36" stroke="none" stroke-width="1" />
+<text x="299.0" y="26.5" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="12" font-weight="400" fill="#ECEEF2" text-anchor="middle">Interface concept</text>
+<line x1="0" y1="44" x2="392" y2="44" stroke="#2B313B" stroke-width="1" />
+<rect x="0" y="44" width="392" height="42" rx="0" fill="#1C222B" stroke="none" stroke-width="1" />
+<rect x="0" y="44" width="3" height="42" rx="0" fill="#EEA547" stroke="none" stroke-width="1" />
+<text x="16" y="71" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="500" fill="#ECEEF2" >Scene 01 / Opening</text>
+<text x="316" y="71" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="12" font-weight="400" fill="#A2A9B4" >02 03</text>
+<rect x="16" y="101" width="360" height="146" rx="3" fill="#090C10" stroke="#2B313B" stroke-width="1" />
+<text x="32" y="128" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="12" font-weight="400" fill="#A2A9B4" >SCENE PREVIEW</text>
+<rect x="32" y="145" width="3" height="21" rx="0" fill="#EEA547" stroke="none" stroke-width="1" />
+<text x="47" y="165" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="23" font-weight="500" fill="#ECEEF2" >A clear opening idea.</text>
+<text x="32" y="201" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Supporting text for the scene.</text>
+<line x1="16" y1="266" x2="376" y2="266" stroke="#2B313B" stroke-width="1" />
+<text x="16" y="292" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="14" font-weight="400" fill="#A2A9B4" >NARRATION</text>
+<text x="16" y="321" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#ECEEF2" >Introduce the main point, then</text>
+<text x="16" y="346" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#ECEEF2" >add one supporting detail.</text>
+</g></symbol>
+<symbol id="interview-desktop" viewBox="0 0 866 372"><g clip-path="url(#clip-866-372)">
+<rect x="0" y="0" width="866" height="372" rx="5" fill="#11151B" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="866" height="44" rx="0" fill="#171C24" stroke="none" stroke-width="1" />
+<text x="18" y="28" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="13" font-weight="400" fill="#ECEEF2" >INTERVIEW / CONVERSATION</text>
+<rect x="694" y="8" width="154" height="28" rx="3" fill="#232B36" stroke="none" stroke-width="1" />
+<text x="771.0" y="26.5" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="12" font-weight="400" fill="#ECEEF2" text-anchor="middle">Interface concept</text>
+<line x1="0" y1="44" x2="866" y2="44" stroke="#2B313B" stroke-width="1" />
+<line x1="478" y1="44" x2="478" y2="326" stroke="#2B313B" stroke-width="1" />
+<text x="18" y="78" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="600" fill="#ECEEF2" >Dialogue</text>
+<text x="18" y="120" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="13" font-weight="400" fill="#EEA547" >Q</text>
+<text x="48" y="120" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="600" fill="#ECEEF2" >Question</text>
+<text x="48" y="150" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >A practice prompt appears here.</text>
+<line x1="48" y1="174" x2="452" y2="174" stroke="#2B313B" stroke-width="1" />
+<text x="18" y="211" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="13" font-weight="400" fill="#A2A9B4" >A</text>
+<text x="48" y="211" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="600" fill="#ECEEF2" >Your answer</text>
+<text x="48" y="243" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >The completed voice answer</text>
+<text x="48" y="269" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >appears here as text.</text>
+<text x="498" y="78" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="600" fill="#ECEEF2" >Voice turn</text>
+<rect x="498" y="96" width="348" height="73" rx="3" fill="#0E1218" stroke="none" stroke-width="1" />
+<line x1="516.0" y1="119.90231124549186" x2="516.0" y2="146.09768875450814" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="523.775" y1="113.8459978947901" x2="523.775" y2="152.15400210520988" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="531.55" y1="111.60998277410219" x2="531.55" y2="154.3900172258978" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="539.325" y1="115.1067318273566" x2="539.325" y2="150.8932681726434" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="547.1" y1="121.68752581646079" x2="547.1" y2="144.31247418353922" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="554.875" y1="126.2298055558119" x2="554.875" y2="139.7701944441881" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="562.65" y1="125.44859679469059" x2="562.65" y2="140.5514032053094" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="570.425" y1="120.56108892674968" x2="570.425" y2="145.43891107325032" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="578.2" y1="115.98100839457365" x2="578.2" y2="150.01899160542635" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="585.975" y1="115.40829057836103" x2="585.975" y2="150.59170942163897" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="593.75" y1="118.93998048421179" x2="593.75" y2="147.0600195157882" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="601.525" y1="123.59250496165438" x2="601.525" y2="142.40749503834562" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="609.3" y1="126.30047190548885" x2="609.3" y2="139.69952809451115" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="617.075" y1="126.36462309824813" x2="617.075" y2="139.63537690175187" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="624.85" y1="125.31231964626038" x2="624.85" y2="140.68768035373964" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="632.625" y1="124.88125106082668" x2="632.625" y2="141.11874893917332" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="640.4" y1="125.44088006148836" x2="640.4" y2="140.55911993851166" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="648.175" y1="126.21965770895694" x2="648.175" y2="139.78034229104307" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="655.95" y1="126.57036554293323" x2="655.95" y2="139.42963445706675" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="663.725" y1="126.5982145220576" x2="663.725" y2="139.40178547794238" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="671.5" y1="126.59180512752336" x2="671.5" y2="139.40819487247663" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="679.275" y1="126.29786679828369" x2="679.275" y2="139.70213320171632" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="687.05" y1="125.20622111591918" x2="687.05" y2="140.7937788840808" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="694.825" y1="123.56502303591483" x2="694.825" y2="142.43497696408517" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="702.6" y1="122.66812319292468" x2="702.6" y2="143.33187680707533" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="710.375" y1="123.62774665080012" x2="710.375" y2="142.37225334919987" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="718.15" y1="125.74797977925229" x2="718.15" y2="140.2520202207477" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="725.925" y1="126.50959918177247" x2="725.925" y2="139.49040081822753" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="733.7" y1="123.75059389250181" x2="733.7" y2="142.2494061074982" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="741.475" y1="118.16327599925559" x2="741.475" y2="147.83672400074443" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="749.25" y1="113.42229614656635" x2="749.25" y2="152.57770385343363" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="757.025" y1="113.29542892709999" x2="757.025" y2="152.70457107290002" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="764.8" y1="118.150218225796" x2="764.8" y2="147.849781774204" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="772.575" y1="124.21472530383166" x2="772.575" y2="141.78527469616836" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="780.35" y1="126.57818921145302" x2="780.35" y2="139.42181078854696" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="788.125" y1="123.37780882160507" x2="788.125" y2="142.62219117839493" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="795.9" y1="117.38039530036954" x2="795.9" y2="148.61960469963046" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="803.675" y1="113.52904926932345" x2="803.675" y2="152.47095073067655" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="811.45" y1="114.74257335660786" x2="811.45" y2="151.25742664339214" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="819.225" y1="119.75312716885271" x2="819.225" y2="146.24687283114727" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="827.0" y1="124.68839738229474" x2="827.0" y2="141.31160261770526" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<text x="498" y="194" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="12" font-weight="400" fill="#A2A9B4" >ILLUSTRATIVE WAVEFORM</text>
+<line x1="498" y1="210" x2="846" y2="210" stroke="#2B313B" stroke-width="1" />
+<text x="498" y="239" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="600" fill="#ECEEF2" >Assessment</text>
+<text x="498" y="269" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Clarity · examples · next focus</text>
+<text x="498" y="298" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Feedback follows the session.</text>
+<rect x="0" y="326" width="866" height="46" rx="0" fill="#151A22" stroke="none" stroke-width="1" />
+<text x="18" y="355" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Dialogue and assessment remain together.</text>
+</g></symbol>
+<symbol id="interview-mobile" viewBox="0 0 392 366"><g clip-path="url(#clip-392-366)">
+<rect x="0" y="0" width="392" height="366" rx="5" fill="#11151B" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="392" height="44" rx="0" fill="#171C24" stroke="none" stroke-width="1" />
+<text x="16" y="28" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="13" font-weight="400" fill="#ECEEF2" >INTERVIEW</text>
+<rect x="222" y="8" width="154" height="28" rx="3" fill="#232B36" stroke="none" stroke-width="1" />
+<text x="299.0" y="26.5" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="12" font-weight="400" fill="#ECEEF2" text-anchor="middle">Interface concept</text>
+<line x1="0" y1="44" x2="392" y2="44" stroke="#2B313B" stroke-width="1" />
+<text x="16" y="77" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="600" fill="#ECEEF2" >Dialogue</text>
+<text x="16" y="110" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="13" font-weight="400" fill="#EEA547" >Q</text>
+<text x="43" y="110" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >A practice prompt appears here.</text>
+<text x="16" y="148" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="13" font-weight="400" fill="#A2A9B4" >A</text>
+<text x="43" y="148" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Your answer appears as text.</text>
+<line x1="16" y1="173" x2="376" y2="173" stroke="#2B313B" stroke-width="1" />
+<text x="16" y="205" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="600" fill="#ECEEF2" >Voice turn</text>
+<line x1="132.0" y1="191.16313855457128" x2="132.0" y2="210.83686144542872" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="139.03125" y1="186.9703062348547" x2="139.03125" y2="215.0296937651453" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="146.0625" y1="185.42229576668615" x2="146.0625" y2="216.57770423331385" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="153.09375" y1="187.84312203432378" x2="153.09375" y2="214.15687796567622" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="160.125" y1="192.39905633447285" x2="160.125" y2="209.60094366552715" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="167.15625" y1="195.543711538639" x2="167.15625" y2="206.456288461361" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="174.1875" y1="195.00287470401656" x2="174.1875" y2="206.99712529598344" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="181.21875" y1="191.6192154108267" x2="181.21875" y2="210.3807845891733" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="188.25" y1="188.44839042701253" x2="188.25" y2="213.55160957298747" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="195.28125" y1="188.05189347732687" x2="195.28125" y2="213.94810652267313" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="202.3125" y1="190.49690956599278" x2="202.3125" y2="211.50309043400722" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="209.34375" y1="193.7178880503761" x2="209.34375" y2="208.2821119496239" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="216.375" y1="195.59263439610766" x2="216.375" y2="206.40736560389234" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="223.40625" y1="195.63704676032563" x2="223.40625" y2="206.36295323967437" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="230.4375" y1="194.90852898587258" x2="230.4375" y2="207.09147101412742" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="237.46875" y1="194.61009688826462" x2="237.46875" y2="207.38990311173538" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="244.5" y1="194.99753235026117" x2="244.5" y2="207.00246764973883" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="251.53125" y1="195.53668610620096" x2="251.53125" y2="206.46331389379904" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="258.5625" y1="195.7794838374153" x2="258.5625" y2="206.2205161625847" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="265.59375" y1="195.79876389988604" x2="265.59375" y2="206.20123610011396" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="272.625" y1="195.79432662674694" x2="272.625" y2="206.20567337325306" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="279.65625" y1="195.59083086035025" x2="279.65625" y2="206.40916913964975" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="286.6875" y1="194.83507615717483" x2="286.6875" y2="207.16492384282517" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="293.71875" y1="193.6988621017872" x2="293.71875" y2="208.3011378982128" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="300.75" y1="193.07793144125554" x2="300.75" y2="208.92206855874446" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="307.78125" y1="193.74228614286162" x2="307.78125" y2="208.25771385713838" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="314.8125" y1="195.21013984717467" x2="314.8125" y2="206.78986015282533" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="321.84375" y1="195.73741481815017" x2="321.84375" y2="206.26258518184983" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="328.875" y1="193.82733423327048" x2="328.875" y2="208.17266576672952" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="335.90625" y1="189.9591910764077" x2="335.90625" y2="212.0408089235923" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="342.9375" y1="186.67697425531517" x2="342.9375" y2="215.32302574468483" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="349.96875" y1="186.58914310337693" x2="349.96875" y2="215.41085689662307" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="357.0" y1="189.95015107939724" x2="357.0" y2="212.04984892060276" stroke="#BCC3CE" stroke-width="2.5" stroke-linecap="round"/>
+<text x="16" y="235" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="12" font-weight="400" fill="#A2A9B4" >ILLUSTRATIVE WAVEFORM</text>
+<line x1="16" y1="255" x2="376" y2="255" stroke="#2B313B" stroke-width="1" />
+<text x="16" y="287" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="600" fill="#ECEEF2" >Assessment</text>
+<text x="16" y="318" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Clarity, examples and next focus.</text>
+<text x="16" y="345" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Feedback follows the session.</text>
+</g></symbol>
+</defs>
+<rect x="0" y="0" width="1760" height="3010" rx="0" fill="#07090C" stroke="none" stroke-width="1" />
+<text x="40" y="54" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="28" font-weight="500" fill="#ECEEF2" >Work first / Graphite system</text>
+<text x="40" y="86" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Design concept · sample content · interface compositions are illustrative</text>
+<text x="40" y="120" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="12" font-weight="400" fill="#A2A9B4" >DESKTOP</text>
+<text x="1280" y="120" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="12" font-weight="400" fill="#A2A9B4" >MOBILE</text>
+<g id="desktop-screen">
+<rect x="40" y="140" width="1160" height="2540" rx="8" fill="#0C0E11" stroke="#2B313B" stroke-width="1" />
+<g id="desktop-header">
+<rect x="80" y="174" width="18" height="18" rx="2" fill="#ECEEF2" stroke="none" stroke-width="1" />
+<rect x="84" y="178" width="10" height="10" rx="1" fill="#0C0E11" stroke="none" stroke-width="1" />
+<text x="110" y="191" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="18" font-weight="600" fill="#ECEEF2" >Your name</text>
+<text x="446" y="191" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="500" fill="#ECEEF2" >Profile</text>
+<line x1="446" y1="205" x2="494" y2="205" stroke="#EEA547" stroke-width="2" />
+<text x="542" y="191" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Projects</text>
+<text x="652" y="191" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Contact</text>
+<text x="804" y="191" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="400" fill="#A2A9B4" >kk / ru / en</text>
+<rect x="964" y="164" width="196" height="44" rx="4" fill="#28313D" stroke="#697687" stroke-width="1" />
+<text x="1062.0" y="190.9" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="600" fill="#ECEEF2" text-anchor="middle">Sign in with Google</text>
+<line x1="80" y1="224" x2="1160" y2="224" stroke="#2B313B" stroke-width="1" />
+</g>
+<g id="desktop-section-index">
+<text x="80" y="281" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="14" font-weight="400" fill="#A2A9B4" >ON THIS PAGE</text>
+<rect x="80" y="310" width="2" height="22" rx="0" fill="#EEA547" stroke="none" stroke-width="1" />
+<text x="126" y="325" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="500" fill="#ECEEF2" >Work</text>
+<text x="126" y="372" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="400" fill="#A2A9B4" >Background</text>
+<text x="126" y="419" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="400" fill="#A2A9B4" >Interests</text>
+<text x="126" y="466" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="400" fill="#A2A9B4" >Plans</text>
+<text x="126" y="513" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="400" fill="#A2A9B4" >Contact</text>
+</g>
+<g id="desktop-introduction">
+<text x="294" y="281" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="12" font-weight="400" fill="#A2A9B4" >PERSONAL PROFILE</text>
+<text x="294" y="338" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="43" font-weight="500" fill="#ECEEF2" >Your name.</text>
+<text x="294" y="379" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="18" font-weight="400" fill="#A2A9B4" >A concise introduction, in your own words.</text>
+<text x="294" y="447" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="14" font-weight="400" fill="#ECEEF2" >SELECTED PROJECTS</text>
+<text x="1160" y="447" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" text-anchor="end">Apps use Google sign-in</text>
+</g>
+<g id="desktop-storyboard-project">
+<use xlink:href="#storyboard-desktop" x="294" y="476" width="866" height="372"/>
+<text x="294" y="895" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="24" font-weight="600" fill="#ECEEF2" >Video Presentation Generator</text>
+<text x="294" y="933" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Turn notes into an editable storyboard.</text>
+<rect x="876" y="878" width="148" height="44" rx="4" fill="#28313D" stroke="#697687" stroke-width="1" />
+<text x="950.0" y="905.6" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="600" fill="#ECEEF2" text-anchor="middle">View project</text>
+<rect x="1036" y="878" width="124" height="44" rx="4" fill="#EEA547" stroke="none" stroke-width="1" />
+<text x="1098.0" y="905.6" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="600" fill="#0C0E11" text-anchor="middle">Open app</text>
+</g>
+<g id="desktop-interview-project">
+<use xlink:href="#interview-desktop" x="294" y="1006" width="866" height="372"/>
+<text x="294" y="1425" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="24" font-weight="600" fill="#ECEEF2" >Interview Platform</text>
+<text x="294" y="1463" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Voice practice with structured feedback.</text>
+<rect x="876" y="1408" width="148" height="44" rx="4" fill="#28313D" stroke="#697687" stroke-width="1" />
+<text x="950.0" y="1435.6" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="600" fill="#ECEEF2" text-anchor="middle">View project</text>
+<rect x="1036" y="1408" width="124" height="44" rx="4" fill="#EEA547" stroke="none" stroke-width="1" />
+<text x="1098.0" y="1435.6" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="600" fill="#0C0E11" text-anchor="middle">Open app</text>
+</g>
+<g id="desktop-public-profile">
+<line x1="294" y1="1535" x2="1160" y2="1535" stroke="#2B313B" stroke-width="1" />
+<text x="294" y="1577" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="14" font-weight="400" fill="#ECEEF2" >BACKGROUND</text>
+<text x="294" y="1624" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="28" font-weight="500" fill="#ECEEF2" >Background and education</text>
+<text x="294" y="1678" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="18" font-weight="500" fill="#ECEEF2" >Education</text>
+<text x="294" y="1713" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >University · degree / major</text>
+<text x="294" y="1740" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Previous school · selected subjects</text>
+<text x="760" y="1678" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="18" font-weight="500" fill="#ECEEF2" >Background</text>
+<text x="760" y="1713" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >A short, approved summary</text>
+<text x="760" y="1740" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >of your background.</text>
+<line x1="294" y1="1791" x2="1160" y2="1791" stroke="#2B313B" stroke-width="1" />
+<text x="294" y="1837" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="18" font-weight="500" fill="#ECEEF2" >Interests</text>
+<text x="294" y="1872" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Selected interests,</text>
+<text x="294" y="1899" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >with brief context.</text>
+<text x="593" y="1837" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="18" font-weight="500" fill="#ECEEF2" >Achievements</text>
+<text x="593" y="1872" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Approved highlights</text>
+<text x="593" y="1899" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >and relevant evidence.</text>
+<text x="892" y="1837" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="18" font-weight="500" fill="#ECEEF2" >Activities</text>
+<text x="892" y="1872" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Extracurricular</text>
+<text x="892" y="1899" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >participation.</text>
+<line x1="294" y1="1950" x2="1160" y2="1950" stroke="#2B313B" stroke-width="1" />
+<text x="294" y="1992" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="14" font-weight="400" fill="#ECEEF2" >PLANS</text>
+<text x="294" y="2039" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="28" font-weight="500" fill="#ECEEF2" >Looking ahead</text>
+<text x="294" y="2076" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >A public summary of future study or career plans.</text>
+</g>
+<g id="desktop-protected-profile">
+<rect x="294" y="2121" width="866" height="172" rx="5" fill="#171C24" stroke="none" stroke-width="1" />
+<rect x="318" y="2156" width="17" height="15" rx="2" fill="none" stroke="#A2A9B4" stroke-width="1.8" />
+<path d="M 322 2156 V 2152 a 4.5 4.5 0 0 1 9 0 v 4" fill="none" stroke="#A2A9B4" stroke-width="1.8" />
+<text x="350" y="2168" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="23" font-weight="500" fill="#ECEEF2" >Additional background and plans</text>
+<text x="318" y="2209" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Sign in with Google to read the additional details.</text>
+<text x="318" y="2242" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >You’ll return to this section.</text>
+<rect x="940" y="2224" width="196" height="44" rx="4" fill="#EEA547" stroke="none" stroke-width="1" />
+<text x="1038.0" y="2250.9" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="600" fill="#0C0E11" text-anchor="middle">Sign in with Google</text>
+</g>
+<g id="desktop-contact-footer">
+<text x="294" y="2370" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="14" font-weight="400" fill="#ECEEF2" >CONTACT</text>
+<text x="294" y="2418" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="30" font-weight="500" fill="#ECEEF2" >Get in touch.</text>
+<text x="294" y="2455" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Your approved professional contact goes here.</text>
+<rect x="1016" y="2400" width="144" height="44" rx="4" fill="#28313D" stroke="#697687" stroke-width="1" />
+<text x="1088.0" y="2427.6" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="600" fill="#ECEEF2" text-anchor="middle">Contact</text>
+<line x1="294" y1="2542" x2="1160" y2="2542" stroke="#2B313B" stroke-width="1" />
+<text x="294" y="2585" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="18" font-weight="600" fill="#ECEEF2" >Your name</text>
+<text x="922" y="2585" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="400" fill="#A2A9B4" >Privacy</text>
+<text x="1055" y="2585" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="400" fill="#A2A9B4" >kk / ru / en</text>
+<text x="294" y="2621" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="14" font-weight="400" fill="#A2A9B4" >PROFILE / PROJECTS / CONTACT</text>
+</g>
+</g>
+<g id="mobile-screen">
+<rect x="1280" y="140" width="440" height="2800" rx="8" fill="#0C0E11" stroke="#2B313B" stroke-width="1" />
+<g id="mobile-header">
+<rect x="1304" y="175" width="16" height="16" rx="2" fill="#ECEEF2" stroke="none" stroke-width="1" />
+<rect x="1308" y="179" width="8" height="8" rx="1" fill="#0C0E11" stroke="none" stroke-width="1" />
+<text x="1332" y="190" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="18" font-weight="600" fill="#ECEEF2" >Your name</text>
+<rect x="1536" y="164" width="160" height="44" rx="4" fill="#28313D" stroke="#697687" stroke-width="1" />
+<text x="1616.0" y="190.9" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="600" fill="#ECEEF2" text-anchor="middle">Google sign-in</text>
+<text x="1304" y="239" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="500" fill="#ECEEF2" >Profile</text>
+<text x="1384" y="239" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Projects</text>
+<text x="1486" y="239" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Contact</text>
+<text x="1592" y="239" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="400" fill="#A2A9B4" >kk / ru / en</text>
+<line x1="1304" y1="265" x2="1696" y2="265" stroke="#2B313B" stroke-width="1" />
+</g>
+<g id="mobile-introduction">
+<text x="1304" y="306" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="12" font-weight="400" fill="#A2A9B4" >PERSONAL PROFILE</text>
+<text x="1304" y="352" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="36" font-weight="500" fill="#ECEEF2" >Your name.</text>
+<text x="1304" y="390" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >A concise introduction, in your own words.</text>
+<text x="1304" y="437" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="400" fill="#A2A9B4" >Work · Background · Plans · Contact</text>
+<text x="1304" y="484" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="14" font-weight="400" fill="#ECEEF2" >SELECTED PROJECTS</text>
+</g>
+<g id="mobile-storyboard-project">
+<use xlink:href="#storyboard-mobile" x="1304" y="511" width="392" height="366"/>
+<text x="1304" y="922" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="24" font-weight="600" fill="#ECEEF2" >Video Presentation</text>
+<text x="1304" y="953" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="24" font-weight="600" fill="#ECEEF2" >Generator</text>
+<text x="1304" y="987" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Turn notes into an editable storyboard.</text>
+<rect x="1304" y="1011" width="174" height="44" rx="4" fill="#28313D" stroke="#697687" stroke-width="1" />
+<text x="1391.0" y="1038.6" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="600" fill="#ECEEF2" text-anchor="middle">View project</text>
+<rect x="1490" y="1011" width="142" height="44" rx="4" fill="#EEA547" stroke="none" stroke-width="1" />
+<text x="1561.0" y="1038.6" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="600" fill="#0C0E11" text-anchor="middle">Open app</text>
+<text x="1304" y="1082" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Apps use Google sign-in.</text>
+</g>
+<g id="mobile-interview-project">
+<use xlink:href="#interview-mobile" x="1304" y="1126" width="392" height="366"/>
+<text x="1304" y="1537" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="24" font-weight="600" fill="#ECEEF2" >Interview Platform</text>
+<text x="1304" y="1571" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Voice practice with structured feedback.</text>
+<rect x="1304" y="1595" width="174" height="44" rx="4" fill="#28313D" stroke="#697687" stroke-width="1" />
+<text x="1391.0" y="1622.6" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="600" fill="#ECEEF2" text-anchor="middle">View project</text>
+<rect x="1490" y="1595" width="142" height="44" rx="4" fill="#EEA547" stroke="none" stroke-width="1" />
+<text x="1561.0" y="1622.6" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="600" fill="#0C0E11" text-anchor="middle">Open app</text>
+</g>
+<g id="mobile-public-profile">
+<line x1="1304" y1="1685" x2="1696" y2="1685" stroke="#2B313B" stroke-width="1" />
+<text x="1304" y="1726" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="14" font-weight="400" fill="#ECEEF2" >BACKGROUND</text>
+<text x="1304" y="1770" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="25" font-weight="500" fill="#ECEEF2" >Background and education</text>
+<text x="1304" y="1822" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="18" font-weight="500" fill="#ECEEF2" >Education</text>
+<text x="1304" y="1854" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >University · degree / major</text>
+<text x="1304" y="1880" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Previous school · selected subjects</text>
+<text x="1304" y="1924" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="18" font-weight="500" fill="#ECEEF2" >Background</text>
+<text x="1304" y="1956" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >A short, approved summary of your story.</text>
+<line x1="1304" y1="1990" x2="1696" y2="1990" stroke="#2B313B" stroke-width="1" />
+<text x="1304" y="2030" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="18" font-weight="500" fill="#ECEEF2" >Interests</text>
+<text x="1304" y="2061" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Selected interests, with brief context.</text>
+<text x="1304" y="2104" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="18" font-weight="500" fill="#ECEEF2" >Achievements</text>
+<text x="1304" y="2135" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Approved highlights and evidence.</text>
+<text x="1304" y="2178" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="18" font-weight="500" fill="#ECEEF2" >Activities</text>
+<text x="1304" y="2209" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Extracurricular participation.</text>
+<line x1="1304" y1="2247" x2="1696" y2="2247" stroke="#2B313B" stroke-width="1" />
+<text x="1304" y="2288" font-family="&quot;DejaVu Sans Mono&quot;,monospace" font-size="14" font-weight="400" fill="#ECEEF2" >PLANS</text>
+<text x="1304" y="2332" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="28" font-weight="500" fill="#ECEEF2" >Looking ahead</text>
+<text x="1304" y="2367" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >A public summary of future study</text>
+<text x="1304" y="2393" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >or career plans.</text>
+</g>
+<g id="mobile-protected-profile">
+<rect x="1304" y="2426" width="392" height="198" rx="5" fill="#171C24" stroke="none" stroke-width="1" />
+<rect x="1324" y="2458" width="17" height="15" rx="2" fill="none" stroke="#A2A9B4" stroke-width="1.8" />
+<path d="M 1328 2458 V 2454 a 4.5 4.5 0 0 1 9 0 v 4" fill="none" stroke="#A2A9B4" stroke-width="1.8" />
+<text x="1355" y="2470" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="19" font-weight="500" fill="#ECEEF2" >More background and plans</text>
+<text x="1324" y="2505" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Read additional details after sign-in.</text>
+<rect x="1324" y="2529" width="214" height="44" rx="4" fill="#EEA547" stroke="none" stroke-width="1" />
+<text x="1431.0" y="2556.6" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="600" fill="#0C0E11" text-anchor="middle">Sign in with Google</text>
+<text x="1324" y="2602" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >You’ll return to this section.</text>
+</g>
+<g id="mobile-contact-footer">
+<text x="1304" y="2682" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="28" font-weight="500" fill="#ECEEF2" >Get in touch.</text>
+<text x="1304" y="2718" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="400" fill="#A2A9B4" >Your approved professional contact.</text>
+<rect x="1304" y="2741" width="142" height="44" rx="4" fill="#28313D" stroke="#697687" stroke-width="1" />
+<text x="1375.0" y="2768.6" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="16" font-weight="600" fill="#ECEEF2" text-anchor="middle">Contact</text>
+<line x1="1304" y1="2829" x2="1696" y2="2829" stroke="#2B313B" stroke-width="1" />
+<text x="1304" y="2868" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="18" font-weight="600" fill="#ECEEF2" >Your name</text>
+<text x="1304" y="2905" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="400" fill="#A2A9B4" >Privacy</text>
+<text x="1591" y="2905" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="400" fill="#A2A9B4" >kk / ru / en</text>
+</g>
+</g>
+<text x="40" y="2981" font-family="Inter,&quot;DejaVu Sans&quot;,Arial,sans-serif" font-size="14" font-weight="400" fill="#A2A9B4" >One authored profile · All biography is sample content · Interface concepts are not verified product screenshots.</text>
+</svg>
