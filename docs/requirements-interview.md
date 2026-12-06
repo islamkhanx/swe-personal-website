@@ -85,11 +85,23 @@ The current decisions are:
 
 This supersedes the member-profile/sharing choices from section 1, the sharing interpretation in section 4 and the Redis baseline from section 5. FR-10–13, US-07, AC-13–14 and TC-13–14 keep their IDs with revised owner-profile and account-isolation meanings. FR-19, US-08, AC-19 and TC-26 record authenticated MCP access. The four ordinary QA timing references remain unchanged; the withdrawn percentile/concurrency gate stays withdrawn. Tests and teacher checkpoints remain pending.
 
+### 7. Profile content and page structure
+
+| Question | Owner’s answer |
+| --- | --- |
+| Which additional information should Google sign-in unlock on your profile? Select categories; we’ll approve the actual content separately. | “More detailed background and future plans” |
+| How should your public profile be organised? | “One longer profile page, with separate project and tool pages” |
+| Which parts of a storyboard scene must users be able to edit directly in the first release? | “Nothing only my profile read” |
+
+The first two answers select the protected-content categories and a single long profile page, with separate project and tool pages. Mandatory coursework topics, including a concise future-plans summary, remain public. Exact protected facts and copy require approval.
+
+The third answer requires one scope clarification because it names profile reading in response to scene editing. Record it without inferring cancellation of the live tools or approval of agent write operations. Q-16 asks whether the owner means profile-only reading through MCP, a read-only website with project demonstrations, or no scene editing while retaining generation. The earlier live-tool and MCP requirements remain the prior baseline until this is resolved.
+
 ## Handoff and open decisions
 
 The current baseline contains 19 functional requirements, 10 non-functional requirements and eight stories. Each of the 19 acceptance criteria maps to a planned test. Seven additional quality checks bring the register to 26. AC-17 / TC-24 covers a lost storyboard acknowledgment and retry, including recovery of stalled PostgreSQL-backed jobs. AC-18 / TC-25 covers an interrupted interview and reconnect. AC-19 / TC-26 covers Clerk/Google connection of an external MCP client and API/MCP permission equivalence. The website tests and teacher checkpoints await execution and review.
 
-Still open are the exact additional owner-profile content, the owner’s content editing workflow, approved contact destination, facts, assets and demo samples; the MCP tool catalogue and write capabilities; service integration; storyboard and interview controls; page structure, visual direction and deployment details. The provider is Clerk with Google only. Reader-profile and sharing decisions are superseded rather than pending. The application storage and queue baseline is PostgreSQL alone, with Valkey only an accepted fallback if required. The coursework privacy and publication boundaries apply to both demos and release evidence.
+The protected categories are more detailed background and future plans; the structure is one longer profile page with separate project and tool pages. The immediate open question is what “Nothing only my profile read” limits (Q-16). Still open are the exact additional owner-profile content, the owner’s content editing workflow, approved contact destination, facts, assets and demo samples; the MCP tool catalogue and write capabilities; service integration; storyboard and interview controls; visual direction and deployment details. The provider is Clerk with Google only. Reader-profile and sharing decisions are superseded rather than pending. The application storage and queue baseline is PostgreSQL alone, with Valkey only an accepted fallback if required. The coursework privacy and publication boundaries apply to both demos and release evidence.
 
 The project plan has two iterations and five checkpoints covering requirements, design, prototype, quality and launch. The requirements document carries the risks, exclusions and mandatory coursework deliverables. Linear tracks scope (ISL-5), requirements (ISL-6), design (ISL-7), integration (ISL-8), QA (ISL-9), release (ISL-10), storyboard (ISL-11), interview (ISL-12) and public portfolio (ISL-13).
 

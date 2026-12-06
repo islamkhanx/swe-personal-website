@@ -1,6 +1,6 @@
 # Requirements and release scope
 
-**Owner interview, 6 December 2026 · Requirements baseline with revised profile, identity and storage decisions**
+**Owner interview, 6 December 2026 · Long-profile layout selected; live-tool scope clarification pending**
 
 My website introduces me through the things I build. Alongside my portfolio, visitors will be able to plan a video from notes or practice an interview aloud. Both tools will support Kazakh, Russian and English.
 
@@ -16,11 +16,17 @@ My website introduces me through the things I build. Alongside my portfolio, vis
 
 [Design, build and release checks for each audience](acceptance-tests.md)
 
+## Latest design answers
+
+The owner selected **more detailed background and future plans** as the additional information unlocked after sign-in, and **one longer profile page with separate project and tool pages**. The public profile retains the mandatory coursework topics and a concise public account of future plans. Exact protected facts and copy still require approval.
+
+The answer to the editable-storyboard question was “Nothing only my profile read”. Its scope is pending clarification in [design Q-16](design.md#qa-record-and-next-decisions): it may refer to MCP access, the whole site, or scene editing. The live-tool and MCP requirements below remain the previous baseline until that target is clear.
+
 ## First-release boundaries
 
 | Area | Included in the release | Boundary |
 | --- | --- | --- |
-| Public profile | Home and introduction, KBTU education and major, previous high school, selected completed subjects with accurate descriptions, interests, achievements, extracurricular activities, projects or evidence of skills, and future plans. | Publish only the owner-approved facts and assets. The brief defines the topics. Page count and layout are design decisions. |
+| Public profile | Home and introduction, KBTU education and major, previous high school, selected completed subjects with accurate descriptions, interests, achievements, extracurricular activities, projects or evidence of skills, and future plans. | Publish only the owner-approved facts and assets. The brief defines the topics. The owner selected one longer profile page with separate project and tool pages. |
 | Side-project services | Portfolio visitors can watch both demos. Video creators can turn a note into an editable storyboard. Interview candidates can practice aloud and receive feedback on their answers. | Both live tools run through the site after sign-in. Full video export and the full interview-authoring studio are outside the first release. |
 | Contact and privacy | A clear contact method or professional link and a short privacy statement in all three languages. | The specific public destination needs the owner’s approval. A contact form is an open product choice. |
 | Owner profile and reader accounts | Only the website owner has a visible profile. Everyone can read its approved public portion; Google sign-in through the dedicated PWS Clerk development application unlocks the designated additional information. Reader accounts keep their own private saved work. | No reader profiles, member directory or named-recipient sharing. Keep signed-in-only profile content and its protected assets outside the public build, repository and evidence. Mandatory coursework topics remain public. |
@@ -101,7 +107,7 @@ These IDs cover the course requirements and the owner’s choices for the person
 
 | ID | Requirement | Observable check |
 | --- | --- | --- |
-| FR-01 | Introduce the owner on the home page and provide entry points to the profile, featured services and language selector. | A portfolio visitor can identify whose site this is, find a project demo and reach the profile from home. See AC-01 and AC-15. |
+| FR-01 | Present the owner’s profile as one longer home page, with section navigation, a language selector and separate project/tool pages. | A portfolio visitor can identify whose site this is, navigate the profile sections and open a separate project/demo page. See AC-01 and AC-15. |
 | FR-02 | Present KBTU, the major, previous high school and selected completed subjects or learning portfolio. | A portfolio visitor can find the owner’s education and read accurate descriptions of selected subjects. |
 | FR-03 | Present interests, achievements and extracurricular activities. | A portfolio visitor can find an approved example or description for each topic. |
 | FR-04 | Present projects or evidence of skills, with safe links where the owner approves them. | A portfolio visitor can identify a skill and the project that demonstrates it. |
@@ -112,7 +118,7 @@ These IDs cover the course requirements and the owner’s choices for the person
 | FR-09 | Let visitors sign in through the dedicated PWS Clerk development application using Google only, enter their private workspace and sign out. | A Google sign-in opens the workspace. Other sign-in methods are absent. Fresh protected browser requests following sign-out are denied. |
 | FR-10 | Make the approved public portion of the website owner’s profile readable without an account. | A fresh browser can find the mandatory coursework topics, projects, demos, contact route and privacy statement. |
 | FR-11 | Publish only the website owner’s profile. Reader accounts do not create visible profiles or a member directory. | Signing in with two independent accounts gives each access to its own workspace without exposing a profile for either reader. |
-| FR-12 | Restrict the designated additional owner-profile information and its protected assets to authenticated PWS Clerk accounts using Google sign-in. | Two independent authenticated readers can retrieve the same designated additional information. Guests and signed-out browser sessions cannot retrieve it through pages, APIs or asset URLs. |
+| FR-12 | Restrict the selected additional information—more detailed background and future plans—and its protected assets to authenticated PWS Clerk accounts using Google sign-in. | Two independent authenticated readers can retrieve the same designated additional information. Guests and signed-out browser sessions cannot retrieve it through pages, APIs or asset URLs. |
 | FR-13 | Give authenticated visitors a clear route to the owner’s additional information and their own saved storyboards and interviews. | Each reader can find the additional profile content and their own saved work. Neither account sees the other’s private work. |
 | FR-14 | Let video creators turn notes into editable storyboards, recover the same generation job after retry or reconnect, and preview edited scenes on the website after signing in. | Generate scenes, edit and preview one, then retry a single submission after a lost response. Verify one job ID and one saved result for a completed job. See AC-03, AC-04 and AC-17. |
 | FR-15 | Let interview candidates practice aloud using end-of-speech detection, resume after the last committed turn and receive an assessment after signing in. | Complete at least two spoken turns. Interrupt one answer, reconnect, complete it and verify that the feedback reflects the candidate’s answers. See AC-05, AC-06 and AC-18. |
@@ -169,6 +175,8 @@ The owner conditionally preferred PostgreSQL alone if it can cover KV and queue 
 The [design draft and decision queue](design.md) records the resulting architecture. Only the owner’s profile is visible, split into public and signed-in-only content; reader profiles and named sharing are removed. Existing IDs remain stable, and the new agent-interface requirement has its own FR/US/AC/TC IDs. Exact MCP tools, service integration, content editing, visual direction and hosting configuration remain design decisions. Authentication does not authorize agents to bypass account permissions or read another account’s saved work.
 
 ## Open decisions
+
+Clarify the target of “Nothing only my profile read” before changing the earlier live-tool or MCP requirements. The profile-page structure and protected-content categories are selected; exact facts/copy remain open.
 
 | Decision | Why it matters | Where it will be resolved |
 | --- | --- | --- |

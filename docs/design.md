@@ -1,12 +1,12 @@
 # Website design and decision Q&A
 
-**6 December 2026 · ISL-7 · Revised after owner answers**
+**6 December 2026 · ISL-7 · Profile layout selected; live-tool scope clarification pending**
 
 [Requirements](requirements.md) · [Acceptance tests](acceptance-tests.md) · [Decision history](requirements-interview.md) · [Design task](https://linear.app/islamkhanx/issue/ISL-7)
 
 ## Accepted direction and current status
 
-The site presents **only the owner's profile**. Its approved public portion is readable by anyone; additional designated information is available to any signed-in visitor. Accounts exist for authentication and private saved work. Member profiles, a directory and named-recipient profile sharing are superseded.
+The site presents **only the owner's profile**, organised as **one longer profile page with separate project and tool pages**. Its approved public portion is readable by anyone; **more detailed background and future plans** are the selected categories available after sign-in. Exact facts and copy still need approval. Accounts exist for authentication and private saved work. Member profiles, a directory and named-recipient profile sharing are superseded.
 
 The owner selected a dedicated **Clerk development application with Google as the only sign-in method**, for both the website and connected agents. The frontend remains static Vue; the backend remains FastAPI with FastMCP.
 
@@ -26,6 +26,10 @@ The owner prefers **PostgreSQL alone if it can cover state and queues**, and acc
 | D-10 | Pre-render approved public pages; fetch protected content through APIs. | Engineering recommendation |
 | D-11 | Stateless Streamable HTTP MCP with explicit workflow IDs. | Engineering recommendation |
 | D-12 | Owner content editing workflow and exact MCP write tools. | Open; no CMS or publication tool implied |
+| D-13 | One longer profile page, with separate project and tool pages. | Accepted |
+| D-14 | Sign-in unlocks more detailed background and future plans. | Accepted categories; exact content remains to be approved |
+
+**Scope clarification Q-16.** In response to the editable-storyboard question, the owner wrote “Nothing only my profile read”. Its target needs clarification: read-only agent access, a read-only website with project demonstrations, or removing scene editing while keeping generation. The existing live-tool requirements and candidate MCP operations remain the prior baseline pending that answer; no cancellation or approval is inferred.
 
 This is the design stage. Clerk provisioning, MCP endpoint registration, implementation, live testing and teacher design approval have not occurred.
 
@@ -239,8 +243,8 @@ Use equivalent `kk`, `ru` and `en` routes. Changing UI language preserves the cu
 
 | Route family | Purpose | Access |
 | --- | --- | --- |
-| `/:locale/` | Introduction, selected work, demos and contact | Public |
-| `/:locale/about` | Owner profile and coursework topics; designated additional sections unlock after sign-in | Mixed, enforced by API/content projection |
+| `/:locale/` | One long owner-profile page: introduction, background/education, interests, achievements, activities, selected work, public future-plans summary and contact | Public sections plus protected detail fetched after sign-in |
+| `/:locale/#background-details`, `/:locale/#future-plans-details` | More detailed background and future plans on the same profile page | Signed-in; actual anchors are proposed |
 | `/:locale/projects` | Projects and evidence of skills | Public |
 | `/:locale/projects/storyboard`, `/:locale/projects/interview` | Approved example input/result and live-tool entry | Public demo; protected execution |
 | `/:locale/contact`, `/:locale/privacy` | Approved contact and privacy information | Public |
@@ -249,15 +253,15 @@ Use equivalent `kk`, `ru` and `en` routes. Changing UI language preserves the cu
 | `/:locale/app/interviews/:id` | Voice practice, recovery, dialogue and assessment | Candidate only |
 | `/:locale/connect` | Agent connection instructions and available capabilities | Instructions may be public; tool execution authenticated |
 
-A short home plus detailed About page is proposed; a longer single profile page is an alternative. Page labels, exact navigation and the content editing workflow are still open.
+The owner chose one longer profile page. Do not create a separate About page. Use section navigation on the profile and separate pages for projects/tools. Preserve the current section when switching language or returning from sign-in. Exact section labels and the owner editing workflow remain open. Live-tool page behavior remains subject to Q-16.
 
 | Surface | Desktop direction | Mobile direction |
 | --- | --- | --- |
-| Portfolio | Concise introduction, selected projects and a clear path to more about the owner | Same priorities in one column |
+| Portfolio | Long profile page with section navigation, background, selected projects and contact | Same ordered sections in one column with compact section navigation |
 | Storyboard | Scene list, editor and adjacent preview | Scene list with editor/preview tabs |
 | Interview | Current question and explicit microphone/processing state | One primary turn action and legible status |
 | Saved work | Separate storyboard and interview entries | Compact resume/open cards |
-| Protected owner information | Unlock additional sections after Clerk sign-in | Return to the same section after sign-in |
+| Protected owner information | More detailed background and future plans unlock in the same profile after Clerk sign-in | Return to the selected detail section after sign-in |
 
 This is a layout brief. Actual editable desktop/mobile wireframes remain to be produced after the next product/UI choices. Include empty, loading, invalid-input, denied-access, microphone-waiting/denied, listening, transcribing, speaking, disconnect/resume and failed-generation states.
 
@@ -270,18 +274,19 @@ This is a layout brief. Actual editable desktop/mobile wireframes remain to be p
 | Q-03 · Agent audience/authentication | Resolved: Clerk/Google-authenticated connections acting under the same account/access model |
 | Q-04 · Member-profile editing/defaults | Retired: member profiles removed; owner editing workflow becomes Q-15 |
 | Q-05 · Named-recipient sharing | Retired: signed-in owner sections replace recipient grants |
-| Q-06 · Exact MCP operations | Open |
-| Q-07 · Editable storyboard scene fields | Open |
+| Q-06 · Exact MCP operations | Open; Q-16 may limit agents to profile reading |
+| Q-07 · Editable storyboard scene fields | Answer received: “Nothing only my profile read”; clarify its target in Q-16 before changing the live-tool scope |
 | Q-08 · Interview preparation and interaction | Open |
 | Q-09 · Visual direction and navigation | Open |
-| Q-10 · Exact public/protected facts, assets and contact destination | Open |
+| Q-10 · Exact public/protected facts, assets and contact destination | Protected categories selected: more detailed background and future plans. Exact content and public contact/assets remain open |
 | Q-11 · Existing engine contracts and deployment readiness | Inspect before selecting adapters |
 | Q-12 · Deployment arrangement and concrete monthly cost | Open; PostgreSQL-only topology selected |
 | Q-13 · Queue/state feasibility | Resolved at design level: PostgreSQL + Procrastinate; runtime validation pending |
-| Q-14 · Public profile page structure | Open |
+| Q-14 · Public profile page structure | Resolved: one longer profile page with separate project and tool pages |
 | Q-15 · How the owner updates content | Open; no CMS implied |
+| Q-16 · Target of “Nothing only my profile read” | Clarify whether this limits MCP, replaces live tools with read-only demonstrations, or removes storyboard editing only |
 
-Next questions should identify which extra information sign-in unlocks, choose the public page structure, and specify editable storyboard fields. Ask at most three per round. Exact facts/assets still require publication approval; selecting a category does not approve publishing personal material from conversation history.
+Ask Q-16 next: its answer changes the live-tool and/or MCP boundary. The additional-content categories and long-page structure are settled. Exact facts/assets still require approval for their audience; selecting a category does not approve publishing personal material from conversation history.
 
 Then resolve visual direction, interview setup, MCP writes, engine integration and priced deployment. No answer is inferred from silence.
 
