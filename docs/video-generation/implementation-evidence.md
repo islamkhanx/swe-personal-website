@@ -2,6 +2,8 @@
 
 [Conversation and deployment decision](../evidence/design-dialogue-2026-12-06.md#video-generation-dialogue) · [Implementation iterations and retests](../evidence/design-iterations-2026-12-06.md#video-generation-iteration)
 
+The [iteration 2 dialogue](iteration-2-review/dialogue.md) records the owner’s review instructions, corrections and publication approvals. The [release retest](iteration-2-review/release-retest.md) records what shipped and how it was verified.
+
 ## First implementation prompt, 6 December 2026
 
 ```text

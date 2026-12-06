@@ -1,6 +1,8 @@
 # Video generator review · Iteration 2
 
-On 6 December 2026, the owner signed in to the deployed website, pasted a Russian note about Python, selected English and reviewed the three scenes it generated. The review produced five open items in the [iteration 2 quality backlog](https://linear.app/islamkhanx/issue/ISL-9). The original [storyboard feature](https://linear.app/islamkhanx/issue/ISL-11) reached scene preview. The owner asked for a playable video as the next step.
+On 6 December 2026, the owner signed in to the deployed website, pasted a Russian note about Python, selected English and reviewed the three scenes it generated. At the time of the review, five items entered the [iteration 2 quality backlog](https://linear.app/islamkhanx/issue/ISL-9). The original [storyboard feature](https://linear.app/islamkhanx/issue/ISL-11) reached scene preview. The owner asked for a playable video as the next step.
+
+**Follow-up.** All five items shipped in [release `10d57f1`](https://github.com/islamkhanx/swe-personal-website/commit/10d57f1f2dd900f6bd93d1f2d0498d6d328badb7). [Fixes and retests](release-retest.md) · [Owner–assistant dialogue](dialogue.md)
 
 | Backlog item | Spoken feedback in the recording |
 | --- | --- |

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="1" tests="20" time="344.285" timestamp="2026-12-06T22:55:24.058730+05:00">
+    <testcase classname="tests.video-generation.test_browser" name="test_sb14_public_navigation_scene_selection_and_guest_gate" time="37.998" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb15_three_language_switches_preserve_the_demo" time="5.871" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb16_responsive_layout_and_reachable_controls[320]" time="5.846" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb16_responsive_layout_and_reachable_controls[390]" time="11.089" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb16_responsive_layout_and_reachable_controls[1280]" time="4.828" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb17_landmarks_names_keyboard_and_focus" time="34.880" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb18_signed_in_invalid_note_and_error_recovery" time="33.463" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb19_generate_edit_preview_language_switch_and_reopen[kk-True]" time="7.430" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb19_generate_edit_preview_language_switch_and_reopen[ru-False]" time="5.272" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb19_generate_edit_preview_language_switch_and_reopen[en-False]" time="34.557" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb20_browser_recovers_lost_creation_acknowledgement" time="4.730" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb21_second_chromium_build" time="33.015" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb22_missing_private_storyboard_is_localized" time="31.380" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb23_deployed_demo_and_auth_boundary" time="0.003">
+      <skipped type="pytest.skip" message="Deployment pending; set STORYBOARD_RELEASE_URL for the HTTPS smoke">Deployment pending; set STORYBOARD_RELEASE_URL for the HTTPS smoke</skipped>
+    </testcase>
+    <testcase classname="tests.video-generation.test_browser" name="test_sb24_sign_out_removes_private_scene_from_open_page" time="32.056" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb26_accessibility_scan_on_demo_form_and_editor" time="8.149" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb29_output_language_keyboard_selection" time="4.766" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb30_edit_narration_updates_preview_and_saved_duration" time="3.340" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb31_create_and_play_saved_revision" time="36.299" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb32_demo_keeps_sign_out_across_navigation" time="9.097" />
+  </testsuite>
+</testsuites>

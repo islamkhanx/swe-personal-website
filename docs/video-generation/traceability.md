@@ -106,6 +106,8 @@ The voice service used a local signing key, approved synthetic recordings and a 
 
 ## Iteration 2 verification
 
+[Final test results and hosted release evidence](iteration-2-review/release-retest.md) · [Browser JUnit report](iteration-2-review/browser-results.xml)
+
 The [owner review](iteration-2-review/README.md) records the original screens and comments. These checks cover the fixes in the integrated site. The backend, rendering and worker tests passed 30 cases locally, including crash recovery. Two additional slide-layout tests and the integrated API/worker regression passed. Four opt-in live model cases were skipped locally. The release check exercises OpenAI separately.
 
 | Issue | Verification |
