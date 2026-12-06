@@ -1,5 +1,7 @@
 # My personal website
 
+The [voice interview workstream](docs/voice-interview/README.md) owns its frontend, backend, database schema and tests. The [acceptance matrix](docs/voice-interview/traceability.md) connects its results to the site-wide criteria.
+
 I’m building this site for **portfolio visitors** who already know me or are discovering my work. They can explore my background and watch a demo of either side project.
 
 | Side project | Who it’s for | What they can do |

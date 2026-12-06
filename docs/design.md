@@ -1,5 +1,7 @@
 # Website design and decision Q&A
 
+Implementation begins with [the isolated voice-interview workstream](voice-interview/README.md). It defines the frontend mount points, FastAPI boundary and PostgreSQL ownership for ISL-12. Portfolio, storyboard and shared platform work can proceed independently.
+
 **6 December 2026 · ISL-7 · Palantir/Bloomberg-inspired interface direction with Linear-like restraint; work-first profile retained**
 
 [Requirements](requirements.md) · [Acceptance tests](acceptance-tests.md) · [Decision history](requirements-interview.md) · [Dialogue and iteration evidence](evidence/README.md) · [Design task](https://linear.app/islamkhanx/issue/ISL-7)

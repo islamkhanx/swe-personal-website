@@ -1,5 +1,7 @@
 # Design and content evidence index
 
+The [first voice implementation prompt and output](../voice-interview/implementation-evidence.md) and [acceptance matrix](../voice-interview/traceability.md) extend the design history into implementation.
+
 **Captured: 6 December 2026 · Asia/Almaty · Design task ISL-7**
 
 The owner gave positive feedback after the graphite visual redesign (EX-09), then repeated the same archival instruction after the work/education content publication (EX-20):

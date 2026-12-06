@@ -1,5 +1,7 @@
 # Acceptance tests by audience
 
+The [implementation traceability matrix](voice-interview/traceability.md) maps every AC to its site test and result, with separate voice evidence. The [voice contract](voice-interview/README.md) identifies the feature and shared integration owners.
+
 Use this register to follow a product goal from design to the check on the hosted release. The [requirements](requirements.md#user-stories-and-acceptance-criteria) define the stories and acceptance criteria. Each row below has a stable test ID. When a check runs, record the result, revision, language, device or browser, and a link to the observed evidence. For a failure, link the defect and its retest.
 
 The [design draft](design.md) maps the PostgreSQL-only application storage/queue baseline, static Vue, FastAPI/FastMCP and dedicated PWS Clerk development application to these checks. Google is the only sign-in provider. TC-13 and TC-14 retain their IDs with the owner’s revised profile-access meaning; TC-26 adds the authenticated MCP connection and permission check. No change records a test as passed. The exact write-tool catalogue remains open.
