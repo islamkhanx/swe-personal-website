@@ -2,13 +2,15 @@
 
 **6 December 2026 · ISL-7 · Current redesign draft**
 
-[Design decisions](design.md#styled-profile-direction) · [Desktop/mobile preview](wireframes/profile-work-first-terminal.png) · [Editable SVG](wireframes/profile-work-first-terminal.svg)
+[Design decisions](design.md#styled-profile-direction) · [Desktop/mobile preview](wireframes/profile-work-first-terminal.png) · [Editable SVG](wireframes/profile-work-first-terminal.svg) · [Iteration evidence](evidence/design-iterations-2026-12-06.md)
 
 ## Direction and scope
 
 The owner requested a UI resembling Palantir and Bloomberg, with the tastefulness of Linear. This document translates that brief into a concrete visual system. It replaces the previous warm off-white/olive exploration. The site remains one fixed owner profile, with a brief introduction followed by two prominent project modules and the remaining profile content below.
 
 This is a software-like portfolio with clear destinations, compact information hierarchy and coherent working surfaces. The design does not add trading data, enterprise account management, dashboards, public member profiles or a new profile MCP interface.
+
+The owner gave positive feedback on this draft and requested preservation of the dialogue and iterations. [EX-08–EX-09](evidence/design-dialogue-2026-12-06.md#ex-08) records the redesign request and response. This feedback concerns the visual direction; final content, imagery, service interaction details and teacher review remain pending.
 
 ## References and interpretation
 

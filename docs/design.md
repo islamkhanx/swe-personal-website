@@ -2,7 +2,7 @@
 
 **6 December 2026 · ISL-7 · Palantir/Bloomberg-inspired interface direction with Linear-like restraint; work-first profile retained**
 
-[Requirements](requirements.md) · [Acceptance tests](acceptance-tests.md) · [Decision history](requirements-interview.md) · [Design task](https://linear.app/islamkhanx/issue/ISL-7)
+[Requirements](requirements.md) · [Acceptance tests](acceptance-tests.md) · [Decision history](requirements-interview.md) · [Dialogue and iteration evidence](evidence/README.md) · [Design task](https://linear.app/islamkhanx/issue/ISL-7)
 
 ## Accepted direction and current status
 
@@ -32,10 +32,12 @@ The owner prefers **PostgreSQL alone if it can cover state and queues**, and acc
 | D-16 | Use option B: a brief introduction with the selected projects higher on the profile page. | Accepted by the owner; applies to desktop and mobile |
 | D-17 | Warm off-white was the background direction for the first styled version. | Superseded by the owner's redesign request in D-19; retained in decision history |
 | D-18 | Present the two featured projects as large visual panels with prominent imagery and minimal text. | Retained; D-19 replaces decorative illustrations with structured interface concepts |
-| D-19 | Redesign the UI using Palantir/Bloomberg product-interface cues and Linear's restraint. | User-directed replacement of the warm illustrated treatment; graphite/amber is the concrete design interpretation |
+| D-19 | Redesign the UI using Palantir/Bloomberg product-interface cues and Linear's restraint. | User-directed replacement of the warm illustrated treatment; graphite/amber is the concrete interpretation, followed by positive owner feedback in EX-09 |
 | D-20 | Primary navigation is Profile / Projects / Contact. Each project has View project and Open app; remove the separate Tools navigation label. | Applied in the requested redo following the project-versus-tool clarification |
 
 **Scope clarification Q-16 resolved.** The owner clarified: “1.st profile doesn’t need mcp, 2nd profile is single and static, it is my profile”. This selects one fixed owner profile and excludes profile read, edit, publication and visibility operations from MCP. It does not cancel the previously accepted live storyboard and interview workflows. Exact service MCP operations remain an open design choice.
+
+The owner responded “Nice” to the latest design and asked to publish this conversation's dialogue and iterations. The [dialogue archive](evidence/design-dialogue-2026-12-06.md) preserves exact owner wording and attributed assistant excerpts/summaries; the [iteration record](evidence/design-iterations-2026-12-06.md) links the alternatives, warm concept and graphite redo to immutable commits. This is positive owner feedback on the visual direction. Exact personal content, final assets and actual teacher feedback still require their own records.
 
 This is the design stage. Clerk provisioning, MCP endpoint registration, implementation, live testing and teacher design approval have not occurred.
 

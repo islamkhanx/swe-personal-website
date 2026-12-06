@@ -115,6 +115,8 @@ Two editable desktop/mobile profile wireframe options—introduction first and w
 | --- | --- |
 | Which opening layout should we develop for your profile? | “B · Brief introduction, projects higher” |
 
+The assistant recommended option A, introduction first; the owner selected B instead. [EX-04–EX-05](evidence/design-dialogue-2026-12-06.md#ex-04) preserves that recommendation and override.
+
 Use option B on desktop and mobile: a concise introduction followed directly by the selected project showcase, with education/background and the remaining profile sections below. On mobile, stack the project cards before the detailed background. Retain A as an unselected design alternative and B as the selected editable wireframe. Record D-16 and resolve the opening-hierarchy part of Q-09.
 
 At this checkpoint, the page hierarchy was approved and visual styling remained open. Section 10 records the later background and project-panel choices. Actual content, detailed service interactions and teacher design review remain open.
@@ -126,13 +128,19 @@ At this checkpoint, the page hierarchy was approved and visual styling remained 
 | Which background should guide the first styled version? | “Warm off-white — recommended” |
 | How should the two featured projects be presented? | “Large visual panels — prominent imagery, minimal text” |
 
+The assistant recommended warm off-white and product-preview cards. The owner accepted the background and chose large visual panels instead of the recommended cards. [EX-05–EX-06](evidence/design-dialogue-2026-12-06.md#ex-05) preserves the distinction.
+
 At this checkpoint, the selected background and prominent visual panels were applied to work-first layout B on desktop and mobile as D-17 and D-18. Section 11 subsequently supersedes the warm visual treatment. Use the styled editable mockup to review palette, typography and imagery, keeping each panel's title and actions readable outside the image. The first draft uses broad stacked panels, dark text and a muted olive accent; these are concrete design choices, not additional user answers.
 
 The artwork is labelled concept imagery, with no claim that it is a screenshot of an implemented service. The choices do not approve biographical facts, private information, final artwork, autoplay or a theme-switching feature. Final content/assets and actual teacher review remain pending.
 
 ### 11. Product-interface redesign and clearer navigation
 
-The owner asked what distinguished projects from tools. The explanation separated the public project/detail/demo page from the interactive application and recommended one Projects navigation entry, with View project and Open app actions.
+The owner asked:
+
+> What is difference between project and tools??
+
+The assistant's explanation separated the public project/detail/demo page from the interactive application and recommended one Projects navigation entry, with View project and Open app actions. The specific navigation labels were an assistant recommendation applied in the redo, not a verbatim owner instruction.
 
 The owner then requested:
 
@@ -143,6 +151,16 @@ Record D-19: replace the warm illustrated treatment with a structured product-in
 Record D-20: apply the preceding navigation simplification in the redo—Profile / Projects / Contact, public View project and authenticated Open app. The word Tools no longer labels a separate public navigation section. Separate project and application routes remain.
 
 The [current desktop/mobile concept](wireframes/profile-work-first-terminal.png) uses editable native UI compositions labelled Interface concept. It does not claim to show running services or live data. The [visual system](visual-system.md) records the design interpretation and source references. Personal content, final screenshots, complete service interaction design and teacher feedback remain pending.
+
+### 12. Positive feedback and design-evidence publication
+
+The owner responded to the graphite redesign:
+
+> Nice push also dialogue and iteration in this conversation to respective evidence docs
+
+Record positive owner feedback on the visual direction and the explicit instruction to publish this conversation's project dialogue and iterations. The [design dialogue](evidence/design-dialogue-2026-12-06.md) contains nine ordered exchanges, distinguishing exact owner wording, assistant excerpts and condensed summaries. The [iteration record](evidence/design-iterations-2026-12-06.md) preserves the A/B alternatives, B selection, warm concept, projects/tools clarification and graphite redo with immutable source, preview and commit links. The [evidence index](evidence/README.md) tracks what remains for the final coursework package.
+
+This is owner feedback, not a teacher checkpoint. Personal facts, protected copy, final imagery and remaining service decisions are not approved by this message. Complete assistant responses for the final AI evidence PDF, the first implementation prompt/output, verified code-review findings and runtime test results remain to be captured. Design disposition examples do not count as application code-review findings.
 
 ## Handoff and open decisions
 

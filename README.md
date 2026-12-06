@@ -9,7 +9,7 @@ I’m building this site for **portfolio visitors** who already know me or are d
 
 Both tools will work in Kazakh, Russian and English. Running either tool requires sign-in. Creators can return to the same storyboard after a retry. Candidates can resume an interrupted interview and later reopen its text questions, completed answers and final assessment in their private history. Any temporary audio must be encrypted and deleted after transcription. Cleanup after a worker crash must finish within 15 minutes.
 
-[Requirements and scope](docs/requirements.md) · [Design draft and Q&A](docs/design.md) · [Acceptance tests by audience](docs/acceptance-tests.md) · [Agile backlog](https://linear.app/islamkhanx/project/swe-personal-website-1be25c688f77) · [Repository instructions](AGENTS.md)
+[Requirements and scope](docs/requirements.md) · [Design draft and Q&A](docs/design.md) · [Design dialogue and iteration evidence](docs/evidence/README.md) · [Acceptance tests by audience](docs/acceptance-tests.md) · [Agile backlog](https://linear.app/islamkhanx/project/swe-personal-website-1be25c688f77) · [Repository instructions](AGENTS.md)
 
 ## Technical baseline
 
@@ -28,6 +28,8 @@ Use a dedicated **Clerk development application with Google-only sign-in** for t
 The course brief is attached to the Linear project as `pasted.md`. Its requirements apply throughout delivery. The owner decides additional features and publication boundaries through Q&A. Record each decision in the requirements document before implementing it.
 
 ## Review and handoff
+
+The [design evidence index](docs/evidence/README.md) preserves this conversation's decisions, corrections and visual iterations, including the owner's positive feedback on the graphite redesign. The [dialogue](docs/evidence/design-dialogue-2026-12-06.md) distinguishes exact quotes from assistant summaries; the [iteration record](docs/evidence/design-iterations-2026-12-06.md) links each visual stage to its editable source, preview and commit. Complete response capture for the final AI evidence PDF, the first implementation output, code review, executed tests and actual teacher feedback remain outstanding.
 
 The site also serves as my KBTU software engineering submission. The assessor starts with the demo file, locates the required topics on my public profile, signs in through Clerk/Google to inspect the additional owner information and private workspace, and traces the release to its evidence. The submission includes the report, source link, AI evidence PDF and demo text file. Use the private submission channel for any dedicated test credentials required by the course. This GitHub repository is public.
 

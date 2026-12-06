@@ -95,6 +95,8 @@ The latest owner decision supersedes member-profile and sharing behavior. FR-10�
 
 ### Coursework review
 
+The [design evidence index](evidence/README.md) links the owner's design dialogue, recommendation overrides and visual iterations to their original commits. The record distinguishes exact quotes from summaries and positive owner feedback from teacher review. It is source material for the eventual AI evidence PDF; complete response capture, the first implementation prompt/output, verified application code review and actual test/release evidence remain pending.
+
 The assessor starts from the submitted demo file, checks the mandatory public content, signs in through Google to inspect the owner’s additional information, verifies account isolation and traces the hosted release to its evidence. Member profiles and named sharing were owner-selected features that the latest decision removed. The student approves content for its intended audience, reviews all three translations and explains the engineering decisions. The teacher’s requirements review is pending.
 
 | Coursework story | Given / When / Then acceptance criteria |
