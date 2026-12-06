@@ -1,10 +1,12 @@
 # Design, content and implementation iterations · 6 December 2026
 
-**SWE Personal Website · ISL-7, ISL-11, ISL-12 and ISL-13 · Almaty date**
+**SWE Personal Website · ISL-7, ISL-10, ISL-11, ISL-12 and ISL-13 · Almaty date**
 
 [Evidence index](README.md) · [Dialogue record](design-dialogue-2026-12-06.md) · [Current design](../design.md) · [Visual system](../visual-system.md) · [Acceptance register](../acceptance-tests.md)
 
 The owner confirmed two completed product, requirements and design iterations. The second includes three visual revisions, two T2 content passes and the implementations of [video generation](#video-generation-iteration), [voice interviews](#voice-interview-iteration) and [personal profile and contact](#personal-info-contact-iteration). Each entry links the change to its evidence.
+
+The [Render deployment history](#render-deployment-iteration) follows those three features from local testing to the hosted release.
 
 VI-03 records the selected graphite interface. CI-01 and CI-02 record the owner's work and education copy in three languages. VG-I-01 through VG-I-04 follow the storyboard from the first voice tests through local verification.
 
@@ -298,7 +300,7 @@ These five refinements belong to the existing second project iteration. The owne
 
 **Local verification.** All 16 browser cases passed in each of Chromium 158, Firefox Nightly 141 and Safari 18.5. Ten API and rendered-content cases passed once, giving **26 distinct cases and 58 passing executions**. The matrix covers all 19 site acceptance criteria and identifies which belong to the other workstreams. [Matrix][pc-matrix] · [Clean build and test environment][pc-build]
 
-**Open evidence.** The owner deferred deployment, so the hosted revision check PC-22 remains pending. Live Google sign-in, independent usability review and the teacher’s decision about the coursework grade restriction also remain open. [Deployment decision](design-dialogue-2026-12-06.md#pc-ex-03) · [Education decision](design-dialogue-2026-12-06.md#pc-ex-04)
+**At the profile handoff** the owner deferred PC-22. It passed in the later Render release. Completing Google sign-in, independent usability review and the teacher’s decision about the coursework grade restriction remain open. [Original deployment decision](design-dialogue-2026-12-06.md#pc-ex-03) · [Hosted results](#render-release-checks) · [Education decision](design-dialogue-2026-12-06.md#pc-ex-04)
 
 [pc-first-run]: https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/evidence.md#decisions-and-first-run
 [pc-first-views]: https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/evidence.md#first-usable-profile-views
@@ -308,6 +310,34 @@ These five refinements belong to the existing second project iteration. The owne
 [pc-matrix]: https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/traceability.md
 [pc-browsers]: https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/evidence/browser-results.json
 
+<a id="render-deployment-iteration"></a>
+
+## ISL-10 · Deploy the integrated site to Render
+
+The profile, storyboard and interview each had local test evidence. The owner asked for one hosted site with both tools, chose the free backend and database, then specified the existing Render project and GitHub push trigger. [Owner dialogue](design-dialogue-2026-12-06.md#render-deployment-dialogue) · [Release issue](https://linear.app/islamkhanx/issue/ISL-10) · [Deployment runbook](../deployment.md)
+
+| Refinement | What changed | Evidence and result |
+| --- | --- | --- |
+| DEP-I-01 · Connect the three resources | A single static build serves the three Vue apps. One FastAPI service verifies Clerk sessions, transcribes speech with OpenAI and runs the storyboard worker. It reads its database connection from Render. | The approved plan provisioned the static site, the API and PostgreSQL 17. The API and database share Frankfurt’s private network. [Initial integration](https://github.com/islamkhanx/swe-personal-website/commit/7f807bcbc1a5c10e629bae0ff5027a88a3cfcfa2) |
+| DEP-I-02 · Fix caching on private API errors | Authentication failures now return `Cache-Control: private, no-store` and `Vary: Authorization`. A shared regression test exercises the API, queue and speech adapter together. | With a disposable database, synthetic identities and provider fixtures, repeat submission returned the same storyboard, a second account could not open it, and the interview owner reopened the assessment. [Fix and regression test](https://github.com/islamkhanx/swe-personal-website/commit/cb6225ae310c095fd59aaa52760dcf031264998a) |
+| DEP-I-03 · Set the project and push trigger | The Blueprint placed all three existing resources in the named project’s Production environment. The site and API both follow GitHub `main` on every commit. | All three Render resource records returned environment `evm-dcajap67bikc73cmmfi0`. The site and API subsequently deployed the same pushed revision. [Blueprint change](https://github.com/islamkhanx/swe-personal-website/commit/e88a49718103702758095d4da0ea272cc5524b5f) · [Project and resource IDs](../deployment.md#live-endpoints) |
+| DEP-I-04 · Exercise the real OpenAI models | A one-time build check used the backend’s Render secret with one fictional storyboard note and three public question recordings. | Render build `dep-dcap9pvja79c73acdi7g` produced three scenes and nonempty English, Kazakh and Russian transcriptions. The one-time setting was cleared after the run. [Provider check](https://github.com/islamkhanx/swe-personal-website/commit/1bb15925ea103e8a5e39de4eecc3c5c5c722d4db) |
+| DEP-I-05 · Make readiness depend on the database and worker | The health endpoint now checks the storyboard, interview session, turn and job tables. It also requires a running worker task and a database heartbeat less than 45 seconds old. | Both services deployed the revision from a GitHub push. The public API returned healthy for the same revision served by the static site. [Readiness change](https://github.com/islamkhanx/swe-personal-website/commit/40c10ab2baebd52445cdeb98423c911fdf75c13b) |
+
+<a id="render-release-checks"></a>
+
+### Checks on the released revision
+
+On 6 December 2026, Render recorded the `new_commit` trigger and **Live** status for the static deploy `dep-dcapbhjtqb8s738bcbe0` and API deploy `dep-dcapbhjtqb8s738bcb70`. Both deployed `40c10ab2baebd52445cdeb98423c911fdf75c13b`. [GitHub commit](https://github.com/islamkhanx/swe-personal-website/commit/40c10ab2baebd52445cdeb98423c911fdf75c13b) · [Render project](https://dashboard.render.com/project/prj-dcajap67bikc73cmmfhg)
+
+| Where the check ran | Observed result |
+| --- | --- |
+| Hosted site and API | 30 localized routes and deep links passed. Prompt audio loaded, private endpoints rejected guests, and CORS allowed the site origin. Readiness confirmed the database tables and worker heartbeat. [Repeatable release check](../../scripts/verify-deployment.py) |
+| Hosted Chromium | PC-22 passed for profile, contact and privacy. SB-23 passed for the storyboard demo and sign-in entry. VC-12 passed for the voice demos and private boundary. Nine mobile pages passed language, heading and overflow checks at 390 × 844. [Profile test](../../tests/personal-info-contact/hosted.spec.mjs) · [Storyboard test](../../tests/video-generation/test_browser.py) · [Voice test](../../tests/voice-interview/test_public_contract.py) |
+| Hosted sign-in | Clerk displayed Google as the sign-in provider. Completing OAuth with a real Google account and reopening private work in the hosted browser remain unverified. The authenticated save and reopen checks ran locally with test identities. [Integration test](../../tests/deployment/test_runtime.py) |
+
+The free PostgreSQL instance expires on **5 January 2027 at 21:54 Almaty time**. The runbook records the database lifecycle and recovery procedure. [Deployment operations](../deployment.md#verify-and-recover)
+
 ## Pending evidence and review boundaries
 
 | Item | Current status |
@@ -315,10 +345,10 @@ These five refinements belong to the existing second project iteration. The owne
 | Complete original AI-response archive and final AI-evidence PDF | **Pending.** The sibling dialogue file preserves exact available owner wording and labelled assistant summaries. These documents are not a complete verbatim export of every assistant response. |
 | First implementation prompt and first usable feature output | The storyboard record preserves its exact request and a screenshot from the running Vue build. The voice record preserves its exact request and the first working implementation commit. The profile record preserves its exact request and descriptions and hashes of the first desktop and mobile views. [Storyboard](../video-generation/implementation-evidence.md) · [Voice interview](../voice-interview/implementation-evidence.md) · [Profile views][pc-first-views] |
 | Verified AI code review, including accepted/corrected/rejected findings | **Pending.** No design choice or static document audit is substituted for review of application code. |
-| Runtime acceptance and independent manual testing | The storyboard, voice and profile matrices record their local runs and browser checks. Independent participant testing, real Google sign-in and verification of the hosted revision remain pending. [Storyboard matrix](../video-generation/traceability.md) · [Voice matrix](../voice-interview/traceability.md) · [Profile matrix][pc-matrix] |
+| Runtime acceptance and independent manual testing | The three hosted browser suites passed on the integrated release. A real Google sign-in and independent participant testing remain open. [Hosted release results](#render-release-checks) · [Storyboard matrix](../video-generation/traceability.md) · [Voice matrix](../voice-interview/traceability.md) · [Profile matrix][pc-matrix] |
 | Teacher checkpoint feedback and resulting changes | **Not yet recorded.** The two iterations are completed and owner-confirmed. Record actual teacher feedback and its resulting changes separately from owner feedback and assistant critique. |
 | Final publication content and assets | **Partially supplied at the CI-02 checkpoint.** CI-01 and CI-02 provide work and selected education facts in all three languages, including the recorded public-repository approval for the selected grade package. The later site-wide T2 update has its own [content-review record](t2-content-review-2026-12-06.md); consult that record and the current inventory for subsequent copy and remaining inputs. This conversation's archival record does not replace that follow-up or establish exact translation sign-off, a teacher waiver, final asset clearance or live demonstrations. |
-| Deployed release, tag/archive, launch evidence and reflection | **Pending.** Versioned design commits and this documentation push do not constitute a deployed website release. |
+| Deployed release, tag/archive, launch evidence and reflection | The hosted revision, deploy IDs and release checks are recorded. The submission tag or archive and final reflection remain open. [Release results](#render-release-checks) · [ISL-10](https://linear.app/islamkhanx/issue/ISL-10) |
 
 The [evidence index](README.md) tracks the remaining submission material. The design record preserves both the chosen direction and the alternatives that explain how it changed.
 

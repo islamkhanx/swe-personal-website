@@ -1,12 +1,14 @@
 # Design, content and implementation dialogue · 6 December 2026
 
-**SWE Personal Website · ISL-7, ISL-11, ISL-12 and ISL-13**
+**SWE Personal Website · ISL-7, ISL-10, ISL-11, ISL-12 and ISL-13**
 
 [Evidence index](README.md) · [Iteration record](design-iterations-2026-12-06.md) · [Current decision register](../design.md)
 
 ## Provenance and scope
 
 EX-01–EX-10 cover design and the iteration audit. EX-11–EX-20 cover work and education content. The implementation conversations have their own entries for [video generation](#video-generation-dialogue), [voice interviews](#voice-interview-dialogue) and [personal profile and contact](#personal-info-contact-dialogue). Owner quotations retain their original wording and spelling. Assistant excerpts and summaries are labelled. Each feature record preserves its complete first implementation prompt.
+
+The [Render deployment conversation](#render-deployment-dialogue) records when the owner resumed hosting, chose the services and specified how a GitHub push should release them.
 
 The date is 6 December 2026 in the project's Asia/Almaty context. Exchange numbers establish sequence; no exact message timestamps are asserted. The earlier requirements interview remains in its [own record](../requirements-interview.md).
 
@@ -726,7 +728,7 @@ Visitors can open the same GitHub profile from each language. The interests sect
 
 > Keep deployment pending and run the implementation tests locally
 
-The hosted HTTPS revision check PC-22 remains pending in the matrix. [AC-12 and PC-22][pc-matrix]
+At this handoff the feature matrix listed PC-22 as pending. It passed in the later hosted release. [AC-12 and PC-22 at handoff][pc-matrix] · [Hosted results](design-iterations-2026-12-06.md#render-release-checks)
 
 <a id="pc-ex-04"></a>
 
@@ -783,9 +785,85 @@ The owner requested this record after the feature and its local results were pus
 [pc-matrix]: https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/traceability.md
 [pc-browsers]: https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/evidence/browser-results.json
 
+<a id="render-deployment-dialogue"></a>
+
+## Render deployment dialogue · ISL-10
+
+<a id="dep-ex-01"></a>
+
+### DEP-EX-01 · Deploy the three resources
+
+**Owner · exact excerpts from the opening message**
+
+> implement deplouyment readiness. in render do 1 static website, 1 backend app, 1 pg instance, splin up all three. at the end connect all of those, document process and make envs in render.
+
+> (keep it only in render)
+
+**Assistant · response summary.** The earlier feature handoffs had deferred hosting. This request authorized the live deployment. The static site would call one API, which would use a private database connection. The supplied credential became the API’s Render environment variable `OPENAI_API_KEY`. [Deployment runbook](../deployment.md)
+
+<a id="dep-ex-02"></a>
+
+### DEP-EX-02 · Choose the workspace, sign-in and hosting plan
+
+| Decision the assistant asked the owner to make · summarized | Owner answer · exact wording |
+| --- | --- |
+| Which Render workspace should hold the site? | Use My Workspace |
+| Which Clerk application should provide Google sign-in? | Create SWE Personal Website in Clerk |
+| The existing Russian speech model exceeded the free backend’s memory. Which hosting and transcription setup should the site use? | Free backend with OpenAI speech, free 30-day Postgres |
+
+The assistant created a dedicated Google-only Clerk development app, configured OpenAI transcription for English, Kazakh and Russian, and updated the recording notice. OpenAI usage is billed separately from the free hosting. [Environment and data flows](../deployment.md#environment)
+
+<a id="dep-ex-03"></a>
+
+### DEP-EX-03 · Approve the reviewed Blueprint
+
+**Assistant · question summary.** Render had validated the plan at `7f807bc` for one static site, one free API and one free PostgreSQL 17 instance. The API and database would run in Frankfurt. The assistant asked for approval to apply that plan.
+
+**Owner · exact answer**
+
+> Apply this plan and deploy
+
+The assistant applied the plan. The storyboard worker runs inside the API process and uses PostgreSQL for its queue. [Reviewed Blueprint](https://github.com/islamkhanx/swe-personal-website/blob/7f807bcbc1a5c10e629bae0ff5027a88a3cfcfa2/render.yaml)
+
+<a id="dep-ex-04"></a>
+
+### DEP-EX-04 · Place all three resources in the existing project
+
+**Owner · exact message**
+
+> it must be inside [https://dashboard.render.com/project/prj-dcajap67bikc73cmmfhg](https://dashboard.render.com/project/prj-dcajap67bikc73cmmfhg)
+
+**Assistant · response summary.** The initial plan selected the workspace. The assistant revised the Blueprint to place the three provisioned resources in the linked project’s **Production** environment. Render reported the same environment ID for all three. [Project placement and resource IDs](../deployment.md#live-endpoints)
+
+<a id="dep-ex-05"></a>
+
+### DEP-EX-05 · Deploy on a GitHub push
+
+**Owner · exact message**
+
+> also make them use github push
+
+**Assistant · exact excerpt from the release handoff**
+
+> **Pushing to GitHub `main` automatically deploys both the site and the API.**
+
+Both Render deploy records for `40c10ab` carried the trigger `new_commit` and reached **Live**. The new API revision used the existing PostgreSQL instance and checked its tables and worker heartbeat. [Release verification](design-iterations-2026-12-06.md#render-deployment-iteration)
+
+<a id="dep-ex-06"></a>
+
+### DEP-EX-06 · Report the checks and archive the exchange
+
+**Assistant · handoff summary.** The hosted checks covered 30 localized routes, nine mobile pages, the private database and the worker. A Render provider check generated a storyboard and transcribed audio in all three languages. The Google sign-in screen loaded. A full Google login and reopening private work in that browser remained unverified. The assistant reported the free database expiry as 5 January 2027 at 21:54 Almaty time.
+
+**Owner · exact message**
+
+> Nice push also dialogue and iteration in this conversation to respective evidence docs
+
+The [deployment iteration record](design-iterations-2026-12-06.md#render-deployment-iteration) ties the owner’s decisions and the assistant’s changes to the commits, deploys and checks.
+
 ## Handoff
 
-The baseline contains 19 functional requirements, 10 non-functional requirements, eight user stories, 19 acceptance criteria and 26 site acceptance procedures. The video generation matrix maps local results to those criteria and identifies the paths that still need a hosted run. [Site register](../acceptance-tests.md) · [Local results](../video-generation/traceability.md)
+The baseline contains 19 functional requirements, 10 non-functional requirements, eight user stories, 19 acceptance criteria and 26 site acceptance procedures. The feature matrices record local results. The deployment record adds the public browser and API checks executed on Render and identifies the outstanding signed-in journey. [Site register](../acceptance-tests.md) · [Local storyboard results](../video-generation/traceability.md) · [Hosted results](design-iterations-2026-12-06.md#render-release-checks)
 
 The three feature records preserve their first implementation prompts and evidence of their first usable outputs. The final coursework AI evidence PDF and teacher checkpoint feedback remain open. [Storyboard evidence](../video-generation/implementation-evidence.md) · [Voice evidence](../voice-interview/implementation-evidence.md) · [Profile and contact evidence][pc-run] · [Evidence status](README.md#evidence-status)
 
