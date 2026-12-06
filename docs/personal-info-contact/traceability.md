@@ -1,5 +1,7 @@
 # Personal profile and contact traceability
 
+The [About Me owner review](about-me-review.md) links 16 timestamped observations to recording frames. The [implementation and verification record](about-me-implementation.md) maps each observation to the revised profile and its checks. Earlier results below retain their original scope.
+
 **26 distinct local cases passed.** Sixteen browser cases ran in each of Chromium, Firefox and Safari. Ten API and rendered-content cases ran once, giving **58 passing executions**. Hosted PC-22 is pending by owner decision. The [run record](evidence.md) identifies the tested code, fixtures, limitations and local capture details.
 
 ## Site acceptance criteria

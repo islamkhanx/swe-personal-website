@@ -1,5 +1,7 @@
 # Personal profile implementation record
 
+The [About Me owner review](about-me-review.md) links 16 timestamped observations to recording frames. The [implementation and verification record](about-me-implementation.md) maps each observation to the revised profile and its checks. Earlier results below retain their original scope.
+
 ## Owner request
 
 > now lets go to implementation. now you will do personal info and contact part . in docs, in backend and in frontend explicity split as docs say personal info and contact part so that other parts can be made concurrentyly by other agents - already going on. first write tests fot personal info and contact part:&#x20;
