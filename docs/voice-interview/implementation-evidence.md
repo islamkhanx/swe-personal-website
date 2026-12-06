@@ -1,5 +1,7 @@
 # Voice implementation evidence
 
+The [recorded owner review](owner-review-2026-12-06/README.md) pairs the owner's narration with seven frames from the deployed interview and links each requested change to its backlog task and retest.
+
 ## First implementation prompt
 
 The owner supplied the following text on 6 December 2026, including the encoded space after the first paragraph.
