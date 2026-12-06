@@ -1,0 +1,13 @@
+{
+  "name": "personal-info-contact-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test profile.spec.mjs",
+    "test:hosted": "playwright test hosted.spec.mjs --project=chromium"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.55.0"
+  }
+}
