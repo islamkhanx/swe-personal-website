@@ -52,7 +52,7 @@ The owner prefers **PostgreSQL alone if it can cover state and queues**, and acc
 | D-12 | Maintain the fixed profile as approved authored content; no profile editor or CMS. | Resolved by the owner's clarification |
 | D-13 | One longer profile page, with separate project and tool pages. | Accepted |
 | D-14 | Sign-in unlocks more detailed background and future plans. | Accepted categories; exact content remains to be approved |
-| D-15 | MCP serves side-project services only; the profile is not exposed through MCP tools or resources. | Accepted scope; exact service tool catalogue remains open |
+| D-15 | MCP serves side-project services only; the profile is not exposed through MCP tools or resources. | Selected; see the [four permitted reads](service-design.md#agent-operations) |
 | D-16 | Use option B: a brief introduction with the selected projects higher on the profile page. | Accepted by the owner; applies to desktop and mobile |
 | D-17 | Warm off-white was the background direction for the first styled version. | Superseded by the owner's redesign request in D-19; retained in decision history |
 | D-18 | Present the two featured projects as large visual panels with prominent imagery and minimal text. | Retained; D-19 replaces decorative illustrations with structured interface concepts |
@@ -61,7 +61,7 @@ The owner prefers **PostgreSQL alone if it can cover state and queues**, and acc
 | D-21 | Include only the owner-selected GPA history and self-authored Programming Principles II anecdote within the education content; exclude raw transcripts, unrelated grades and private identifiers. | Owner-authorized disclosure. The original course brief excludes grades; assessment compliance remains unresolved and no teacher waiver is recorded. |
 | D-22 | Publish the prepared site-wide T2 records, clear school/training-camp facts and the public goals VP, Ironman and fatherhood. Keep unclear proper names/results unspecified and goals aspirational. | Explicit owner push instruction; exact translations remain editorial drafts, not a new publication-permission gate. |
 
-**Scope clarification Q-16 resolved.** The owner clarified: “1.st profile doesn’t need mcp, 2nd profile is single and static, it is my profile”. This selects one fixed owner profile and excludes profile read, edit, publication and visibility operations from MCP. It does not cancel the previously accepted live storyboard and interview workflows. Exact service MCP operations remain an open design choice.
+**Scope clarification Q-16 resolved.** The owner clarified: “1.st profile doesn’t need mcp, 2nd profile is single and static, it is my profile”. This selects one fixed owner profile and excludes profile read, edit, publication and visibility operations from MCP. It does not cancel the previously accepted live storyboard and interview workflows. The [agent access decision](service-design.md#agent-operations) resolves Q-06.
 
 The owner responded “Nice” to the latest design and asked to publish this conversation's dialogue and iterations. The [dialogue archive](evidence/design-dialogue-2026-12-06.md) preserves exact owner wording and attributed assistant excerpts/summaries; the [iteration record](evidence/design-iterations-2026-12-06.md) links the alternatives, warm concept and graphite redo to immutable commits. This is positive owner feedback on the visual direction. Exact personal content, final assets and actual teacher feedback still require their own records.
 
@@ -159,18 +159,9 @@ Mandatory coursework topics remain discoverable in the public portion. The selec
 
 No new public member profile, member directory, recipient grant or sharing UI is required. Clerk's account controls are authentication settings, not a public website profile.
 
-### Candidate MCP tools
+### Delegated agent access
 
-The exact side-project catalogue is an open product choice. The fixed profile has no MCP tools or resources:
-
-| Tool family | Proposed behavior |
-| --- | --- |
-| Create storyboard | Note + language + stable submission ID → durable job ID |
-| Read job / saved storyboard | Only caller-owned work |
-| Edit scene | Only caller-owned scene, with expected revision |
-| Read interview history | Only caller-owned committed dialogue and assessment |
-
-Service deletion and interview control through MCP require explicit capability decisions. Profile read/edit/publication/visibility operations are excluded. Do not expose all HTTP routes automatically.
+The [operation catalogue](service-design.md#agent-operations) defines four read-only tools. Separate grants cover the connected user’s storyboards and interviews. ISL-8 owns the runtime adapter and its TC-26 checks.
 
 ## Durable workflows
 
@@ -323,7 +314,9 @@ On desktop and mobile, the two large visual project panels follow the brief intr
 
 Both wireframes preserve separate project/tool pages and fixed additional background/future-plan sections. They contain no profile-editing controls. Any signed-in content shown in a design state is sample text only.
 
-Other service wireframes remain to be produced. Include empty, loading, invalid-input, denied-access, microphone-waiting/denied, listening, transcribing, speaking, disconnect/resume and failed-generation states.
+### Service-screen wireframes
+
+The [storyboard studio](wireframes/storyboard-service.svg) and [interview practice](wireframes/interview-service.svg) sheets show the desktop and mobile journeys, including access, validation, processing, failure and recovery. The [service handoff](service-design.md) connects the screens to the saved-work and permission contracts.
 
 ### Styled profile direction
 
@@ -358,9 +351,9 @@ The proposed palette calculates at 14.72–16.64:1 for primary text on the three
 | Q-03 · Agent audience/authentication | Resolved: Clerk/Google-authenticated connections acting under the same account/access model |
 | Q-04 · Member-profile editing/defaults | Retired: member profiles removed; the one owner profile is static authored content |
 | Q-05 · Named-recipient sharing | Retired: signed-in owner sections replace recipient grants |
-| Q-06 · Exact MCP operations | Open for side-project services only; profile tools and resources are excluded |
-| Q-07 · Editable storyboard scene fields | Exact fields remain open under the accepted editable-storyboard requirement; Q-16 clarified the fixed profile, not scene controls |
-| Q-08 · Interview preparation and interaction | Open |
+| Q-06 · Exact MCP operations | Resolved in the [agent access decision](service-design.md#agent-operations). Each service has independent, owner-scoped list and detail reads. |
+| Q-07 · Editable storyboard scene fields | Creators edit the title, visual direction and narration. The studio estimates duration and renders the saved revision to MP4. |
+| Q-08 · Interview preparation and interaction | The first-release wireframe covers language selection, two spoken turns, recovery and the saved assessment. Later changes are tracked in the interview review. |
 | Q-09 · Visual direction and navigation | Revised by the owner: Palantir/Bloomberg interface cues with Linear-like restraint. Graphite interface modules replace the warm illustrated draft; Profile / Projects / Contact and Open app resolve the navigation ambiguity |
 | Q-10 · Exact public/protected facts, assets and contact destination | Work and KBTU education facts supplied; selected grades are owner-authorized under D-21 with the course-brief conflict unresolved. School summary, training camps and public goals supplied under D-22. Running, swimming and GitHub contact were selected during ISL-13. Both protected fields stay empty. Exact school identity, unclear scores, remaining assets and owner translation review are open |
 | Q-11 · Existing engine contracts and deployment readiness | Inspect before selecting adapters |
@@ -370,9 +363,9 @@ The proposed palette calculates at 14.72–16.64:1 for primary text on the three
 | Q-15 · How the owner updates content | Retired as a product question: fixed authored content, no runtime profile editor or CMS |
 | Q-16 · Target of “Nothing only my profile read” | Resolved: one static owner profile; no profile MCP interface |
 
-The work-first layout and large project modules remain selected. The latest redesign replaces the warm illustrated treatment with structured graphite interfaces, restrained amber and simplified navigation. Work and education content now have authored handoffs. Review the remaining profile content, exact translations and project imagery, and design the remaining project/tool screens. Profile ownership, static authoring, the absence of profile MCP, additional-content categories and the long-page structure are settled. Unsupplied facts/assets still require approval for their audience; selecting a category does not approve publishing personal material from conversation history. D-21 records only the selected academic disclosure and leaves its course-assessment conflict unresolved.
+The work-first layout and large project modules remain selected. The latest redesign replaces the warm illustrated treatment with structured graphite interfaces, restrained amber and simplified navigation. Work and education content now have authored handoffs. Review the remaining profile content, exact translations and project imagery, against the published content inventory. Profile ownership, static authoring, the absence of profile MCP, additional-content categories and the long-page structure are settled. Unsupplied facts/assets still require approval for their audience; selecting a category does not approve publishing personal material from conversation history. D-21 records only the selected academic disclosure and leaves its course-assessment conflict unresolved.
 
-Then resolve storyboard/interview interaction details, side-project MCP operations, engine integration and priced deployment. No answer is inferred from silence.
+The [editable service wireframes](service-design.md#editable-wireframes) and [agent access decision](service-design.md#agent-operations) complete the service design handoff. The [deployment record](deployment.md) documents the hosted services.
 
 ## Traceability and review
 
@@ -392,7 +385,7 @@ The existing IDs remain stable; the owner-profile access criteria replace named-
 
 Ordinary QA references remain 20 seconds for a storyboard, 2 seconds for a preview edit, 3 seconds to the next spoken question and 10 seconds for a saved assessment. No percentile/concurrency release benchmark is reinstated.
 
-Finish design with the answered decision record, approved content inventory, actual desktop/mobile wireframes, reviewed UML sequence and class diagrams, reviewed trade-offs, service feasibility checks in all three languages and actual teacher feedback. The selected Clerk development instance and actual hosting cost belong in the release notes.
+The design handoff includes the content inventory, editable desktop/mobile wireframes, UML sequence and class diagrams, trade-offs and service operation catalogue. Record subsequent course feedback in the checkpoint history.
 
 ## Primary technical references
 

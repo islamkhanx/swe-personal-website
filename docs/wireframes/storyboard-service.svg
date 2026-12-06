@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 2478" width="1400" height="2478" role="img" aria-labelledby="title desc">
+  <title id="title">Storyboard service · Desktop and mobile wireframes</title>
+  <desc id="desc">Illustrative English screens for revision 10d57f1. The public library-book demo leads to Google sign-in, an account-specific workspace and an editable three-scene storyboard and a narrated, downloadable MP4. A separate panel shows validation, loading, failure, retry, private access and recovery. Graphite application frames sit on a light design sheet. Each screen, field and label is an editable SVG object.</desc>
+  <style>
+text {font-family:Arial,Helvetica,sans-serif;fill:#f4f5f7}
+.sheet-title {font-size:43px;font-weight:bold;fill:#171e25;letter-spacing:-1.3px}
+.sheet-section {font-size:24px;font-weight:bold;fill:#17212b;letter-spacing:-.45px}
+.sheet-copy {font-size:16px;fill:#43515a}
+.column {font-size:14px;fill:#4a5863;font-weight:bold;letter-spacing:.6px}
+.screen-title {font-size:26px;fill:#f3f6f8;font-weight:bold;letter-spacing:-.6px}
+.mobile-title {font-size:21px;fill:#f3f6f8;font-weight:bold}
+.label {font-size:15px;fill:#e7ebef;font-weight:bold}
+.body {font-size:15px;fill:#d6dce4}
+.small {font-size:13px;fill:#c6d0dc}
+.small-strong {font-size:13px;fill:#f1f3f5;font-weight:bold}
+.mono {font:13px Menlo,Monaco,monospace;fill:#d7dee8}
+.on {fill:#ffbe6c}
+.action {font-size:14px;font-weight:bold;fill:#14191d}
+.alt-action {font-size:14px;font-weight:bold;fill:#e6edf3}
+.state-title {font-size:16px;font-weight:bold;fill:#18212a}
+.state-copy {font-size:15px;fill:#3f4c59}
+</style>
+  <rect x="0" y="0" width="1400" height="2478" rx="0" fill="#edf0ee" />
+  <text x="48" y="65" class="sheet-title">Storyboard service</text>
+  <text x="48" y="98" class="sheet-copy">Storyboard and narrated MP4 release at 10d57f1. English examples shown. The same paths support Kazakh and Russian.</text>
+  <text x="48" y="138" class="column">DESKTOP</text>
+  <text x="1010" y="138" class="column">MOBILE</text>
+  <text x="48" y="180" class="sheet-section">Public project demo</text>
+  <text x="1352" y="180" class="sheet-copy" text-anchor="end">/{locale}/projects/storyboard</text>
+  <g id="desktop-public-demo" transform="translate(48 199)">
+    <rect x="0" y="0" width="932" height="315" rx="9" fill="#0e1116" stroke="#303a46" />
+    <text x="18" y="25" class="small-strong">Project demo</text>
+    <text x="119" y="25" class="small">My storyboards</text>
+    <text x="258" y="25" class="small">Sign out</text>
+    <text x="912" y="25" class="mono" text-anchor="end">KK   RU   EN</text>
+    <line x1="0" y1="39" x2="932" y2="39" stroke="#414b56" stroke-width="1" />
+    <line x1="18" y1="39" x2="97" y2="39" stroke="#f4ad56" stroke-width="2" />
+    <text x="20" y="80" class="screen-title">Video Presentation Generator</text>
+    <rect x="795" y="55" width="116" height="33" rx="5" fill="#f2ad56" />
+    <text x="853.0" y="76.5" class="action" text-anchor="middle">Open app</text>
+    <rect x="20" y="96" width="421" height="200" rx="6" fill="#161b22" stroke="#3d4752" />
+    <text x="34" y="121" class="label">Example input</text>
+    <text x="34" y="146" class="small">Find a library book, reserve it and collect it</text>
+    <text x="34" y="164" class="small">after the notification.</text>
+    <rect x="34" y="179" width="392" height="30" rx="4" fill="#1d242c" stroke="#47515d" />
+    <text x="43" y="199" class="mono">01</text>
+    <text x="73" y="199" class="small-strong">Find a book.</text>
+    <text x="417" y="199" class="small" text-anchor="end">10 s</text>
+    <rect x="34" y="214" width="392" height="30" rx="4" fill="#33291e" stroke="#dcaa64" />
+    <text x="43" y="234" class="mono on">02</text>
+    <text x="73" y="234" class="small-strong">Place a reservation.</text>
+    <text x="417" y="234" class="small" text-anchor="end">10 s</text>
+    <rect x="34" y="249" width="392" height="30" rx="4" fill="#1d242c" stroke="#47515d" />
+    <text x="43" y="269" class="mono">03</text>
+    <text x="73" y="269" class="small-strong">Collect the book.</text>
+    <text x="417" y="269" class="small" text-anchor="end">10 s</text>
+    <text x="463" y="120" class="label">Example storyboard</text>
+    <rect x="463" y="133" width="448" height="130" rx="5" fill="#252e36" stroke="#5b6874" />
+    <text x="478" y="156" class="mono">SCENE 02 / 03</text>
+    <text x="896" y="156" class="mono" text-anchor="end">10 s</text>
+    <text x="478" y="186" class="label">Place a reservation.</text>
+    <text x="478" y="210" class="small">Show a simple reservation confirmation.</text>
+    <rect x="478.0" y="249" width="136.66666666666666" height="3" rx="1" fill="#687581" />
+    <rect x="618.6666666666666" y="249" width="136.66666666666666" height="3" rx="1" fill="#f3aa4f" />
+    <rect x="759.3333333333333" y="249" width="136.66666666666666" height="3" rx="1" fill="#687581" />
+    <text x="463" y="286" class="small">Illustrative library-book example written for the portfolio.</text>
+  </g>
+  <g id="mobile-public-demo" transform="translate(1010 199)">
+    <rect x="0" y="0" width="342" height="315" rx="9" fill="#0e1116" stroke="#303a46" />
+    <text x="18" y="25" class="small-strong">Project demo</text>
+    <text x="119" y="25" class="small">My storyboards</text>
+    <line x1="0" y1="39" x2="342" y2="39" stroke="#414b56" stroke-width="1" />
+    <line x1="18" y1="39" x2="97" y2="39" stroke="#f4ad56" stroke-width="2" />
+    <text x="18" y="60" class="mono">KK   RU   EN</text>
+    <text x="325" y="60" class="small" text-anchor="end">Sign out</text>
+    <text x="16" y="91" class="mobile-title">Video Presentation Generator</text>
+    <rect x="16" y="106" width="108" height="30" rx="5" fill="#f2ad56" />
+    <text x="70.0" y="126.0" class="action" text-anchor="middle">Open app</text>
+    <text x="16" y="161" class="small-strong">Example input</text>
+    <text x="16" y="181" class="small">Find a library book, reserve it and collect it</text>
+    <text x="16" y="197" class="small">after the notification.</text>
+    <rect x="16" y="211" width="310" height="30" rx="4" fill="#33291e" stroke="#dcaa64" />
+    <text x="25" y="231" class="mono on">02</text>
+    <text x="55" y="231" class="small-strong">Place a reservation.</text>
+    <text x="317" y="231" class="small" text-anchor="end">10 s</text>
+    <rect x="16" y="252" width="310" height="48" rx="5" fill="#252e36" stroke="#5b6874" />
+    <text x="26" y="273" class="small-strong">Example storyboard · Scene 2 of 3</text>
+    <text x="26" y="290" class="small">Show a simple reservation confirmation.</text>
+  </g>
+  <text x="48" y="564" class="sheet-section">Create and reopen</text>
+  <text x="1352" y="564" class="sheet-copy" text-anchor="end">/{locale}/app/storyboards</text>
+  <g id="desktop-authenticated-workspace" transform="translate(48 583)">
+    <rect x="0" y="0" width="932" height="334" rx="9" fill="#0e1116" stroke="#303a46" />
+    <text x="18" y="25" class="small">Project demo</text>
+    <text x="119" y="25" class="small-strong">My storyboards</text>
+    <text x="258" y="25" class="small">Sign out</text>
+    <text x="912" y="25" class="mono" text-anchor="end">KK   RU   EN</text>
+    <line x1="0" y1="39" x2="932" y2="39" stroke="#414b56" stroke-width="1" />
+    <line x1="119" y1="39" x2="211" y2="39" stroke="#f4ad56" stroke-width="2" />
+    <text x="20" y="79" class="screen-title">My storyboards</text>
+    <rect x="20" y="96" width="472" height="220" rx="6" fill="#161b22" stroke="#3d4752" />
+    <text x="34" y="122" class="label">New storyboard</text>
+    <text x="34" y="147" class="small-strong">Your note</text>
+    <rect x="34" y="155" width="444" height="41" rx="4" fill="#0f141a" stroke="#77828e" />
+    <text x="44" y="176" class="small">Explain how to reserve a library book and collect it.</text>
+    <text x="34" y="211" class="small-strong">Storyboard language</text>
+    <rect x="34.0" y="219" width="144.0" height="32" rx="4" fill="#0f141a" stroke="#77828e" />
+    <text x="106.0" y="240" class="small" text-anchor="middle">Қазақша</text>
+    <rect x="184.0" y="219" width="144.0" height="32" rx="4" fill="#0f141a" stroke="#77828e" />
+    <text x="256.0" y="240" class="small" text-anchor="middle">Русский</text>
+    <rect x="334.0" y="219" width="144.0" height="32" rx="4" fill="#33291e" stroke="#dcaa64" />
+    <text x="406.0" y="240" class="small-strong" text-anchor="middle">English</text>
+    <text x="34" y="274" class="small">Your note is sent to OpenAI to generate the scenes.</text>
+    <rect x="34" y="282" width="180" height="26" rx="5" fill="#f2ad56" />
+    <text x="124.0" y="300.0" class="action" text-anchor="middle">Generate storyboard</text>
+    <text x="516" y="122" class="label">Saved work</text>
+    <text x="516" y="163" class="label">Library reservation</text>
+    <text x="516" y="183" class="small">English · Ready</text>
+    <line x1="516" y1="194" x2="908" y2="194" stroke="#42505a" stroke-width="1" />
+    <text x="516" y="227" class="label">Museum visit</text>
+    <text x="516" y="247" class="small">English · Queued</text>
+    <line x1="516" y1="258" x2="908" y2="258" stroke="#42505a" stroke-width="1" />
+  </g>
+  <g id="mobile-authenticated-workspace" transform="translate(1010 583)">
+    <rect x="0" y="0" width="342" height="334" rx="9" fill="#0e1116" stroke="#303a46" />
+    <text x="18" y="25" class="small">Project demo</text>
+    <text x="119" y="25" class="small-strong">My storyboards</text>
+    <line x1="0" y1="39" x2="342" y2="39" stroke="#414b56" stroke-width="1" />
+    <line x1="119" y1="39" x2="211" y2="39" stroke="#f4ad56" stroke-width="2" />
+    <text x="18" y="60" class="mono">KK   RU   EN</text>
+    <text x="325" y="60" class="small" text-anchor="end">Sign out</text>
+    <text x="16" y="94" class="mobile-title">My storyboards</text>
+    <text x="16" y="121" class="small-strong">Your note</text>
+    <rect x="16" y="129" width="310" height="36" rx="4" fill="#0f141a" stroke="#77828e" />
+    <text x="26" y="150" class="small">Explain how to reserve a library book.</text>
+    <text x="16" y="189" class="small-strong">Storyboard language</text>
+    <rect x="16.0" y="197" width="99.33333333333333" height="32" rx="4" fill="#0f141a" stroke="#77828e" />
+    <text x="65.66666666666666" y="218" class="small" text-anchor="middle">Қазақша</text>
+    <rect x="121.33333333333333" y="197" width="99.33333333333333" height="32" rx="4" fill="#0f141a" stroke="#77828e" />
+    <text x="171.0" y="218" class="small" text-anchor="middle">Русский</text>
+    <rect x="226.66666666666666" y="197" width="99.33333333333333" height="32" rx="4" fill="#33291e" stroke="#dcaa64" />
+    <text x="276.3333333333333" y="218" class="small-strong" text-anchor="middle">English</text>
+    <text x="16" y="253" class="small">Your note is sent to OpenAI.</text>
+    <rect x="16" y="265" width="172" height="30" rx="5" fill="#f2ad56" />
+    <text x="102.0" y="285.0" class="action" text-anchor="middle">Generate storyboard</text>
+    <text x="16" y="318" class="small-strong">Saved work</text>
+    <text x="116" y="318" class="small">Library reservation · Ready</text>
+  </g>
+  <text x="48" y="966" class="sheet-section">Edit and preview a saved scene</text>
+  <text x="1352" y="966" class="sheet-copy" text-anchor="end">/{locale}/app/storyboards/{id}</text>
+  <g id="desktop-storyboard-editor" transform="translate(48 985)">
+    <rect x="0" y="0" width="932" height="413" rx="9" fill="#0e1116" stroke="#303a46" />
+    <text x="18" y="25" class="small">Project demo</text>
+    <text x="119" y="25" class="small">My storyboards</text>
+    <text x="258" y="25" class="small">Sign out</text>
+    <text x="912" y="25" class="mono" text-anchor="end">KK   RU   EN</text>
+    <line x1="0" y1="39" x2="932" y2="39" stroke="#414b56" stroke-width="1" />
+    <line x1="119" y1="39" x2="211" y2="39" stroke="#f4ad56" stroke-width="2" />
+    <text x="20" y="77" class="screen-title">Storyboard studio</text>
+    <rect x="20" y="93" width="280" height="30" rx="4" fill="#1d242c" stroke="#47515d" />
+    <text x="29" y="113" class="mono">01</text>
+    <text x="59" y="113" class="small-strong">Find a book.</text>
+    <rect x="308" y="93" width="305" height="30" rx="4" fill="#33291e" stroke="#dcaa64" />
+    <text x="317" y="113" class="mono on">02</text>
+    <text x="347" y="113" class="small-strong">Place a reservation.</text>
+    <rect x="621" y="93" width="291" height="30" rx="4" fill="#1d242c" stroke="#47515d" />
+    <text x="630" y="113" class="mono">03</text>
+    <text x="660" y="113" class="small-strong">Collect the book.</text>
+    <rect x="20" y="139" width="437" height="254" rx="6" fill="#161b22" stroke="#3d4752" />
+    <text x="34" y="165" class="label">Edit scene</text>
+    <text x="34" y="189" class="small-strong">On-screen title</text>
+    <rect x="34" y="197" width="409" height="27" rx="4" fill="#0f141a" stroke="#77828e" />
+    <text x="44" y="218" class="small">Place a reservation.</text>
+    <text x="34" y="242" class="small-strong">Visual direction</text>
+    <rect x="34" y="250" width="409" height="27" rx="4" fill="#0f141a" stroke="#77828e" />
+    <text x="44" y="271" class="small">Show a simple reservation confirmation.</text>
+    <text x="34" y="295" class="small-strong">Narration</text>
+    <rect x="34" y="301" width="409" height="43" rx="4" fill="#0f141a" stroke="#77828e" />
+    <text x="44" y="319" class="small">Choose Reserve to hold the title. The library confirms your</text>
+    <text x="44" y="335" class="small">request and will notify you when it is ready.</text>
+    <text x="34" y="372" class="small-strong">Estimated duration</text>
+    <text x="175" y="372" class="mono">8 s</text>
+    <rect x="336" y="353" width="106" height="32" rx="5" fill="#f2ad56" />
+    <text x="389.0" y="374.0" class="action" text-anchor="middle">Save scene</text>
+    <text x="483" y="165" class="label">Preview</text>
+    <rect x="483" y="178" width="429" height="139" rx="5" fill="#252e36" stroke="#5b6874" />
+    <text x="498" y="201" class="mono">SCENE 02 / 03</text>
+    <text x="897" y="201" class="mono" text-anchor="end">8 s</text>
+    <text x="498" y="231" class="label">Place a reservation.</text>
+    <text x="498" y="255" class="small">Show a simple reservation confirmation.</text>
+    <rect x="498.0" y="303" width="130.33333333333334" height="3" rx="1" fill="#687581" />
+    <rect x="632.3333333333334" y="303" width="130.33333333333334" height="3" rx="1" fill="#f3aa4f" />
+    <rect x="766.6666666666667" y="303" width="130.33333333333334" height="3" rx="1" fill="#687581" />
+    <text x="483" y="343" class="small-strong">Narration</text>
+    <text x="483" y="366" class="small">Choose Reserve to hold the title. The library confirms your</text>
+    <text x="483" y="384" class="small">request and will notify you when it is ready.</text>
+  </g>
+  <g id="mobile-storyboard-preview" transform="translate(1010 985)">
+    <rect x="0" y="0" width="342" height="413" rx="9" fill="#0e1116" stroke="#303a46" />
+    <text x="18" y="25" class="small">Project demo</text>
+    <text x="119" y="25" class="small">My storyboards</text>
+    <line x1="0" y1="39" x2="342" y2="39" stroke="#414b56" stroke-width="1" />
+    <line x1="119" y1="39" x2="211" y2="39" stroke="#f4ad56" stroke-width="2" />
+    <text x="18" y="60" class="mono">KK   RU   EN</text>
+    <text x="325" y="60" class="small" text-anchor="end">Sign out</text>
+    <text x="16" y="94" class="mobile-title">Storyboard studio</text>
+    <rect x="16" y="108" width="310" height="30" rx="4" fill="#1d242c" stroke="#47515d" />
+    <text x="25" y="128" class="mono">01</text>
+    <text x="55" y="128" class="small-strong">Find a book.</text>
+    <rect x="16" y="142" width="310" height="30" rx="4" fill="#33291e" stroke="#dcaa64" />
+    <text x="25" y="162" class="mono on">02</text>
+    <text x="55" y="162" class="small-strong">Place a reservation.</text>
+    <rect x="16" y="176" width="310" height="30" rx="4" fill="#1d242c" stroke="#47515d" />
+    <text x="25" y="196" class="mono">03</text>
+    <text x="55" y="196" class="small-strong">Collect the book.</text>
+    <rect x="16" y="217" width="129" height="30" rx="5" fill="#232b34" stroke="#667482" />
+    <text x="80.5" y="237.0" class="alt-action" text-anchor="middle">Edit scene</text>
+    <rect x="153" y="217" width="112" height="30" rx="5" fill="#33291e" stroke="#dcaa64" />
+    <text x="209" y="237" class="small-strong" text-anchor="middle">Preview</text>
+    <rect x="16" y="259" width="310" height="104" rx="5" fill="#252e36" stroke="#5b6874" />
+    <text x="31" y="282" class="mono">SCENE 02 / 03</text>
+    <text x="311" y="282" class="mono" text-anchor="end">8 s</text>
+    <text x="31" y="312" class="label">Place a reservation.</text>
+    <text x="31" y="336" class="small">Show a reservation confirmation.</text>
+    <rect x="31.0" y="349" width="90.66666666666667" height="3" rx="1" fill="#687581" />
+    <rect x="125.66666666666667" y="349" width="90.66666666666667" height="3" rx="1" fill="#f3aa4f" />
+    <rect x="220.33333333333334" y="349" width="90.66666666666667" height="3" rx="1" fill="#687581" />
+    <text x="16" y="383" class="small-strong">Narration</text>
+    <text x="16" y="403" class="small">Choose Reserve to hold the title…</text>
+  </g>
+  <text x="48" y="1455" class="sheet-section">Render and download</text>
+  <text x="1352" y="1455" class="sheet-copy" text-anchor="end">Signed-in creator · saved storyboard</text>
+  <g id="desktop-narrated-video" transform="translate(48 1474)">
+    <rect x="0" y="0" width="932" height="263" rx="9" fill="#0e1116" stroke="#303a46" />
+    <text x="20" y="38" class="screen-title">Storyboard video</text>
+    <text x="20" y="66" class="small">OpenAI turns your saved narration into an AI-generated voice.</text>
+    <rect x="20" y="82" width="138" height="33" rx="5" fill="#f2ad56" />
+    <text x="89.0" y="103.5" class="action" text-anchor="middle">Create video</text>
+    <rect x="20" y="134" width="496" height="106" rx="5" fill="#252e36" stroke="#5b6874" />
+    <text x="40" y="163" class="label">Place a reservation.</text>
+    <text x="40" y="184" class="small">Show a simple reservation confirmation.</text>
+    <rect x="21" y="203" width="494" height="36" rx="4" fill="#14191f" />
+    <path d="M 40 213 l 12 7 l -12 7 z" fill="#f1f4f7" />
+    <line x1="67" y1="221" x2="392" y2="221" stroke="#70808e" stroke-width="3" />
+    <line x1="67" y1="221" x2="213" y2="221" stroke="#f2ad56" stroke-width="3" />
+    <text x="417" y="226" class="mono">CC</text>
+    <text x="548" y="159" class="label">Your video is ready.</text>
+    <text x="548" y="184" class="body">Play the three saved scenes in order.</text>
+    <text x="548" y="210" class="small-strong on">Download MP4</text>
+    <line x1="548" y1="214" x2="639" y2="214" stroke="#f2ad56" stroke-width="1" />
+  </g>
+  <g id="mobile-narrated-video" transform="translate(1010 1474)">
+    <rect x="0" y="0" width="342" height="263" rx="9" fill="#0e1116" stroke="#303a46" />
+    <text x="16" y="35" class="mobile-title">Storyboard video</text>
+    <text x="16" y="61" class="small">OpenAI turns your saved narration</text>
+    <text x="16" y="78" class="small">into an AI-generated voice.</text>
+    <rect x="16" y="90" width="129" height="29" rx="5" fill="#f2ad56" />
+    <text x="80.5" y="109.5" class="action" text-anchor="middle">Create video</text>
+    <rect x="16" y="130" width="310" height="82" rx="5" fill="#252e36" stroke="#5b6874" />
+    <text x="29" y="154" class="small-strong">Place a reservation.</text>
+    <rect x="17" y="176" width="308" height="35" rx="4" fill="#14191f" />
+    <path d="M 33 186 l 10 6 l -10 6 z" fill="#f1f4f7" />
+    <line x1="58" y1="193" x2="253" y2="193" stroke="#70808e" stroke-width="3" />
+    <line x1="58" y1="193" x2="142" y2="193" stroke="#f2ad56" stroke-width="3" />
+    <text x="277" y="198" class="mono">CC</text>
+    <text x="16" y="240" class="small">Your video is ready.</text>
+    <text x="200" y="240" class="small-strong on">Download MP4</text>
+  </g>
+  <text x="48" y="1780" class="sheet-section">Access, feedback and recovery</text>
+  <text x="1352" y="1780" class="sheet-copy" text-anchor="end">Each state appears at the point where the creator can act.</text>
+  <g id="state-guest" transform="translate(48 1805)">
+    <rect x="0" y="0" width="639" height="111" rx="6" fill="#f8faf8" stroke="#c3cbd0" />
+    <text x="14" y="26" class="state-title">Signed-out workspace</text>
+    <rect x="14" y="38" width="299" height="60" rx="5" fill="#161b22" stroke="#47515d" />
+    <text x="24" y="58" class="small">Sign in to create a storyboard</text>
+    <text x="24" y="76" class="small">and return to saved scenes.</text>
+    <rect x="331" y="44" width="168" height="28" rx="5" fill="#f2ad56" />
+    <text x="415.0" y="63.0" class="action" text-anchor="middle">Sign in with Google</text>
+    <text x="331" y="90" class="state-copy">Guest opens the live tool.</text>
+  </g>
+  <g id="state-empty" transform="translate(713 1805)">
+    <rect x="0" y="0" width="639" height="111" rx="6" fill="#f8faf8" stroke="#c3cbd0" />
+    <text x="14" y="26" class="state-title">First visit</text>
+    <rect x="14" y="38" width="299" height="60" rx="5" fill="#161b22" stroke="#47515d" />
+    <text x="24" y="59" class="small">Saved work</text>
+    <text x="24" y="78" class="small">Your storyboards will appear here.</text>
+    <text x="331" y="62" class="state-copy">Show the creation form alongside the</text>
+    <text x="331" y="82" class="state-copy">empty list.</text>
+  </g>
+  <g id="state-invalid" transform="translate(48 1931)">
+    <rect x="0" y="0" width="639" height="111" rx="6" fill="#f8faf8" stroke="#c3cbd0" />
+    <text x="14" y="26" class="state-title">Invalid note</text>
+    <rect x="14" y="38" width="299" height="60" rx="5" fill="#161b22" stroke="#47515d" />
+    <text x="24" y="59" class="small">Enter a note of 1 to 8,000</text>
+    <text x="24" y="78" class="small">characters.</text>
+    <text x="331" y="62" class="state-copy">Keep the note visible so it can be</text>
+    <text x="331" y="82" class="state-copy">corrected.</text>
+  </g>
+  <g id="state-generating" transform="translate(713 1931)">
+    <rect x="0" y="0" width="639" height="111" rx="6" fill="#f8faf8" stroke="#c3cbd0" />
+    <text x="14" y="26" class="state-title">Queued or running</text>
+    <rect x="14" y="38" width="299" height="60" rx="5" fill="#161b22" stroke="#47515d" />
+    <text x="24" y="59" class="small">Generating scenes…</text>
+    <text x="24" y="78" class="small">Your storyboard will open when ready.</text>
+    <text x="331" y="62" class="state-copy">A repeat submission recovers the</text>
+    <text x="331" y="82" class="state-copy">same job.</text>
+  </g>
+  <g id="state-failed" transform="translate(48 2057)">
+    <rect x="0" y="0" width="639" height="111" rx="6" fill="#f8faf8" stroke="#c3cbd0" />
+    <text x="14" y="26" class="state-title">Generation failed</text>
+    <rect x="14" y="38" width="299" height="60" rx="5" fill="#161b22" stroke="#47515d" />
+    <text x="24" y="59" class="small">Generation failed</text>
+    <rect x="24" y="65" width="86" height="24" rx="5" fill="#232b34" stroke="#667482" />
+    <text x="67.0" y="82.0" class="alt-action" text-anchor="middle">Try again</text>
+    <text x="331" y="62" class="state-copy">Retry generates scenes for the same</text>
+    <text x="331" y="82" class="state-copy">storyboard.</text>
+  </g>
+  <g id="state-conflict" transform="translate(713 2057)">
+    <rect x="0" y="0" width="639" height="111" rx="6" fill="#f8faf8" stroke="#c3cbd0" />
+    <text x="14" y="26" class="state-title">Newer saved edit</text>
+    <rect x="14" y="38" width="299" height="60" rx="5" fill="#161b22" stroke="#47515d" />
+    <text x="24" y="59" class="small">This storyboard has a newer edit.</text>
+    <rect x="24" y="65" width="165" height="24" rx="5" fill="#232b34" stroke="#667482" />
+    <text x="106.5" y="82.0" class="alt-action" text-anchor="middle">Reopen saved version</text>
+    <text x="331" y="62" class="state-copy">Reload the saved scene before</text>
+    <text x="331" y="82" class="state-copy">editing again.</text>
+  </g>
+  <g id="state-denied" transform="translate(48 2183)">
+    <rect x="0" y="0" width="639" height="111" rx="6" fill="#f8faf8" stroke="#c3cbd0" />
+    <text x="14" y="26" class="state-title">Unavailable to this account</text>
+    <rect x="14" y="38" width="299" height="60" rx="5" fill="#161b22" stroke="#47515d" />
+    <text x="24" y="59" class="small">This storyboard is unavailable</text>
+    <text x="24" y="78" class="small">for this account.</text>
+    <text x="331" y="62" class="state-copy">History shows only the signed-in</text>
+    <text x="331" y="82" class="state-copy">creator’s work.</text>
+  </g>
+  <g id="state-reopen" transform="translate(713 2183)">
+    <rect x="0" y="0" width="639" height="111" rx="6" fill="#f8faf8" stroke="#c3cbd0" />
+    <text x="14" y="26" class="state-title">Return to saved work</text>
+    <rect x="14" y="38" width="299" height="60" rx="5" fill="#161b22" stroke="#47515d" />
+    <text x="24" y="59" class="small">My storyboards</text>
+    <text x="24" y="78" class="small">Library reservation · English · Ready</text>
+    <text x="331" y="62" class="state-copy">Open the history entry to restore</text>
+    <text x="331" y="82" class="state-copy">the saved edits.</text>
+  </g>
+  <g id="state-unsaved" transform="translate(48 2309)">
+    <rect x="0" y="0" width="639" height="111" rx="6" fill="#f8faf8" stroke="#c3cbd0" />
+    <text x="14" y="26" class="state-title">Unsaved scene edits</text>
+    <rect x="14" y="38" width="299" height="60" rx="5" fill="#161b22" stroke="#47515d" />
+    <text x="24" y="59" class="small">Save your scene edits to create the video.</text>
+    <text x="331" y="62" class="state-copy">Create video is enabled after the</text>
+    <text x="331" y="82" class="state-copy">edit is saved.</text>
+  </g>
+  <g id="state-rendering" transform="translate(713 2309)">
+    <rect x="0" y="0" width="639" height="111" rx="6" fill="#f8faf8" stroke="#c3cbd0" />
+    <text x="14" y="26" class="state-title">Render in progress</text>
+    <rect x="14" y="38" width="299" height="60" rx="5" fill="#161b22" stroke="#47515d" />
+    <text x="24" y="59" class="small">Creating video…</text>
+    <text x="331" y="62" class="state-copy">If another render is busy, try again</text>
+    <text x="331" y="82" class="state-copy">shortly.</text>
+  </g>
+  <line x1="48" y1="2440" x2="1352" y2="2440" stroke="#b4c0c4" stroke-width="1" />
+  <text x="48" y="2462" class="column">FR-14, FR-17, FR-18   ·   TC-03, TC-04, TC-07, TC-09, TC-24, TC-27</text>
+</svg>

@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1544" height="2430" viewBox="0 0 1544 2430" role="img" aria-labelledby="title description">
+  <title id="title">Interview practice — desktop and mobile service wireframes</title>
+  <desc id="description">Four paired desktop and mobile screens show a public example, the private workspace, an interview in progress and a completed private assessment. A recorder state sheet describes question playback, microphone permission, capture, transcription and recovery. All candidate content is fictional.</desc>
+  <style>
+text { font-family: Arial, Helvetica, sans-serif; fill: #ECEEF2; }
+.h1 { font-size: 44px; font-weight: 700; letter-spacing: -1.3px; }
+.section { font-size: 25px; font-weight: 700; }
+.title { font-size: 23px; font-weight: 700; }
+.sub { font-size: 17px; font-weight: 700; }
+.body { font-size: 16px; }
+.quiet { font-size: 15px; fill: #B8C0CA; }
+.mono, .label, .status { font-family: Menlo, Consolas, monospace; font-size: 13px; }
+.label { fill: #B7C1CD; letter-spacing: .8px; }
+.status { fill: #EFBA73; }
+.action { font-size: 15px; font-weight: 700; }
+.primary { fill: #15191E; }
+.link { font-size: 15px; fill: #F2C58C; }
+</style>
+  <rect x="0" y="0" width="1544" height="2430" rx="0" fill="#0C0E11" stroke="none" />
+  <g id="overview" transform="translate(48 42)">
+    <text x="0" y="0" text-anchor="start" class="status">SOFTWARE DESIGN  /  SERVICE WIREFRAMES</text>
+    <text x="0" y="58" text-anchor="start" class="h1">Interview practice</text>
+    <text x="0" y="92" text-anchor="start" class="body">Two spoken answers, a saved dialogue and private practice feedback. Screens use a fictional English session.</text>
+    <text x="0" y="133" text-anchor="start" class="label">DESKTOP LAYOUT</text>
+    <text x="1067" y="133" text-anchor="start" class="label">MOBILE LAYOUT</text>
+    <line x1="0" y1="147" x2="1448" y2="147" stroke="#35404C" />
+  </g>
+  <g id="public-example" transform="translate(48 230)">
+    <text x="0" y="0" text-anchor="start" class="section">Public example</text>
+    <text x="0" y="28" text-anchor="start" class="mono">/:locale/projects/interview</text>
+    <g id="public-desktop" transform="translate(0 43)">
+      <rect x="0" y="0" width="1035" height="322" rx="8" fill="#11151B" stroke="#3A4451" />
+      <text x="18" y="29" text-anchor="start" class="sub">Interview practice</text>
+      <text x="1017" y="28" text-anchor="end" class="status">KK   RU   EN</text>
+      <text x="250" y="29" text-anchor="start" class="quiet">Example interview    /    Practice room</text>
+      <line x1="0" y1="43" x2="1035" y2="43" stroke="#35404C" />
+      <text x="22" y="83" text-anchor="start" class="title">Interview practice</text>
+      <text x="22" y="108" text-anchor="start" class="quiet">Explore a worked example, then open a practice room.</text>
+      <rect x="22" y="125" width="628" height="178" rx="6" fill="#171C24" stroke="#35404C" />
+      <text x="39" y="153" text-anchor="start" class="sub">Example interview</text>
+      <text x="40" y="181" text-anchor="start" class="label">QUESTION</text>
+      <text x="40" y="205" text-anchor="start" class="body">Tell me about a difficult technical problem you solved.</text>
+      <text x="40" y="233" text-anchor="start" class="label">ANSWER EXCERPT</text>
+      <text x="40" y="256" text-anchor="start" class="body">I compared response times before and after the change.</text>
+      <text x="40" y="284" text-anchor="start" class="quiet">Practice feedback  ·  Follow-up question</text>
+      <rect x="668" y="125" width="343" height="178" rx="6" fill="#171C24" stroke="#35404C" />
+      <text x="685" y="153" text-anchor="start" class="sub">Practice out loud</text>
+      <text x="686" y="187" text-anchor="start" class="quiet">Answer two questions in your chosen</text>
+      <text x="686" y="208" text-anchor="start" class="quiet">language. Reopen your answers and</text>
+      <text x="686" y="229" text-anchor="start" class="quiet">feedback whenever you want.</text>
+      <rect x="686" y="243" width="188" height="37" rx="5" fill="#E3AB66" stroke="#E3AB66" />
+      <text x="780.0" y="267" text-anchor="middle" class="action primary">Open practice room</text>
+    </g>
+    <g id="public-mobile" transform="translate(1066 43)">
+      <rect x="0" y="0" width="382" height="322" rx="8" fill="#11151B" stroke="#3A4451" />
+      <text x="18" y="29" text-anchor="start" class="sub">Interview practice</text>
+      <text x="364" y="28" text-anchor="end" class="status">KK   RU   EN</text>
+      <text x="18" y="53" text-anchor="start" class="quiet">Example interview   /   Practice room</text>
+      <line x1="0" y1="65" x2="382" y2="65" stroke="#35404C" />
+      <text x="18" y="99" text-anchor="start" class="title">Example interview</text>
+      <text x="18" y="124" text-anchor="start" class="quiet">Illustrative example</text>
+      <text x="18" y="154" text-anchor="start" class="label">QUESTION</text>
+      <text x="18" y="177" text-anchor="start" class="body">Tell me about a difficult technical</text>
+      <text x="18" y="199" text-anchor="start" class="body">problem you solved.</text>
+      <text x="18" y="230" text-anchor="start" class="label">ANSWER EXCERPT</text>
+      <text x="18" y="252" text-anchor="start" class="quiet">I compared response times before and after…</text>
+      <rect x="18" y="270" width="346" height="37" rx="5" fill="#E3AB66" stroke="#E3AB66" />
+      <text x="191.0" y="294" text-anchor="middle" class="action primary">Open practice room</text>
+    </g>
+  </g>
+  <g id="practice-room" transform="translate(48 652)">
+    <text x="0" y="0" text-anchor="start" class="section">Start or resume an interview</text>
+    <text x="0" y="28" text-anchor="start" class="mono">/:locale/app/interviews</text>
+    <g id="workspace-desktop" transform="translate(0 43)">
+      <rect x="0" y="0" width="1035" height="314" rx="8" fill="#11151B" stroke="#3A4451" />
+      <text x="18" y="29" text-anchor="start" class="sub">Interview practice</text>
+      <text x="1017" y="28" text-anchor="end" class="status">KK   RU   EN</text>
+      <text x="250" y="29" text-anchor="start" class="quiet">Example interview    /    Practice room</text>
+      <line x1="0" y1="43" x2="1035" y2="43" stroke="#35404C" />
+      <text x="22" y="82" text-anchor="start" class="title">Practice room</text>
+      <text x="1011" y="82" text-anchor="end" class="link">Sign out</text>
+      <rect x="22" y="103" width="500" height="186" rx="6" fill="#171C24" stroke="#35404C" />
+      <text x="39" y="131" text-anchor="start" class="sub">Practice out loud</text>
+      <text x="40" y="159" text-anchor="start" class="label">INTERVIEW LANGUAGE</text>
+      <rect x="40" y="170" width="204" height="38" rx="6" fill="#11151B" stroke="#35404C" />
+      <text x="53" y="194" text-anchor="start" class="body">English</text>
+      <text x="228" y="194" text-anchor="end" class="quiet">⌄</text>
+      <rect x="259" y="170" width="185" height="37" rx="5" fill="#E3AB66" stroke="#E3AB66" />
+      <text x="351.5" y="194" text-anchor="middle" class="action primary">Start interview</text>
+      <text x="40" y="243" text-anchor="start" class="sub">What gets saved</text>
+      <text x="40" y="270" text-anchor="start" class="quiet">Questions, transcribed answers and feedback.</text>
+      <rect x="542" y="103" width="469" height="186" rx="6" fill="#171C24" stroke="#35404C" />
+      <text x="559" y="131" text-anchor="start" class="sub">Your interviews</text>
+      <text x="561" y="166" text-anchor="start" class="link">Resume interview</text>
+      <text x="561" y="190" text-anchor="start" class="quiet">English  ·  1/2 questions answered</text>
+      <line x1="561" y1="207" x2="991" y2="207" stroke="#35404C" />
+      <text x="561" y="236" text-anchor="start" class="link">Review interview</text>
+      <text x="561" y="263" text-anchor="start" class="quiet">English  ·  2/2 questions answered</text>
+    </g>
+    <g id="workspace-mobile" transform="translate(1066 43)">
+      <rect x="0" y="0" width="382" height="314" rx="8" fill="#11151B" stroke="#3A4451" />
+      <text x="18" y="29" text-anchor="start" class="sub">Interview practice</text>
+      <text x="364" y="28" text-anchor="end" class="status">KK   RU   EN</text>
+      <text x="18" y="53" text-anchor="start" class="quiet">Example interview   /   Practice room</text>
+      <line x1="0" y1="65" x2="382" y2="65" stroke="#35404C" />
+      <text x="18" y="101" text-anchor="start" class="title">Practice room</text>
+      <text x="18" y="131" text-anchor="start" class="label">INTERVIEW LANGUAGE</text>
+      <rect x="18" y="144" width="144" height="38" rx="6" fill="#171C24" stroke="#35404C" />
+      <text x="33" y="168" text-anchor="start" class="body">English</text>
+      <text x="145" y="168" text-anchor="end" class="quiet">⌄</text>
+      <rect x="171" y="144" width="193" height="37" rx="5" fill="#E3AB66" stroke="#E3AB66" />
+      <text x="267.5" y="168" text-anchor="middle" class="action primary">Start interview</text>
+      <line x1="18" y1="202" x2="364" y2="202" stroke="#35404C" />
+      <text x="18" y="231" text-anchor="start" class="sub">Your interviews</text>
+      <text x="18" y="260" text-anchor="start" class="link">Resume interview</text>
+      <text x="18" y="285" text-anchor="start" class="quiet">English  ·  1/2 questions answered</text>
+    </g>
+  </g>
+  <g id="live-session" transform="translate(48 1067)">
+    <text x="0" y="0" text-anchor="start" class="section">Answer a question</text>
+    <text x="0" y="28" text-anchor="start" class="mono">/:locale/app/interviews/:id</text>
+    <g id="turn-desktop" transform="translate(0 43)">
+      <rect x="0" y="0" width="1035" height="307" rx="8" fill="#11151B" stroke="#3A4451" />
+      <text x="18" y="29" text-anchor="start" class="sub">Interview practice</text>
+      <text x="1017" y="28" text-anchor="end" class="status">KK   RU   EN</text>
+      <text x="250" y="29" text-anchor="start" class="quiet">Example interview    /    Practice room</text>
+      <line x1="0" y1="43" x2="1035" y2="43" stroke="#35404C" />
+      <text x="22" y="80" text-anchor="start" class="title">Your interview</text>
+      <text x="22" y="105" text-anchor="start" class="quiet">English  ·  Questions answered 0/2</text>
+      <rect x="22" y="123" width="649" height="165" rx="6" fill="#171C24" stroke="#35404C" />
+      <text x="39" y="151" text-anchor="start" class="sub">Question 1</text>
+      <rect x="497" y="136" width="151" height="37" rx="5" fill="#202730" stroke="#485461" />
+      <text x="572.5" y="160" text-anchor="middle" class="action">Hear question</text>
+      <text x="40" y="191" text-anchor="start" class="body">Tell me about a problem you solved. What did you do?</text>
+      <text x="40" y="225" text-anchor="start" class="status">Ready to record</text>
+      <rect x="40" y="237" width="170" height="37" rx="5" fill="#E3AB66" stroke="#E3AB66" />
+      <text x="125.0" y="261" text-anchor="middle" class="action primary">Record answer</text>
+      <rect x="691" y="123" width="320" height="165" rx="6" fill="#171C24" stroke="#35404C" />
+      <text x="708" y="151" text-anchor="start" class="sub">What gets saved</text>
+      <text x="709" y="191" text-anchor="start" class="quiet">Your account keeps the questions,</text>
+      <text x="709" y="214" text-anchor="start" class="quiet">transcribed answers and feedback.</text>
+    </g>
+    <g id="turn-mobile" transform="translate(1066 43)">
+      <rect x="0" y="0" width="382" height="307" rx="8" fill="#11151B" stroke="#3A4451" />
+      <text x="18" y="29" text-anchor="start" class="sub">Interview practice</text>
+      <text x="364" y="28" text-anchor="end" class="status">KK   RU   EN</text>
+      <text x="18" y="53" text-anchor="start" class="quiet">Example interview   /   Practice room</text>
+      <line x1="0" y1="65" x2="382" y2="65" stroke="#35404C" />
+      <text x="18" y="99" text-anchor="start" class="title">Your interview</text>
+      <text x="18" y="125" text-anchor="start" class="quiet">English  ·  Questions answered 0/2</text>
+      <text x="18" y="163" text-anchor="start" class="sub">Question 1</text>
+      <rect x="219" y="138" width="145" height="37" rx="5" fill="#202730" stroke="#485461" />
+      <text x="291.5" y="162" text-anchor="middle" class="action">Hear question</text>
+      <text x="18" y="200" text-anchor="start" class="body">Tell me about a problem you solved.</text>
+      <text x="18" y="222" text-anchor="start" class="body">What did you do?</text>
+      <text x="18" y="252" text-anchor="start" class="status">Ready to record</text>
+      <rect x="18" y="262" width="346" height="37" rx="5" fill="#E3AB66" stroke="#E3AB66" />
+      <text x="191.0" y="286" text-anchor="middle" class="action primary">Record answer</text>
+    </g>
+  </g>
+  <g id="private-assessment" transform="translate(48 1473)">
+    <text x="0" y="0" text-anchor="start" class="section">Review a completed session</text>
+    <text x="0" y="28" text-anchor="start" class="mono">/:locale/app/interviews/:id  ·  owner access</text>
+    <g id="review-desktop" transform="translate(0 43)">
+      <rect x="0" y="0" width="1035" height="311" rx="8" fill="#11151B" stroke="#3A4451" />
+      <text x="18" y="29" text-anchor="start" class="sub">Interview practice</text>
+      <text x="1017" y="28" text-anchor="end" class="status">KK   RU   EN</text>
+      <text x="250" y="29" text-anchor="start" class="quiet">Example interview    /    Practice room</text>
+      <line x1="0" y1="43" x2="1035" y2="43" stroke="#35404C" />
+      <text x="22" y="80" text-anchor="start" class="title">Interview complete</text>
+      <text x="22" y="105" text-anchor="start" class="quiet">English  ·  Questions answered 2/2</text>
+      <rect x="22" y="123" width="610" height="167" rx="6" fill="#171C24" stroke="#35404C" />
+      <text x="39" y="151" text-anchor="start" class="sub">Practice feedback</text>
+      <text x="40" y="183" text-anchor="start" class="label">ANSWER 1  /  EXCERPT</text>
+      <text x="40" y="208" text-anchor="start" class="body">“I added caching.”</text>
+      <text x="40" y="248" text-anchor="start" class="quiet">You named an action you took. Explain why you chose it and</text>
+      <text x="40" y="269" text-anchor="start" class="quiet">which part you owned.</text>
+      <rect x="652" y="123" width="359" height="167" rx="6" fill="#171C24" stroke="#35404C" />
+      <text x="669" y="151" text-anchor="start" class="sub">Your dialogue</text>
+      <text x="670" y="185" text-anchor="start" class="body">Tell me about a problem you solved.</text>
+      <text x="670" y="207" text-anchor="start" class="body">What did you do?</text>
+      <text x="670" y="242" text-anchor="start" class="quiet">I added caching.</text>
+      <text x="670" y="270" text-anchor="start" class="quiet">Second question and answer below</text>
+    </g>
+    <g id="review-mobile" transform="translate(1066 43)">
+      <rect x="0" y="0" width="382" height="311" rx="8" fill="#11151B" stroke="#3A4451" />
+      <text x="18" y="29" text-anchor="start" class="sub">Interview practice</text>
+      <text x="364" y="28" text-anchor="end" class="status">KK   RU   EN</text>
+      <text x="18" y="53" text-anchor="start" class="quiet">Example interview   /   Practice room</text>
+      <line x1="0" y1="65" x2="382" y2="65" stroke="#35404C" />
+      <text x="18" y="100" text-anchor="start" class="title">Interview complete</text>
+      <text x="18" y="125" text-anchor="start" class="quiet">English  ·  Questions answered 2/2</text>
+      <line x1="18" y1="145" x2="364" y2="145" stroke="#35404C" />
+      <text x="18" y="173" text-anchor="start" class="sub">Practice feedback</text>
+      <text x="18" y="201" text-anchor="start" class="label">ANSWER 1  /  EXCERPT</text>
+      <text x="18" y="226" text-anchor="start" class="body">“I added caching.”</text>
+      <text x="18" y="255" text-anchor="start" class="quiet">You named an action you took. Explain why</text>
+      <text x="18" y="275" text-anchor="start" class="quiet">you chose it and which part you owned.</text>
+    </g>
+  </g>
+  <g id="turn-state-reference" transform="translate(48 1893)">
+    <text x="0" y="0" text-anchor="start" class="section">What the candidate sees during a turn</text>
+    <text x="0" y="32" text-anchor="start" class="quiet">The current question stays visible while the recorder changes state. Reloading reads the last turn saved by the server.</text>
+    <text x="16" y="71" text-anchor="start" class="label">ROOM STATE</text>
+    <text x="363" y="71" text-anchor="start" class="label">VISIBLE STATUS</text>
+    <text x="876" y="71" text-anchor="start" class="label">ACTION OR RECOVERY</text>
+    <line x1="0" y1="84" x2="1448" y2="84" stroke="#35404C" />
+    <rect x="0" y="85" width="1448" height="45" rx="0" fill="#14191F" stroke="none" />
+    <text x="16" y="113" text-anchor="start" class="sub">Question playback</text>
+    <text x="363" y="113" text-anchor="start" class="body">Playing question</text>
+    <text x="876" y="113" text-anchor="start" class="quiet">Stop playback or record an answer.</text>
+    <text x="16" y="158" text-anchor="start" class="sub">Permission requested</text>
+    <text x="363" y="158" text-anchor="start" class="body">Waiting for microphone access…</text>
+    <text x="876" y="158" text-anchor="start" class="quiet">Respond to the browser prompt or discard the recording.</text>
+    <rect x="0" y="175" width="1448" height="45" rx="0" fill="#14191F" stroke="none" />
+    <text x="16" y="203" text-anchor="start" class="sub">Permission denied</text>
+    <text x="363" y="203" text-anchor="start" class="body">Microphone access was denied.</text>
+    <text x="876" y="203" text-anchor="start" class="quiet">Allow the microphone in browser settings and record again.</text>
+    <text x="16" y="248" text-anchor="start" class="sub">Recording</text>
+    <text x="363" y="248" text-anchor="start" class="body">Listening</text>
+    <text x="876" y="248" text-anchor="start" class="quiet">Pause to submit, choose Finish answer, or discard.</text>
+    <rect x="0" y="265" width="1448" height="45" rx="0" fill="#14191F" stroke="none" />
+    <text x="16" y="293" text-anchor="start" class="sub">Answer submitted</text>
+    <text x="363" y="293" text-anchor="start" class="body">Transcribing and saving…</text>
+    <text x="876" y="293" text-anchor="start" class="quiet">Wait for the next question or the completed assessment.</text>
+    <text x="16" y="338" text-anchor="start" class="sub">Microphone disconnected</text>
+    <text x="363" y="338" text-anchor="start" class="body">Your microphone disconnected.</text>
+    <text x="876" y="338" text-anchor="start" class="quiet">Reconnect the device and repeat the unfinished answer.</text>
+    <rect x="0" y="355" width="1448" height="45" rx="0" fill="#14191F" stroke="none" />
+    <text x="16" y="383" text-anchor="start" class="sub">Connection interrupted</text>
+    <text x="363" y="383" text-anchor="start" class="body">Connection interrupted.</text>
+    <text x="876" y="383" text-anchor="start" class="quiet">Refresh saved progress before repeating an answer.</text>
+    <text x="16" y="428" text-anchor="start" class="sub">Session reopened</text>
+    <text x="363" y="428" text-anchor="start" class="body">Resume interview  ·  Review interview</text>
+    <text x="876" y="428" text-anchor="start" class="quiet">Resume at the first unanswered question or open saved feedback.</text>
+    <line x1="0" y1="445" x2="1448" y2="445" stroke="#35404C" />
+    <text x="0" y="480" text-anchor="start" class="quiet">Signed-out visitors see “Sign in with Google” at private routes. Audio capture starts only after the candidate chooses Record answer.</text>
+    <text x="0" y="505" text-anchor="start" class="quiet">Workspace and assessment entries belong to the signed-in candidate. The public example uses authored fictional content.</text>
+  </g>
+</svg>
