@@ -26,6 +26,15 @@ def verify(site, expected):
     assert json.loads(raw) == {"status": "ok", "revision": expected}, "API, worker or database readiness"
     _, raw = fetch(api + "/api/voice/config")
     assert json.loads(raw)["publishable_key"].startswith(("pk_test_", "pk_live_")), "Clerk configuration"
+    metadata_url = api + "/.well-known/oauth-protected-resource/mcp"
+    _, raw = fetch(metadata_url)
+    metadata = json.loads(raw)
+    assert metadata["resource"] == api + "/mcp"
+    assert len(metadata["authorization_servers"]) == 1 and metadata["authorization_servers"][0].startswith("https://")
+    assert set(metadata["scopes_supported"]) == {"storyboards:read", "interviews:read"}
+    for method in ("GET", "POST"):
+        headers, _ = fetch(api + "/mcp", status=401, method=method)
+        assert metadata_url in headers["WWW-Authenticate"] and "no-store" in headers["Cache-Control"]
     for locale in ("kk", "ru", "en"):
         for page in ("", "projects", "contact", "privacy", "projects/storyboard", "projects/interview",
                      "app/interviews", "app/storyboards", "app/interviews/00000000-0000-4000-a000-000000000000",

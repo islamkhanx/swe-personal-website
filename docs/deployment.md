@@ -36,12 +36,20 @@ On the two service Deploys pages, check that each latest deploy shows the pushed
 | API | DATABASE_URL | Internal connection string from swe-personal-db. |
 | API | CLERK_PUBLISHABLE_KEY, CLERK_ISSUER | Public instance key and HTTPS issuer for the dedicated Clerk development application. JWT verification uses the issuer's rotating JWKS. |
 | API | CLERK_AUTHORIZED_PARTIES | Exact public static origin, including https and without a trailing slash. |
+| API | CLERK_SECRET_KEY | Backend-only secret from the same SWE Personal Website development instance as CLERK_ISSUER. Verifies each agent grant with Clerk. |
+| API | MCP_PUBLIC_ORIGIN | Optional origin override for a custom domain or local run. Render supplies RENDER_EXTERNAL_URL for the default MCP resource. |
 | API | STORYBOARD_MODEL, TRANSCRIPTION_MODEL | gpt-4.1-mini and gpt-4o-mini-transcribe. |
 | API | PYTHON_VERSION, PORT | Python is pinned in the Blueprint. Render supplies the listening port. |
 | Static | API_HOST | Render resolves the backend's public hostname. The build prefixes it with https for VITE_API_ORIGIN. |
 | Static | VITE_CLERK_PUBLISHABLE_KEY, NODE_VERSION | The Clerk publishable key is referenced from the API configuration. Node is pinned in the Blueprint. |
 
 The voice room tells candidates that OpenAI receives each submitted recording. It validates duration, format and volume before sending the WAV from memory. PostgreSQL holds the questions, text and assessment. The storyboard worker sends the note and language to OpenAI with response storage disabled. Creating a video sends saved scene narration to OpenAI for speech synthesis, then encodes the MP4 on the API host using FFmpeg. The [visitor notice](../content/site/privacy.json) describes both flows in all three languages.
+
+## Connect an MCP client
+
+Use Streamable HTTP at `https://swe-personal-api.onrender.com/mcp`. Register that full URL in the dedicated Clerk instance under **Agents → MCP servers** and enable audience claims. Under **OAuth applications → Scopes**, create and advertise `storyboards:read` and `interviews:read`, and allow the appropriate scopes for the client. Connect using Google and consent to the collection the agent needs. The client sends the full endpoint URL as the OAuth resource. The [operation catalogue](service-design.md#agent-operations) lists the four tools.
+
+Clerk's instance-bound Backend API verifies the OAuth access token on every MCP request. The adapter checks the exact resource, expiry, revocation and user subject, then uses the same persisted Clerk user ID as the browser. To withdraw the agent's access, revoke its OAuth grant in Clerk and retry the same bearer. Signing out of the website clears the browser's session independently. [Clerk verification](https://clerk.com/docs/guides/configure/auth-strategies/oauth/verify-oauth-tokens) · [TC-26 results](agent-access/TC-26.md)
 
 ## Verify and recover
 

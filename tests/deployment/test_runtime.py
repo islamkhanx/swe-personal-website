@@ -24,6 +24,7 @@ def test_shared_api_worker_and_transcription(monkeypatch):
     monkeypatch.setenv("DATABASE_URL", dsn)
     monkeypatch.setenv("CLERK_AUTHORIZED_PARTIES", origin)
     monkeypatch.setenv("CLERK_ISSUER", issuer)
+    monkeypatch.setenv("MCP_PUBLIC_ORIGIN", "https://api.example.test")
     monkeypatch.setenv("CLERK_JWT_KEY", key.public_key().public_bytes(
         serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo).decode())
 
@@ -60,7 +61,11 @@ def test_shared_api_worker_and_transcription(monkeypatch):
         return {"Authorization": "Bearer " + token, "Origin": origin}
 
     owner, other = identity(str(uuid4())), identity(str(uuid4()))
-    with TestClient(app) as api:
+    with TestClient(app, base_url="https://api.example.test") as api:
+        metadata = api.get("/.well-known/oauth-protected-resource/mcp").json()
+        assert metadata["resource"] == "https://api.example.test/mcp"
+        assert metadata["authorization_servers"] == [issuer]
+        assert api.get("/mcp").status_code == 401
         for _ in range(50):
             readiness = api.get("/healthz")
             if readiness.is_success:

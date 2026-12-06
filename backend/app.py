@@ -1,7 +1,7 @@
 """One web process hosts the feature APIs and the PostgreSQL storyboard worker."""
 import asyncio
 import os
-from contextlib import asynccontextmanager, suppress
+from contextlib import AsyncExitStack, asynccontextmanager, suppress
 from pathlib import Path
 
 import psycopg
@@ -9,6 +9,7 @@ from fastapi import FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from procrastinate.exceptions import ConnectorException
 
+from .agent_access.server import create_agent_app
 from .personal_info_contact.api import create_router as profile_routes
 from .video_generation.api import build_router as storyboard_routes
 from .video_generation.migrate import migrate as migrate_storyboards
@@ -16,6 +17,14 @@ from .video_generation.worker import QUEUE, app as queue
 from .voice_interview.api import create_router as interview_routes
 from .voice_interview.auth import current_owner
 from .voice_interview.openai_speech import transcribe
+
+
+issuer = os.getenv("CLERK_ISSUER")
+agent_app = create_agent_app(
+    issuer,
+    os.getenv("MCP_PUBLIC_ORIGIN") or os.getenv("RENDER_EXTERNAL_URL") or "http://localhost:8000",
+    os.getenv("DATABASE_URL"),
+) if issuer else None
 
 
 def migrate(dsn):
@@ -28,7 +37,10 @@ def migrate(dsn):
 @asynccontextmanager
 async def lifespan(app):
     await asyncio.to_thread(migrate, os.environ["DATABASE_URL"])
-    async with queue.open_async():
+    async with AsyncExitStack() as stack:
+        await stack.enter_async_context(queue.open_async())
+        if agent_app is not None:
+            await stack.enter_async_context(agent_app.lifespan(app))
         worker = asyncio.create_task(queue.run_worker_async(
             queues=[QUEUE], concurrency=1, install_signal_handlers=False,
             shutdown_graceful_timeout=20, delete_jobs="successful",
@@ -90,3 +102,8 @@ def voice_config(response: Response):
     response.headers["Cache-Control"] = "no-store"
     return {"publishable_key": os.getenv("CLERK_PUBLISHABLE_KEY"),
             "revision": os.getenv("RENDER_GIT_COMMIT"), "speech_provider": "openai"}
+
+
+# The MCP app serves /mcp and its root-level OAuth discovery route at their canonical URLs.
+if agent_app is not None:
+    app.mount("/", agent_app)

@@ -26,7 +26,7 @@ The MCP adapter must derive the account from the verified Clerk OAuth grant for 
 
 ### Implementation acceptance
 
-[ISL-8](https://linear.app/islamkhanx/issue/ISL-8) owns the MCP adapter and **TC-26** for FR-19 / US-08 / AC-19. The deployed browser/API checks establish the HTTP baseline. Capture the MCP results when the adapter exists.
+[ISL-8](https://linear.app/islamkhanx/issue/ISL-8) implements this catalogue in the [FastMCP adapter](../backend/agent_access/server.py). The [TC-26 execution record](agent-access/TC-26.md) covers FR-19 / US-08 / AC-19.
 
 1. Connect with a grant for one service. List and open that account's saved work and compare the result with its authenticated HTTP read. The other service scope must be enforced independently.
 2. Repeat with a second account. Each list contains only its owner's records. Direct reads of the other account's IDs fail, including when a client supplies an unexpected owner argument.
