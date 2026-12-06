@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1680" viewBox="0 0 1600 1680" role="img" aria-labelledby="title desc">
+<title id="title">B · Work first</title>
+<desc id="desc">Editable low-fidelity wireframe showing desktop and mobile versions of a single long owner-profile page, separate project and tool links, public coursework sections and fixed additional background and future plans behind Google sign-in. All copy is sample content.</desc>
+<style>text{font-family:Inter,Arial,DejaVu Sans,sans-serif} .placeholder{fill:#65707b}</style>
+<rect x="0" y="0" width="1600" height="1680" rx="0" fill="#eef1f4" stroke="none" stroke-width="1"/>
+<text x="40" y="51" font-size="29" font-weight="700" fill="#17212b">B · Work first</text>
+<text x="40" y="81" font-size="15" font-weight="500" fill="#65707b">Wireframe · sample content</text>
+<text x="40" y="113" font-size="12" font-weight="700" fill="#65707b">DESKTOP</text>
+<text x="1170" y="113" font-size="12" font-weight="700" fill="#65707b">MOBILE</text>
+<g id="desktop-header">
+<rect x="40" y="130" width="1080" height="1500" rx="16" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="74" y="177" font-size="18" font-weight="700" fill="#17212b">YOUR NAME</text>
+<text x="465" y="177" font-size="15" font-weight="500" fill="#17212b">Profile · Projects · Tools</text>
+<text x="777" y="177" font-size="13" font-weight="600" fill="#65707b">EN   RU   KK</text>
+<rect x="929" y="151" width="155" height="37" rx="6" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="943" y="173.7" font-size="12" font-weight="600" fill="#17212b">Sign in with Google</text>
+<line x1="40" y1="200" x2="1120" y2="200" stroke="#d5dce2"/>
+<text x="76" y="235" font-size="14" font-weight="500" fill="#65707b">Background · Work · Learning · Interests · Plans · Contact</text>
+<line x1="76" y1="253" x2="1084" y2="253" stroke="#d5dce2"/>
+</g>
+<g id="mobile-header">
+<rect x="1170" y="130" width="390" height="1500" rx="20" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="1194" y="173" font-size="16" font-weight="700" fill="#17212b">YOUR NAME</text>
+<rect x="1395" y="149" width="141" height="34" rx="6" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="1409" y="170.2" font-size="12" font-weight="600" fill="#17212b">Google sign-in</text>
+<text x="1194" y="207" font-size="13" font-weight="500" fill="#17212b">Profile · Projects · Tools</text>
+<text x="1440" y="207" font-size="12" font-weight="600" fill="#65707b">EN RU KK</text>
+<line x1="1170" y1="227" x2="1560" y2="227" stroke="#d5dce2"/>
+<text x="1194" y="252" font-size="12" font-weight="500" fill="#65707b">On this page: About · Work · More</text>
+</g>
+<g id="desktop-introduction">
+<text x="76" y="305" font-size="12" font-weight="700" fill="#65707b">YOUR NAME</text>
+<text x="76" y="353" font-size="36" font-weight="600" fill="#17212b">A short introduction. Then the work.</text>
+<text x="76" y="387" font-size="16" font-weight="400" fill="#65707b">One owner-approved sentence about you and the things you build.</text>
+</g>
+<g id="desktop-selected-work">
+<text x="76" y="436" font-size="23" font-weight="600" fill="#17212b">Explore my projects</text>
+<text x="838" y="436" font-size="13" font-weight="400" fill="#65707b">Separate project &amp; tool pages ↗</text>
+<rect x="76" y="458" width="492" height="208" rx="10" fill="#f3f5f7" stroke="#d5dce2" stroke-width="1"/>
+<text x="98" y="488" font-size="12" font-weight="700" fill="#65707b">01</text>
+<text x="98" y="520" font-size="20" font-weight="600" fill="#17212b">Video Presentation Generator</text>
+<text x="98" y="549" font-size="14" font-weight="400" fill="#65707b">Notes → editable storyboard</text>
+<line x1="98" y1="575" x2="546" y2="575" stroke="#d5dce2"/>
+<text x="98" y="600" font-size="13" font-weight="400" fill="#65707b">Approved demo and project context</text>
+<rect x="98" y="614" width="126" height="32" rx="6" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="112" y="634.55" font-size="13" font-weight="600" fill="#17212b">View project</text>
+<rect x="236" y="614" width="100" height="32" rx="6" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="250" y="634.55" font-size="13" font-weight="600" fill="#17212b">Try tool</text>
+<text x="354" y="635" font-size="12" font-weight="400" fill="#65707b">Separate pages ↗</text>
+<rect x="590" y="458" width="492" height="208" rx="10" fill="#f3f5f7" stroke="#d5dce2" stroke-width="1"/>
+<text x="612" y="488" font-size="12" font-weight="700" fill="#65707b">02</text>
+<text x="612" y="520" font-size="20" font-weight="600" fill="#17212b">Interview Platform</text>
+<text x="612" y="549" font-size="14" font-weight="400" fill="#65707b">Voice practice → useful feedback</text>
+<line x1="612" y1="575" x2="1060" y2="575" stroke="#d5dce2"/>
+<text x="612" y="600" font-size="13" font-weight="400" fill="#65707b">Approved demo and project context</text>
+<rect x="612" y="614" width="126" height="32" rx="6" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="626" y="634.55" font-size="13" font-weight="600" fill="#17212b">View project</text>
+<rect x="750" y="614" width="100" height="32" rx="6" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="764" y="634.55" font-size="13" font-weight="600" fill="#17212b">Try tool</text>
+<text x="868" y="635" font-size="12" font-weight="400" fill="#65707b">Separate pages ↗</text>
+<rect x="76" y="701" width="215" height="38" rx="6" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="90" y="724.55" font-size="13" font-weight="600" fill="#17212b">Meet the person behind them ↓</text>
+<text x="310" y="725" font-size="14" font-weight="400" fill="#65707b">Background, learning, interests and plans below.</text>
+</g>
+<g id="mobile-introduction">
+<text x="1194" y="294" font-size="10" font-weight="700" fill="#65707b">YOUR NAME</text>
+<text x="1194" y="330" font-size="27" font-weight="600" fill="#17212b">A brief introduction.</text>
+<text x="1194" y="358" font-size="13" font-weight="400" fill="#65707b">One owner-approved sentence about you.</text>
+<text x="1194" y="402" font-size="20" font-weight="600" fill="#17212b">Explore my projects</text>
+<rect x="1194" y="422" width="342" height="145" rx="9" fill="#f3f5f7" stroke="#d5dce2" stroke-width="1"/>
+<text x="1210" y="450" font-size="16" font-weight="600" fill="#17212b">Video Presentation Generator</text>
+<text x="1210" y="475" font-size="13" font-weight="400" fill="#65707b">Notes → editable storyboard</text>
+<text x="1210" y="499" font-size="12" font-weight="400" fill="#65707b">Project context and approved demo</text>
+<rect x="1210" y="522" width="121" height="30" rx="6" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="1224" y="541.2" font-size="12" font-weight="600" fill="#17212b">View project ↗</text>
+<rect x="1341" y="522" width="94" height="30" rx="6" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="1355" y="541.2" font-size="12" font-weight="600" fill="#17212b">Try tool ↗</text>
+<rect x="1194" y="582" width="342" height="145" rx="9" fill="#f3f5f7" stroke="#d5dce2" stroke-width="1"/>
+<text x="1210" y="610" font-size="16" font-weight="600" fill="#17212b">Interview Platform</text>
+<text x="1210" y="635" font-size="13" font-weight="400" fill="#65707b">Voice practice → feedback</text>
+<text x="1210" y="659" font-size="12" font-weight="400" fill="#65707b">Project context and approved demo</text>
+<rect x="1210" y="682" width="121" height="30" rx="6" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="1224" y="701.2" font-size="12" font-weight="600" fill="#17212b">View project ↗</text>
+<rect x="1341" y="682" width="94" height="30" rx="6" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="1355" y="701.2" font-size="12" font-weight="600" fill="#17212b">Try tool ↗</text>
+<rect x="1194" y="749" width="207" height="35" rx="6" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="1208" y="771.05" font-size="13" font-weight="600" fill="#17212b">More about the person ↓</text>
+</g>
+<g id="desktop-profile-sections">
+<text x="76" y="819" font-size="23" font-weight="600" fill="#17212b">Education &amp; background</text>
+<text x="76" y="851" font-size="15" font-weight="400" fill="#65707b">Owner-approved education and background summary.</text>
+<rect x="76" y="874" width="492" height="164" rx="8" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="96" y="905" font-size="16" font-weight="600" fill="#17212b">Education</text>
+<text x="96" y="932" font-size="14" font-weight="400" fill="#65707b">University · major · previous high school</text>
+<text x="96" y="955" font-size="14" font-weight="400" fill="#65707b">Selected subjects and learning highlights</text>
+<line x1="96" y1="974" x2="547" y2="974" stroke="#d5dce2"/>
+<text x="96" y="1005" font-size="14" font-weight="500" fill="#65707b">Public background summary</text>
+<rect x="590" y="874" width="494" height="164" rx="8" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="612" y="905" font-size="15" font-weight="600" fill="#17212b">Interests</text>
+<text x="769" y="905" font-size="15" font-weight="600" fill="#17212b">Achievements</text>
+<text x="935" y="905" font-size="15" font-weight="600" fill="#17212b">Activities</text>
+<line x1="612" y1="921" x2="1062" y2="921" stroke="#d5dce2"/>
+<text x="612" y="946" font-size="13" font-weight="400" fill="#65707b">Selected interests</text>
+<text x="612" y="967" font-size="13" font-weight="400" fill="#65707b">and brief context</text>
+<text x="769" y="946" font-size="13" font-weight="400" fill="#65707b">Approved examples</text>
+<text x="769" y="967" font-size="13" font-weight="400" fill="#65707b">and evidence</text>
+<text x="935" y="946" font-size="13" font-weight="400" fill="#65707b">Extracurricular</text>
+<text x="935" y="967" font-size="13" font-weight="400" fill="#65707b">participation</text>
+<text x="612" y="1012" font-size="13" font-weight="400" fill="#65707b">Short, factual sections with approved examples.</text>
+<text x="76" y="1086" font-size="23" font-weight="600" fill="#17212b">Future plans</text>
+<text x="76" y="1118" font-size="15" font-weight="400" fill="#65707b">A concise, public summary of future study or career plans.</text>
+<text x="76" y="1143" font-size="15" font-weight="400" fill="#65707b">More detailed background and plans are available after sign-in.</text>
+<rect x="76" y="1181" width="1008" height="164" rx="10" fill="#edf2f6" stroke="#d5dce2" stroke-width="1"/>
+<rect x="99" y="1214" width="16" height="14" rx="3" fill="none" stroke="#65707b" stroke-width="1.5"/>
+<path d="M 103 1214 V 1210 A 4 4 0 0 1 111 1210 V 1214" fill="none" stroke="#65707b" stroke-width="1.5"/>
+<text x="128" y="1225" font-size="20" font-weight="600" fill="#17212b">More background &amp; future plans</text>
+<text x="99" y="1257" font-size="15" font-weight="400" fill="#65707b">Additional fixed information, available after Google sign-in.</text>
+<rect x="99" y="1284" width="179" height="36" rx="6" fill="#17212b" stroke="#17212b" stroke-width="1"/>
+<text x="113" y="1306.9" font-size="14" font-weight="600" fill="#ffffff">Sign in with Google</text>
+<text x="297" y="1308" font-size="13" font-weight="400" fill="#65707b">Return to this section after sign-in.</text>
+<text x="76" y="1392" font-size="23" font-weight="600" fill="#17212b">Contact</text>
+<text x="76" y="1425" font-size="15" font-weight="400" fill="#65707b">An owner-approved professional link or contact destination.</text>
+<rect x="76" y="1448" width="182" height="36" rx="6" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="90" y="1470.9" font-size="14" font-weight="600" fill="#17212b">Open contact route ↗</text>
+<line x1="76" y1="1523" x2="1084" y2="1523" stroke="#d5dce2"/>
+<text x="76" y="1555" font-size="14" font-weight="600" fill="#17212b">YOUR NAME</text>
+<text x="76" y="1580" font-size="12" font-weight="400" fill="#65707b">One profile. Projects and tools open on their own pages.</text>
+<text x="900" y="1555" font-size="13" font-weight="500" fill="#65707b">Privacy    EN RU KK</text>
+</g>
+<g id="mobile-profile-sections" transform="translate(0 18)">
+<text x="1194" y="837" font-size="20" font-weight="600" fill="#17212b">Education &amp; background</text>
+<rect x="1194" y="856" width="342" height="117" rx="8" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="1210" y="883" font-size="14" font-weight="400" fill="#65707b">University · major · previous school</text>
+<text x="1210" y="910" font-size="14" font-weight="400" fill="#65707b">Selected subjects</text>
+<text x="1210" y="937" font-size="14" font-weight="400" fill="#65707b">Public background summary</text>
+<rect x="1194" y="992" width="342" height="111" rx="8" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="1210" y="1019" font-size="14" font-weight="600" fill="#17212b">Interests</text>
+<text x="1350" y="1019" font-size="14" font-weight="600" fill="#17212b">Achievements</text>
+<line x1="1210" y1="1034" x2="1520" y2="1034" stroke="#d5dce2"/>
+<text x="1210" y="1059" font-size="12" font-weight="400" fill="#65707b">Selected examples</text>
+<text x="1350" y="1059" font-size="12" font-weight="400" fill="#65707b">Approved evidence</text>
+<text x="1210" y="1086" font-size="12" font-weight="400" fill="#65707b">Activities: approved extracurricular context</text>
+<text x="1194" y="1144" font-size="20" font-weight="600" fill="#17212b">Future plans</text>
+<text x="1194" y="1171" font-size="14" font-weight="400" fill="#65707b">A concise public summary of future</text>
+<text x="1194" y="1192" font-size="14" font-weight="400" fill="#65707b">study or career plans.</text>
+<rect x="1194" y="1220" width="342" height="177" rx="9" fill="#edf2f6" stroke="#d5dce2" stroke-width="1"/>
+<rect x="1210" y="1243" width="16" height="14" rx="3" fill="none" stroke="#65707b" stroke-width="1.5"/>
+<path d="M 1214 1243 V 1239 A 4 4 0 0 1 1222 1239 V 1243" fill="none" stroke="#65707b" stroke-width="1.5"/>
+<text x="1237" y="1252" font-size="17" font-weight="600" fill="#17212b">More about me</text>
+<text x="1210" y="1284" font-size="14" font-weight="400" fill="#65707b">More detailed background</text>
+<text x="1210" y="1307" font-size="14" font-weight="400" fill="#65707b">and future plans.</text>
+<rect x="1210" y="1330" width="183" height="35" rx="6" fill="#17212b" stroke="#17212b" stroke-width="1"/>
+<text x="1224" y="1352.4" font-size="14" font-weight="600" fill="#ffffff">Sign in with Google</text>
+<text x="1210" y="1381" font-size="12" font-weight="400" fill="#65707b">Returns to this section.</text>
+<text x="1194" y="1439" font-size="20" font-weight="600" fill="#17212b">Contact</text>
+<text x="1194" y="1467" font-size="13" font-weight="400" fill="#65707b">Approved professional destination</text>
+<rect x="1194" y="1485" width="186" height="34" rx="6" fill="#ffffff" stroke="#d5dce2" stroke-width="1"/>
+<text x="1208" y="1506.55" font-size="13" font-weight="600" fill="#17212b">Open contact route ↗</text>
+<line x1="1194" y1="1544" x2="1536" y2="1544" stroke="#d5dce2"/>
+<text x="1194" y="1573" font-size="13" font-weight="500" fill="#65707b">Privacy</text>
+<text x="1445" y="1573" font-size="12" font-weight="600" fill="#65707b">EN RU KK</text>
+</g>
+<text x="40" y="1660" font-size="13" font-weight="400" fill="#65707b">Fixed owner profile · Three languages · Protected details load after sign-in · No profile editor or profile MCP tools</text>
+</svg>

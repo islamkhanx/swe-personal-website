@@ -4,7 +4,7 @@ Use this register to follow a product goal from design to the check on the hoste
 
 The [design draft](design.md) maps the PostgreSQL-only application storage/queue baseline, static Vue, FastAPI/FastMCP and dedicated PWS Clerk development application to these checks. Google is the only sign-in provider. TC-13 and TC-14 retain their IDs with the owner’s revised profile-access meaning; TC-26 adds the authenticated MCP connection and permission check. No change records a test as passed. The exact write-tool catalogue remains open.
 
-The long-profile page and protected-content categories are selected. The answer “Nothing only my profile read” is recorded as scope clarification Q-16; live-tool and MCP tests remain the prior planned checks until its target is clear. No test is canceled or marked passed by this revision.
+The profile is one static, authored page belonging to the owner. Q-16 is resolved: the profile has no MCP interface or runtime editor. TC-13 covers the fixed public/protected content boundary; TC-26 covers side-project MCP permissions and the absence of profile tools/resources. The accepted live-tool tests remain planned. No test is marked passed by this revision.
 
 ## Portfolio visitors
 
@@ -42,12 +42,12 @@ An interview candidate wants speaking practice and feedback they can use. Design
 
 ## Owner profile access and private saved work
 
-Only the website owner has a visible profile. Its designated additional information is available to every reader authenticated through PWS Clerk and Google. Saved work remains private to its creator. Reader profiles, directories and named-recipient grants are outside the current scope. [Prototype (ISL-8)](https://linear.app/islamkhanx/issue/ISL-8)
+Only the website owner has a visible profile, maintained as fixed authored content. Its designated additional information is available to every reader authenticated through PWS Clerk and Google. Saved work remains private to its creator. Reader profiles, directories and named-recipient grants are outside the current scope. [Prototype (ISL-8)](https://linear.app/islamkhanx/issue/ISL-8)
 
 | Test | Requirement | Story and criterion | Check on the hosted site | Result |
 | --- | --- | --- | --- | --- |
 | TC-07 | FR-09, FR-17, NFR-09 | US-04 / AC-07 | Save an edited storyboard and finish a test interview. Sign out and back in, then repeat the check after a service restart and after redeployment. The creator can reopen and edit the saved scene. The candidate can open the text of every question and completed answer in order, together with the same final assessment. | Planned |
-| TC-13 | FR-09, FR-10, FR-11, FR-12, FR-13, NFR-04, NFR-05, NFR-09 | US-07 / AC-13 | Use approved public and signed-in-only owner-profile fixtures, including a protected asset. The gated fixtures represent more detailed background and future plans on the same long profile page. A fresh guest sees the public content only. Two independent Google accounts in the PWS Clerk application can both find and read the additional information. Neither reader acquires a visible profile. After browser sign-out, direct protected page/API/asset requests are denied. Inspect public HTML, bundles, repository content and evidence for zero protected payloads. Verify the owner-content classification after restart and redeploy. | Planned |
+| TC-13 | FR-09, FR-10, FR-11, FR-12, FR-13, NFR-04, NFR-05, NFR-09 | US-07 / AC-13 | Use approved public and signed-in-only owner-profile fixtures, including a protected asset. The gated fixtures represent more detailed background and future plans on the same long profile page. A fresh guest sees the public content only. Two independent Google accounts in the PWS Clerk application can both find and read the additional information. Neither reader acquires a visible profile, and the owner profile presents no editing controls. After browser sign-out, direct protected page/API/asset requests are denied. Inspect public HTML, bundles, repository content and evidence for zero protected payloads. Verify that the fixed content and its public/protected separation remain correct after restart and redeploy. | Planned |
 | TC-14 | FR-12, FR-13, FR-17, NFR-04, NFR-05 | US-07 / AC-14 | Create independent storyboards and completed interviews under accounts A and B. Each can reopen its own work and read the owner’s additional profile information. From each account, check lists and direct requests for the other’s storyboard, text dialogue and final assessment: none may be listed or returned. Repeat unauthenticated. Site ownership must not grant automatic access to another account’s saved work. Pair with TC-26 for MCP access. | Planned |
 
 ## Connected agents
@@ -56,7 +56,7 @@ An external agent connects through Clerk OAuth with Google sign-in and acts on t
 
 | Test | Requirement | Story and criterion | Check on the hosted site | Result |
 | --- | --- | --- | --- | --- |
-| TC-26 | FR-09, FR-12, FR-17, FR-19, NFR-05, NFR-09 | US-08 / AC-19 | Connect a supported MCP client through the dedicated PWS Clerk development application using Google sign-in. Verify that the connected identity maps to the same application account used by the website. With the approved tool catalogue, compare API/MCP access to the owner’s signed-in-only content, own saved work and the other account’s saved work. Both transports must enforce the same permissions; an account ID supplied as an argument cannot grant access. Reject missing, invalid or expired credentials. Exercise the documented agent-authorization revocation path separately from browser sign-out, and record its observed enforcement. Verify that the account mapping survives a service restart. | Planned |
+| TC-26 | FR-09, FR-17, FR-19, NFR-05, NFR-09 | US-08 / AC-19 | Connect a supported MCP client through the dedicated PWS Clerk development application using Google sign-in. Verify that the connected identity maps to the same application account used by the website. Inspect the approved service catalogue: no profile tools or resources may be exposed. Compare API/MCP access to permitted service operations, own saved work and the other account’s saved work. Both transports must enforce the same service permissions; an account ID supplied as an argument cannot grant access. Reject missing, invalid or expired credentials. Exercise the documented agent-authorization revocation path separately from browser sign-out, and record its observed enforcement. Verify that the account mapping survives a service restart. | Planned |
 
 ## Coursework review
 

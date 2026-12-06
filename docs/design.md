@@ -1,12 +1,12 @@
 # Website design and decision Q&A
 
-**6 December 2026 · ISL-7 · Profile layout selected; live-tool scope clarification pending**
+**6 December 2026 · ISL-7 · Single static owner profile; profile excluded from MCP; two layout options for review**
 
 [Requirements](requirements.md) · [Acceptance tests](acceptance-tests.md) · [Decision history](requirements-interview.md) · [Design task](https://linear.app/islamkhanx/issue/ISL-7)
 
 ## Accepted direction and current status
 
-The site presents **only the owner's profile**, organised as **one longer profile page with separate project and tool pages**. Its approved public portion is readable by anyone; **more detailed background and future plans** are the selected categories available after sign-in. Exact facts and copy still need approval. Accounts exist for authentication and private saved work. Member profiles, a directory and named-recipient profile sharing are superseded.
+The site presents **one fixed, authored profile belonging to the owner**, organised as **one longer profile page with separate project and tool pages**. Its approved public portion is readable by anyone; **more detailed background and future plans** are the selected categories available after sign-in. Exact facts and copy still need approval. Accounts exist for authentication and private saved work. The profile has no runtime editor, CMS or MCP interface. Member profiles, a directory and named-recipient profile sharing are superseded.
 
 The owner selected a dedicated **Clerk development application with Google as the only sign-in method**, for both the website and connected agents. The frontend remains static Vue; the backend remains FastAPI with FastMCP.
 
@@ -20,16 +20,17 @@ The owner prefers **PostgreSQL alone if it can cover state and queues**, and acc
 | D-04 | FastAPI backend with FastMCP agent access. | Accepted |
 | D-05 | Clerk development application dedicated to PWS; Google-only sign-in. | Accepted |
 | D-06 | Agents authenticate through Clerk/Google and act with the same account boundaries as website users. | Accepted |
-| D-07 | Only the owner's profile, with public and signed-in sections. | Accepted; replaces member-profile/sharing subsystem |
+| D-07 | One static, authored owner profile, with public and signed-in sections. | Accepted; replaces member-profile/sharing subsystem |
 | D-08 | Shared application services behind browser API and MCP. | Engineering recommendation |
 | D-09 | Procrastinate with psycopg for PostgreSQL jobs, in a separately supervised worker. | Engineering recommendation |
 | D-10 | Pre-render approved public pages; fetch protected content through APIs. | Engineering recommendation |
 | D-11 | Stateless Streamable HTTP MCP with explicit workflow IDs. | Engineering recommendation |
-| D-12 | Owner content editing workflow and exact MCP write tools. | Open; no CMS or publication tool implied |
+| D-12 | Maintain the fixed profile as approved authored content; no profile editor or CMS. | Resolved by the owner's clarification |
 | D-13 | One longer profile page, with separate project and tool pages. | Accepted |
 | D-14 | Sign-in unlocks more detailed background and future plans. | Accepted categories; exact content remains to be approved |
+| D-15 | MCP serves side-project services only; the profile is not exposed through MCP tools or resources. | Accepted scope; exact service tool catalogue remains open |
 
-**Scope clarification Q-16.** In response to the editable-storyboard question, the owner wrote “Nothing only my profile read”. Its target needs clarification: read-only agent access, a read-only website with project demonstrations, or removing scene editing while keeping generation. The existing live-tool requirements and candidate MCP operations remain the prior baseline pending that answer; no cancellation or approval is inferred.
+**Scope clarification Q-16 resolved.** The owner clarified: “1.st profile doesn’t need mcp, 2nd profile is single and static, it is my profile”. This selects one fixed owner profile and excludes profile read, edit, publication and visibility operations from MCP. It does not cancel the previously accepted live storyboard and interview workflows. Exact service MCP operations remain an open design choice.
 
 This is the design stage. Clerk provisioning, MCP endpoint registration, implementation, live testing and teacher design approval have not occurred.
 
@@ -48,9 +49,9 @@ flowchart TD
     Worker --> Engines["Private project adapters"]
 ```
 
-Clerk establishes identity. FastAPI and FastMCP validate the appropriate credentials and pass a verified actor into the same application services. Those services enforce public/signed-in content access, private-work ownership and operation-specific permissions.
+Clerk establishes identity. FastAPI and FastMCP validate the appropriate credentials and pass a verified actor into shared side-project application services, which enforce private-work ownership and operation-specific permissions. Public profile content is part of the static frontend. Fixed protected profile content is returned through an authenticated HTTP route; it is not exposed through MCP.
 
-A modular backend contains identity integration, owner content, storyboards, interviews and job/recovery modules. Process roles can be supervised separately without turning them into separate product microservices. Existing video/interview source remains private; inspect those engines before finalizing adapters, storage ownership and runtime placement.
+A modular backend contains identity integration, fixed protected-content delivery, storyboards, interviews and job/recovery modules. Process roles can be supervised separately without turning them into separate product microservices. Existing video/interview source remains private; inspect those engines before finalizing adapters, storage ownership and runtime placement.
 
 ### Where state lives
 
@@ -58,7 +59,7 @@ A modular backend contains identity integration, owner content, storyboards, int
 | --- | --- |
 | Authentication sessions, Google login and agent OAuth grants | Clerk |
 | Stable application account identity | PostgreSQL mapping to Clerk user ID |
-| Owner content classification and protected text | PostgreSQL; only an approved public projection may enter static assets |
+| Fixed owner profile | Approved public content in the static build; protected authored content in a private server-side source, delivered only after authentication |
 | Storyboard requests, scenes, revisions and jobs | PostgreSQL |
 | Interview sessions, ordered completed text turns and assessments | PostgreSQL |
 | Background queue, retry schedule and worker recovery metadata | Procrastinate's PostgreSQL schema |
@@ -117,27 +118,26 @@ Keep FastMCP stateless at the transport layer and use explicit application job/s
 | Designated additional owner information | Denied | Read | Read |
 | Start either live tool | Sign-in required | Allowed within chosen usage limits | Same |
 | Saved storyboard or interview | Denied | Own records only | Own records only |
-| Edit/publish owner profile content | Denied | Denied | Owner workflow to be selected |
+| Maintain the fixed owner profile | — | — | Update approved content sources and redeploy; no runtime editor |
 
-Authenticated agents follow the corresponding account column and their granted tool scopes. Website ownership does not grant implicit access to other people's private work.
+Authenticated agents can access only approved side-project tools and resources under the corresponding account and granted scopes. The profile is not in the MCP catalogue. Website ownership does not grant implicit access to other people's private work.
 
-Mandatory coursework topics remain discoverable in the public portion. The owner still needs to choose the extra information to place behind sign-in. Keep protected data and assets out of the public repository, build and demonstrations; hiding a frontend element is not access control. Protected responses require a private/no-store cache policy and server-side checks on asset downloads.
+Mandatory coursework topics remain discoverable in the public portion. The selected extra categories are more detailed background and future plans; their exact facts and copy still need approval. Keep protected data and assets out of the public repository, build and demonstrations; hiding a frontend element is not access control. Protected responses require a private/no-store cache policy and server-side checks on asset downloads.
 
 No new public member profile, member directory, recipient grant or sharing UI is required. Clerk's account controls are authentication settings, not a public website profile.
 
 ### Candidate MCP tools
 
-The exact catalogue is an open product choice:
+The exact side-project catalogue is an open product choice. The fixed profile has no MCP tools or resources:
 
 | Tool family | Proposed behavior |
 | --- | --- |
-| Read owner information | Return public and signed-in content permitted to the caller |
 | Create storyboard | Note + language + stable submission ID → durable job ID |
 | Read job / saved storyboard | Only caller-owned work |
 | Edit scene | Only caller-owned scene, with expected revision |
 | Read interview history | Only caller-owned committed dialogue and assessment |
 
-Profile publication, deletion and interview control through MCP require explicit capability decisions. Do not expose all REST routes automatically.
+Service deletion and interview control through MCP require explicit capability decisions. Profile read/edit/publication/visibility operations are excluded. Do not expose all HTTP routes automatically.
 
 ## Durable workflows
 
@@ -229,7 +229,7 @@ classDiagram
     InterviewSession "1" --> "0..1" Assessment : retains
 ```
 
-Owner content is a separate section model with locale, approved content and audience classification `public` or `signed_in`. It is not a profile attached to every account. The queue library owns its queue tables; application history remains independent of completed-job pruning.
+The owner profile uses fixed authored content and translations, with public content separated from protected content at the source/build boundary. It needs no profile table, CRUD API, publication controls or per-account profile record. Protected content stays in a private server-side source and is returned through authenticated HTTP. The queue library owns its queue tables; application history remains independent of completed-job pruning.
 
 ### Audio deletion
 
@@ -253,7 +253,7 @@ Use equivalent `kk`, `ru` and `en` routes. Changing UI language preserves the cu
 | `/:locale/app/interviews/:id` | Voice practice, recovery, dialogue and assessment | Candidate only |
 | `/:locale/connect` | Agent connection instructions and available capabilities | Instructions may be public; tool execution authenticated |
 
-The owner chose one longer profile page. Do not create a separate About page. Use section navigation on the profile and separate pages for projects/tools. Preserve the current section when switching language or returning from sign-in. Exact section labels and the owner editing workflow remain open. Live-tool page behavior remains subject to Q-16.
+The owner chose one longer profile page. Do not create a separate About page. Use section navigation on the profile and separate pages for projects/tools. Preserve the current section when switching language or returning from sign-in. Exact section labels remain a layout/content choice. Profile maintenance uses approved authored sources. The live-tool requirements remain unchanged by the profile clarification.
 
 | Surface | Desktop direction | Mobile direction |
 | --- | --- | --- |
@@ -263,7 +263,18 @@ The owner chose one longer profile page. Do not create a separate About page. Us
 | Saved work | Separate storyboard and interview entries | Compact resume/open cards |
 | Protected owner information | More detailed background and future plans unlock in the same profile after Clerk sign-in | Return to the selected detail section after sign-in |
 
-This is a layout brief. Actual editable desktop/mobile wireframes remain to be produced after the next product/UI choices. Include empty, loading, invalid-input, denied-access, microphone-waiting/denied, listening, transcribing, speaking, disconnect/resume and failed-generation states.
+### Profile layout options
+
+Two editable low-fidelity options are ready for review. Each contains a desktop and mobile arrangement of the same single owner profile, with placeholders instead of personal facts. These are design alternatives, not approved final styling or implemented screens.
+
+| Option | Opening and order | Trade-off | Editable source and preview |
+| --- | --- | --- | --- |
+| A · Introduction first | A personal introduction leads, followed by selected work and background; the long page continues through the required public topics, future plans and contact. | Recommended for the primary portfolio audience: establishes who built the work before visitors explore it. Projects remain one navigation action away. | [SVG](wireframes/profile-intro-first.svg) · [PNG](wireframes/profile-intro-first.png) |
+| B · Work first | A compact identity block leads directly into the project showcase; background and the other profile sections follow. | Makes project discovery faster while giving the personal introduction less initial space. | [SVG](wireframes/profile-work-first.svg) · [PNG](wireframes/profile-work-first.png) |
+
+Both preserve separate project/tool pages, Google-only sign-in, language selection and fixed additional background/future-plan sections revealed after sign-in. They contain no profile-editing controls. Any signed-in content shown in a design state is sample text only.
+
+Other service wireframes remain to be produced. Include empty, loading, invalid-input, denied-access, microphone-waiting/denied, listening, transcribing, speaking, disconnect/resume and failed-generation states.
 
 ## Q&A record and next decisions
 
@@ -272,23 +283,23 @@ This is a layout brief. Actual editable desktop/mobile wireframes remain to be p
 | Q-01 · Profile visibility granularity | Resolved by scope change: only owner profile, public plus signed-in information |
 | Q-02 · Sign-in providers | Resolved: Clerk development app, Google only |
 | Q-03 · Agent audience/authentication | Resolved: Clerk/Google-authenticated connections acting under the same account/access model |
-| Q-04 · Member-profile editing/defaults | Retired: member profiles removed; owner editing workflow becomes Q-15 |
+| Q-04 · Member-profile editing/defaults | Retired: member profiles removed; the one owner profile is static authored content |
 | Q-05 · Named-recipient sharing | Retired: signed-in owner sections replace recipient grants |
-| Q-06 · Exact MCP operations | Open; Q-16 may limit agents to profile reading |
-| Q-07 · Editable storyboard scene fields | Answer received: “Nothing only my profile read”; clarify its target in Q-16 before changing the live-tool scope |
+| Q-06 · Exact MCP operations | Open for side-project services only; profile tools and resources are excluded |
+| Q-07 · Editable storyboard scene fields | Exact fields remain open under the accepted editable-storyboard requirement; Q-16 clarified the fixed profile, not scene controls |
 | Q-08 · Interview preparation and interaction | Open |
-| Q-09 · Visual direction and navigation | Open |
+| Q-09 · Visual direction and navigation | Two editable desktop/mobile profile options drafted; opening hierarchy awaits owner choice |
 | Q-10 · Exact public/protected facts, assets and contact destination | Protected categories selected: more detailed background and future plans. Exact content and public contact/assets remain open |
 | Q-11 · Existing engine contracts and deployment readiness | Inspect before selecting adapters |
 | Q-12 · Deployment arrangement and concrete monthly cost | Open; PostgreSQL-only topology selected |
 | Q-13 · Queue/state feasibility | Resolved at design level: PostgreSQL + Procrastinate; runtime validation pending |
 | Q-14 · Public profile page structure | Resolved: one longer profile page with separate project and tool pages |
-| Q-15 · How the owner updates content | Open; no CMS implied |
-| Q-16 · Target of “Nothing only my profile read” | Clarify whether this limits MCP, replaces live tools with read-only demonstrations, or removes storyboard editing only |
+| Q-15 · How the owner updates content | Retired as a product question: fixed authored content, no runtime profile editor or CMS |
+| Q-16 · Target of “Nothing only my profile read” | Resolved: one static owner profile; no profile MCP interface |
 
-Ask Q-16 next: its answer changes the live-tool and/or MCP boundary. The additional-content categories and long-page structure are settled. Exact facts/assets still require approval for their audience; selecting a category does not approve publishing personal material from conversation history.
+Next compare the introduction-first and work-first wireframes. Profile ownership, static authoring, the absence of profile MCP, additional-content categories and the long-page structure are settled. Exact facts/assets still require approval for their audience; selecting a category does not approve publishing personal material from conversation history.
 
-Then resolve visual direction, interview setup, MCP writes, engine integration and priced deployment. No answer is inferred from silence.
+Then resolve styling, storyboard/interview interaction details, side-project MCP operations, engine integration and priced deployment. No answer is inferred from silence.
 
 ## Traceability and review
 
@@ -299,7 +310,7 @@ Then resolve visual direction, interview setup, MCP writes, engine integration a
 | Storyboard recovery and preview | FR-14, FR-17–18; TC-03–04, TC-07, TC-09, TC-21, TC-24 |
 | Voice recovery and assessment | FR-15, FR-17–18; TC-05–07, TC-10, TC-25 |
 | Audio deletion | NFR-10; TC-08 |
-| Clerk-authenticated MCP | FR-19 / US-08 / AC-19; TC-26 |
+| Clerk-authenticated side-project MCP, excluding profile tools | FR-19 / US-08 / AC-19; TC-26 |
 | Desktop/mobile, keyboard and languages | NFR-01–03, NFR-08; TC-17–19, TC-23 |
 | Editable sources and documented build | NFR-07; TC-12, TC-22 |
 
