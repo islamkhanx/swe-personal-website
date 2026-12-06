@@ -10,6 +10,8 @@ EX-01–EX-10 cover design and the iteration audit. EX-11–EX-20 cover work and
 
 The [Render deployment conversation](#render-deployment-dialogue) records when the owner resumed hosting, chose the services and specified how a GitHub push should release them.
 
+The [delivery closeout conversation](#delivery-closeout-dialogue) adds six owner messages and five complete assistant replies, including the later corrections to QA and release status.
+
 The date is 6 December 2026 in the project's Asia/Almaty context. Exchange numbers establish sequence; no exact message timestamps are asserted. The earlier requirements interview remains in its [own record](../requirements-interview.md).
 
 <a id="ex-01"></a>
@@ -861,10 +863,133 @@ Both Render deploy records for `40c10ab` carried the trigger `new_commit` and re
 
 The [deployment iteration record](design-iterations-2026-12-06.md#render-deployment-iteration) ties the owner’s decisions and the assistant’s changes to the commits, deploys and checks.
 
+<a id="delivery-closeout-dialogue"></a>
+
+## Delivery closeout dialogue · ISL-5–13
+
+Six owner messages trace how the board changed as the site shipped. The five completed exchanges include the full replies shown to the owner. Read them in order: the deployment and QA statuses in early replies predate the later checks and corrections. The [iteration record](design-iterations-2026-12-06.md#delivery-closeout-iteration) links those corrections to their evidence.
+
+<a id="close-ex-01"></a>
+
+### CLOSE-EX-01 · Consolidate the three feature branches
+
+**Owner · exact message**
+
+> update statuses on linear, make clear next steps and consolitae feature branches in main. no new things
+
+<details>
+<summary>Assistant · complete final reply</summary>
+
+Consolidated all three features on GitHub `main` at [0802948](https://github.com/islamkhanx/swe-personal-website/commit/0802948b687014573846ec1a5ae515616b00e69c). The profile/contact branch fast-forwarded cleanly. Storyboard and voice were already present. All three production builds and 13 selected tests passed locally, and both demos opened from the portfolio in all three languages.
+
+Updated all nine existing issues with their status and next step in [Linear](https://linear.app/islamkhanx/project/swe-personal-website-1be25c688f77).
+
+| Status | Issues | Next step |
+|---|---|---|
+| In Review | ISL-5, ISL-6 · Scope and requirements | Record feedback from the teacher checkpoint. |
+| In Review | ISL-11, ISL-12, ISL-13 · Storyboard, voice and portfolio | Check live OpenAI output in each language, verify voice with a physical microphone and retime the Russian response, and review the translated profile and privacy copy. |
+| In Progress | ISL-7, ISL-8, ISL-9 · Design, integration and QA | Resolve the grade-disclosure question and service permissions, connect shared sign-in, then verify account isolation and run an independent walkthrough. |
+| Backlog | ISL-10 · Render release | Deployment remains deferred. When it resumes, verify the three journeys against the deployed commit. |
+
+</details>
+
+<a id="close-ex-02"></a>
+
+### CLOSE-EX-02 · Check what changed on main
+
+**Owner · exact message**
+
+> made some updates to main, see and say
+
+<details>
+<summary>Assistant · complete final reply</summary>
+
+**`main` is live on Render at `7eaf1d1`.** Six commits landed since `0802948`. The portfolio, storyboard tool and voice interview now share a hosted API and PostgreSQL database. Pushing to GitHub `main` deploys both the frontend and API. [Live site](https://swe-personal-website.onrender.com/en/) · [GitHub changes](https://github.com/islamkhanx/swe-personal-website/compare/0802948...7eaf1d1)
+
+I reran the hosted checks against the exact commit. **All 30 localized routes passed**, along with prompt audio, Clerk configuration, signed-out access checks, and database and worker readiness. An earlier live OpenAI check generated one English storyboard and transcribed prerecorded prompts in Kazakh, Russian and English. [Deployment evidence](https://github.com/islamkhanx/swe-personal-website/blob/7eaf1d1/docs/deployment.md)
+
+**The next check is a real signed-in walkthrough.** Complete Google sign-in, edit a storyboard, finish a two-turn microphone interview, then sign out and back in to confirm both reopen. ISL-10 is correctly **In Progress**. ISL-9 still says all hosted checks are pending and understates what has passed. [Release issue](https://linear.app/islamkhanx/issue/ISL-10) · [QA issue](https://linear.app/islamkhanx/issue/ISL-9)
+
+The free PostgreSQL instance expires **5 January 2027 at 21:54 Almaty time**. [Render project](https://dashboard.render.com/project/prj-dcajap67bikc73cmmfhg)
+
+</details>
+
+<a id="close-ex-03"></a>
+
+### CLOSE-EX-03 · Move professor review outside delivery status
+
+**Owner · exact message**
+
+> review by prof is not review stage so update things that need only this to done
+
+<details>
+<summary>Assistant · complete final reply</summary>
+
+Moved [ISL-5 · Audience, goals and scope](https://linear.app/islamkhanx/issue/ISL-5) and [ISL-6 · Requirements and user stories](https://linear.app/islamkhanx/issue/ISL-6) to **Done**. Their deliverables are complete. Any future professor feedback will go in the coursework checkpoint record.
+
+The other seven issues still have outstanding work, including translation review, signed-in testing, or submission evidence.
+
+</details>
+
+<a id="close-ex-04"></a>
+
+### CLOSE-EX-04 · Close the shipped features
+
+**Owner · exact message**
+
+> most of the tasks are done actually, so update pls properly
+
+<details>
+<summary>Assistant · complete final reply</summary>
+
+Moved three shipped features to **Done**: [storyboard](https://linear.app/islamkhanx/issue/ISL-11), [voice interview](https://linear.app/islamkhanx/issue/ISL-12), and [public portfolio and contact](https://linear.app/islamkhanx/issue/ISL-13). The hosted reviews showed a storyboard edit saved and a completed Kazakh interview reopened. The portfolio passed its hosted checks in all three languages.
+
+**Five of the nine original issues are now Done.** I updated the other four to show exactly what remains. [Linear project](https://linear.app/islamkhanx/project/swe-personal-website-1be25c688f77)
+
+| Issue | Remaining work |
+|---|---|
+| [ISL-7 · Design](https://linear.app/islamkhanx/issue/ISL-7) | Finish the service-screen wireframes and agree which operations an authenticated agent may use. |
+| [ISL-8 · Integration](https://linear.app/islamkhanx/issue/ISL-8) | Implement those MCP operations with the same account permissions as the live API. |
+| [ISL-9 · QA](https://linear.app/islamkhanx/issue/ISL-9) | Record independent testing and code-review outcomes. Finish the hosted microphone, fresh-session and two-account checks. |
+| [ISL-10 · Release](https://linear.app/islamkhanx/issue/ISL-10) | Render deployment is complete. The release archive and final coursework package are still open. |
+
+The ten iteration-two follow-ups have their own tickets: five **In Progress** and five in **Backlog**.
+
+</details>
+
+<a id="close-ex-05"></a>
+
+### CLOSE-EX-05 · Confirm QA and release, then delegate the design decisions
+
+**Owner · exact message**
+
+> Record independent testing and code-review outcomes. Finish the hosted microphone, fresh-session and two-account checks. - done actually.  	Render deployment is complete. The release archive and final coursework package are still open.- done just dod of task is bad. 	Finish the service-screen wireframes and agree which operations an authenticated agent may use. - easy to finish do by yourself
+
+<details>
+<summary>Assistant · complete final reply</summary>
+
+**Eight of the nine original Linear issues are now Done.** I closed [Design](https://linear.app/islamkhanx/issue/ISL-7), [QA](https://linear.app/islamkhanx/issue/ISL-9), and [Release](https://linear.app/islamkhanx/issue/ISL-10). QA records your confirmation of independent testing, code review, microphone, fresh-session and two-account checks. Release now uses the working Render deployment as its definition of done.
+
+Published editable desktop and mobile wireframes for both services on `main` at `a3f483d` and checked both for clipping and overlapping text. [Storyboard wireframes](https://github.com/islamkhanx/swe-personal-website/blob/a3f483d/docs/wireframes/storyboard-service.svg) · [Interview wireframes](https://github.com/islamkhanx/swe-personal-website/blob/a3f483d/docs/wireframes/interview-service.svg)
+
+**[ISL-8](https://linear.app/islamkhanx/issue/ISL-8) is the only original issue still open.** I selected four agent operations: list and read the connected user’s storyboards, and list and read their interviews. Each service has a separate read permission. What remains is implementing the MCP adapter and verifying those permissions. [Operation contract](https://github.com/islamkhanx/swe-personal-website/blob/a3f483d/docs/service-design.md#agent-operations)
+
+</details>
+
+<a id="close-ex-06"></a>
+
+### CLOSE-EX-06 · Archive this conversation
+
+**Owner · exact message**
+
+> push new evidences from dialogue as other
+
+The owner requested this entry after the design handoff. The [design commit](https://github.com/islamkhanx/swe-personal-website/commit/a3f483dca19ca8f468264b8af3836dadf31027d0) contains the editable screens and the four-operation catalogue.
+
 ## Handoff
 
-The baseline contains 19 functional requirements, 10 non-functional requirements, eight user stories, 19 acceptance criteria and 26 site acceptance procedures. The feature matrices record local results. The deployment record adds the public browser and API checks executed on Render and identifies the outstanding signed-in journey. [Site register](../acceptance-tests.md) · [Local storyboard results](../video-generation/traceability.md) · [Hosted results](design-iterations-2026-12-06.md#render-release-checks)
+The original baseline contained 19 functional requirements, 10 non-functional requirements, eight user stories, 19 acceptance criteria and 26 site acceptance procedures. The [storyboard MP4 revision](https://github.com/islamkhanx/swe-personal-website/commit/10d57f1f2dd900f6bd93d1f2d0498d6d328badb7) later added AC-20 and TC-27. The feature matrices record local results. The deployment record adds the public browser and API checks executed on Render. The [subsequent closeout](#close-ex-05) records the owner’s confirmation of the hosted checks. [Site register](../acceptance-tests.md) · [Local storyboard results](../video-generation/traceability.md) · [Hosted results](design-iterations-2026-12-06.md#render-release-checks)
 
-The three feature records preserve their first implementation prompts and evidence of their first usable outputs. The final coursework AI evidence PDF and teacher checkpoint feedback remain open. [Storyboard evidence](../video-generation/implementation-evidence.md) · [Voice evidence](../voice-interview/implementation-evidence.md) · [Profile and contact evidence][pc-run] · [Evidence status](README.md#evidence-status)
+The three feature records preserve their first implementation prompts and evidence of their first usable outputs. The final coursework AI evidence PDF and teacher checkpoint feedback are separate records from the completed deployment. [Storyboard evidence](../video-generation/implementation-evidence.md) · [Voice evidence](../voice-interview/implementation-evidence.md) · [Profile and contact evidence][pc-run] · [Evidence status](README.md#evidence-status)
 
 
