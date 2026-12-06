@@ -54,7 +54,7 @@ These are authored-content refinements of the selected website direction. They d
 | Manual testing and teacher feedback | A [native Safari check](../video-generation/traceability.md#storyboard-case-register) passed locally. Independent participant testing and teacher checkpoint feedback are pending. |
 | Iteration completion | **Two completed product/requirements/design iterations, confirmed by the owner:** general website concept → focused personal website with services/current design. [Change record](design-iterations-2026-12-06.md#two-completed-project-iterations). Teacher checkpoint evidence remains separate. |
 | T2 content refinement | CI-01 and CI-02 preserve the work and education content passes, their corrections, actual editorial checks, publication approval and immutable commits. Remaining content, exact translation review and the coursework grade-disclosure conflict remain open. |
-| Render release | Pending deployment and verification. |
+| Render release | [Hosted endpoints, project membership, GitHub deployment and executed checks](../deployment.md). |
 | Final submission PDF | Pending. |
 
 [Linear project](https://linear.app/islamkhanx/project/swe-personal-website-1be25c688f77) · [ISL-7 design task](https://linear.app/islamkhanx/issue/ISL-7)

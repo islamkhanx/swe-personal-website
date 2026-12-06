@@ -62,9 +62,18 @@ async def readiness(response: Response):
         raise HTTPException(503, "Worker unavailable", headers=headers)
     try:
         async with asyncio.timeout(3):
-            await queue.connector.execute_query_one_async("SELECT 1 AS ready")
+            state = await queue.connector.execute_query_one_async("""
+                SELECT to_regclass('video_generation.storyboards') IS NOT NULL
+                   AND to_regclass('voice_interview.sessions') IS NOT NULL
+                   AND to_regclass('voice_interview.turns') IS NOT NULL
+                   AND to_regclass('procrastinate_jobs') IS NOT NULL
+                   AND EXISTS (SELECT 1 FROM procrastinate_workers
+                               WHERE last_heartbeat > now() - interval '45 seconds') AS ready
+            """)
     except (psycopg.Error, ConnectorException, TimeoutError):
         raise HTTPException(503, "Database unavailable", headers=headers) from None
+    if not state["ready"]:
+        raise HTTPException(503, "Waiting for database schema or worker heartbeat", headers=headers)
     response.headers.update(headers)
     return {"status": "ok", "revision": os.getenv("RENDER_GIT_COMMIT")}
 

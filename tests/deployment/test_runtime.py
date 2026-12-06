@@ -61,7 +61,12 @@ def test_shared_api_worker_and_transcription(monkeypatch):
 
     owner, other = identity(str(uuid4())), identity(str(uuid4()))
     with TestClient(app) as api:
-        assert api.get("/healthz").json()["status"] == "ok"
+        for _ in range(50):
+            readiness = api.get("/healthz")
+            if readiness.is_success:
+                break
+            time.sleep(.1)
+        assert readiness.json()["status"] == "ok"
         for path in ["/api/profile/en/details", "/api/video/storyboards", "/api/voice/interviews"]:
             guest = api.get(path, headers={"Origin": origin})
             assert guest.status_code == 401 and "no-store" in guest.headers["Cache-Control"]
