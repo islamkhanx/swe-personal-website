@@ -1,12 +1,12 @@
 # Design, content and implementation dialogue · 6 December 2026
 
-**SWE Personal Website · ISL-7 and ISL-11**
+**SWE Personal Website · ISL-7, ISL-11 and ISL-12**
 
 [Evidence index](README.md) · [Iteration record](design-iterations-2026-12-06.md) · [Current decision register](../design.md)
 
 ## Provenance and scope
 
-EX-01–EX-10 cover design and the iteration audit. EX-11–EX-20 cover work and education content. [VG-EX-01–04](#video-generation-dialogue) cover the video generation implementation conversation. Owner quotations retain their original wording and spelling. Assistant excerpts and summaries are labelled. The complete first video implementation prompt is preserved in the feature record.
+EX-01–EX-10 cover design and the iteration audit. EX-11–EX-20 cover work and education content. The implementation conversations have their own entries for [video generation](#video-generation-dialogue) and [voice interviews](#voice-interview-dialogue). Owner quotations retain their original wording and spelling. Assistant excerpts and summaries are labelled. Each feature record preserves its complete first implementation prompt.
 
 The date is 6 December 2026 in the project's Asia/Almaty context. Exchange numbers establish sequence; no exact message timestamps are asserted. The earlier requirements interview remains in its [own record](../requirements-interview.md).
 
@@ -615,10 +615,82 @@ The saved report gives individual results for the two automated suites. The matr
 
 The owner asked to publish the storyboard work and preserve this exchange and its implementation refinements. The local-only deployment decision in VG-EX-02 still applies. [Iteration record](design-iterations-2026-12-06.md#video-generation-iteration)
 
+<a id="voice-interview-dialogue"></a>
+
+## Voice interview implementation dialogue · ISL-12
+
+<a id="voice-ex-01"></a>
+
+### VOICE-EX-01 · Define the voice work before coding
+
+**Owner · exact excerpt**
+
+> now lets go to implementation. now you will do voice part. in docs, in backend and in frontend explicity split interview voice so that other parts can be made concurrentyly by other agents.
+
+The owner asked for the documentation first, a matrix mapping every acceptance criterion to a test and its result, and at least 12 executed cases across eight areas. The assistant first published the frontend routes, backend interface, ownership boundaries and 19-criterion matrix. [Complete original request](../voice-interview/implementation-evidence.md#first-implementation-prompt) · [First documentation commit](https://github.com/islamkhanx/swe-personal-website/commit/4efec294e3a880abffd29d1ef7a945d349b751b3)
+
+<a id="voice-ex-02"></a>
+
+### VOICE-EX-02 · Choose the test environment
+
+**Assistant · exact question**
+
+> Which Render target should I use for the deployed-website tests? Render requires your workspace selection before I can inspect its services. You can also enter an existing public preview URL.
+
+**Owner · exact answer**
+
+> Keep deployment pending and run the implementation tests locally
+
+Browser, speech and persistence checks ran locally. The HTTPS smoke test VC-12 stayed in the suite with a deferred result. [Test environment and evidence](../voice-interview/test-results.md#environment-and-evidence)
+
+<a id="voice-ex-03"></a>
+
+### VOICE-EX-03 · Authorize publication to the shared repository
+
+**Assistant · exact question**
+
+> May I publish the voice feature and documentation to github.com/islamkhanx/swe-personal-website so other workstreams can use it? Automatic approval review blocked publishing the shared README because it already contains your education and profile details. The voice change adds links there.
+
+**Owner · exact answer**
+
+> Publish voice code, tests, docs and shared documentation links to that repository
+
+The first working version on `main` included the public example, private practice room, saved history and independent public-route tests. [First usable implementation](https://github.com/islamkhanx/swe-personal-website/commit/8fc8afde7055f88ab008c74f7278067e504306e9)
+
+<a id="voice-ex-04"></a>
+
+### VOICE-EX-04 · Report the verified results
+
+**Assistant · exact progress update**
+
+> A second browser check landed while I was merging the documentation. I ran it against the Russian public demo on Chromium 151, and it passed, bringing the total to 38. The matrix now also links the storyboard team’s results for criteria shared by both features.
+
+**Assistant · complete implementation handoff**
+
+> Implemented the voice interview and published it to `main`. It has its own Vue frontend, FastAPI router, database schema and test suite. The [integration contract](https://github.com/islamkhanx/swe-personal-website/blob/main/docs/voice-interview/README.md) gives other agents the routes and interfaces they can build against.
+>
+> **38 local automated checks passed.** English, Kazakh and Russian each completed a two-question browser interview using simulated microphone input, detected when the speaker stopped, and reopened saved feedback quoting both answers. The checks covered navigation, language switching, responsive layouts, input validation, accessibility, browser compatibility and error recovery. [Test results](https://github.com/islamkhanx/swe-personal-website/blob/main/docs/voice-interview/test-results.md)
+>
+> The [traceability matrix](https://github.com/islamkhanx/swe-personal-website/blob/main/docs/voice-interview/traceability.md) maps **all 19 acceptance criteria** to tests and results. Three limits remain visible:
+>
+> - Russian took **11.12 seconds** to play the next question against the 3-second target. English took 2.16 seconds and Kazakh took 2.43 seconds. All three displayed the final assessment within 10 seconds.
+> - Chromium and native Safari were exercised. Firefox and live Google sign-in remain unverified.
+> - Render deployment and the deployed-site smoke test remain pending at your request.
+
+<a id="voice-ex-05"></a>
+
+### VOICE-EX-05 · Record this conversation
+
+**Owner · exact message**
+
+> Nice push also dialogue and iteration in this conversation to respective evidence docs
+
+The [voice iteration record](design-iterations-2026-12-06.md#voice-interview-iteration) links the decisions above to the working implementation, the defects found during testing and the published results.
+
 ## Handoff
 
 The baseline contains 19 functional requirements, 10 non-functional requirements, eight user stories, 19 acceptance criteria and 26 site acceptance procedures. The video generation matrix maps local results to those criteria and identifies the paths that still need a hosted run. [Site register](../acceptance-tests.md) · [Local results](../video-generation/traceability.md)
 
-The storyboard's first implementation prompt and output are available. The final coursework AI evidence PDF and teacher checkpoint feedback remain open. [Evidence status](README.md#evidence-status)
+Both feature records preserve the first implementation prompt and usable output. The final coursework AI evidence PDF and teacher checkpoint feedback remain open. [Storyboard evidence](../video-generation/implementation-evidence.md) · [Voice evidence](../voice-interview/implementation-evidence.md) · [Evidence status](README.md#evidence-status)
 
 

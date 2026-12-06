@@ -1,10 +1,10 @@
 # Design, content and implementation iterations · 6 December 2026
 
-**SWE Personal Website · ISL-7 and ISL-11 · Almaty date**
+**SWE Personal Website · ISL-7, ISL-11 and ISL-12 · Almaty date**
 
 [Evidence index](README.md) · [Dialogue record](design-dialogue-2026-12-06.md) · [Current design](../design.md) · [Visual system](../visual-system.md) · [Acceptance register](../acceptance-tests.md)
 
-The owner confirmed two completed product, requirements and design iterations. The second includes three visual revisions, two T2 content passes and the [video generation implementation](#video-generation-iteration). Each entry links the change to its evidence.
+The owner confirmed two completed product, requirements and design iterations. The second includes three visual revisions, two T2 content passes and the implementations of [video generation](#video-generation-iteration) and [voice interviews](#voice-interview-iteration). Each entry links the change to its evidence.
 
 VI-03 records the selected graphite interface. CI-01 and CI-02 record the owner's work and education copy in three languages. VG-I-01 through VG-I-04 follow the storyboard from the first voice tests through local verification.
 
@@ -266,14 +266,30 @@ The clean-checkout report contains 57 automated cases. Storyboard had 33 passes 
 
 At publication, the shared voice test file gained both the voice workstream's hosted revision check and VC-13 for the second Chromium build. A local rerun against the merged file passed 16 cases, including VC-13. The signed-account form check and hosted smoke skipped because their inputs were absent. The two browser-launch cases were excluded from this targeted rerun. [Shared public tests](../../tests/voice-interview/test_public_contract.py)
 
+<a id="voice-interview-iteration"></a>
+
+## ISL-12 · Voice interview implementation within I-02
+
+The owner assigned the interview to its own workstream so the portfolio, storyboard and site shell could proceed concurrently. The owner chose local testing and authorized publication to the shared GitHub repository. The following refinements belong to the existing project iteration I-02. [Voice dialogue](design-dialogue-2026-12-06.md#voice-interview-dialogue)
+
+| Refinement | Decision or defect | Change and observed result |
+| --- | --- | --- |
+| VOICE-I-01 · Agree the integration points | Other workstreams needed stable routes and file ownership before coding started. | Published the Vue routes, FastAPI contract, database ownership and matrix covering AC-01 through AC-19. [Contract at the first commit](https://github.com/islamkhanx/swe-personal-website/blob/4efec294e3a880abffd29d1ef7a945d349b751b3/docs/voice-interview/README.md) |
+| VOICE-I-02 · Deliver the first usable interview | A visitor needed to see an example, then practise and reopen their own saved work. | The first working version included a localized public demo, a private room with two spoken questions, answer-linked coaching and saved history. The storyboard workstream's independent public-route checks shipped with it. [First implementation and tests](https://github.com/islamkhanx/swe-personal-website/commit/8fc8afde7055f88ab008c74f7278067e504306e9) |
+| VOICE-I-03 · Restore capture and improve recognition | Chromium could stall while loading its audio worklet. The initial recognizer lost details in a Kazakh answer. Accessibility checks also exposed a mismatch between visible language abbreviations and their accessible names. | Added an in-memory recording fallback, selected a Kazakh recognizer that retained the city and duration in the test answer, and included the visible abbreviation in each language control's accessible name. Repeat axe scans found zero violations on the tested screens. [Capture and speech fix](https://github.com/islamkhanx/swe-personal-website/commit/f5be58a5c803f2dad4498ed4461d88b125bebd70) · [Recorded defects and checks](../voice-interview/test-results.md#defects-found-during-execution) |
+| VOICE-I-04 · Measure the wait between turns | With Whisper, the first English CPU sample took 18.87 s from the end of speech to the next audible question. An earlier Russian speech sample lost the technical term «фильтр». | Switched English to Vosk and kept Whisper for Russian. A full browser interview in each language measured 2.16 s in English, 2.43 s in Kazakh and 11.12 s in Russian against the 3 s reference. All three final assessments appeared within 10 s. The timings cover one scripted interview per language. [Tested revision](https://github.com/islamkhanx/swe-personal-website/commit/434f7fd1190fcd0d8556df3fec19cb827539dfff) · [Measurements](../voice-interview/test-results.md#browser-response-times) |
+| VOICE-I-05 · Reconcile the final results | The shared public test suite gained a second Chromium build while the workstreams were merging their evidence. | The Russian demo and its practice link passed on Chromium 151. This raised the local total from 37 to 38 automated passes. The published matrix links each acceptance criterion to its site test, available local evidence and hosted status. [Published results](https://github.com/islamkhanx/swe-personal-website/commit/de0dd3f711483b090ec91ba0b991c11151aad9d7) · [Per-case results](../voice-interview/local-results.csv) |
+
+The voice run used synthetic microphone input and real recognizers. It recovered a committed answer exactly once after a lost response and browser refresh. The crash check found zero application audio files after a worker was killed during transcription. Native Safari separately opened the Kazakh demo and followed its practice link. Firefox, physical-microphone quality and live Google sign-in still need verification. The owner deferred the Render smoke test VC-12. [Voice test report](../voice-interview/test-results.md) · [Acceptance matrix](../voice-interview/traceability.md) · [Owner's deployment decision](design-dialogue-2026-12-06.md#voice-ex-02)
+
 ## Pending evidence and review boundaries
 
 | Item | Current status |
 | --- | --- |
 | Complete original AI-response archive and final AI-evidence PDF | **Pending.** The sibling dialogue file preserves exact available owner wording and labelled assistant summaries. These documents are not a complete verbatim export of every assistant response. |
-| First implementation prompt and first usable feature output | The storyboard record preserves the exact request and a screenshot from the running Vue build. [Prompt and first output](../video-generation/implementation-evidence.md) |
+| First implementation prompt and first usable feature output | The storyboard record preserves its exact request and a screenshot from the running Vue build. The voice record preserves its exact request and the first working implementation commit. [Storyboard](../video-generation/implementation-evidence.md) · [Voice interview](../voice-interview/implementation-evidence.md) |
 | Verified AI code review, including accepted/corrected/rejected findings | **Pending.** No design choice or static document audit is substituted for review of application code. |
-| Runtime acceptance and independent manual testing | The [feature matrix](../video-generation/traceability.md) records the local automation and a manual Safari check. Independent participant testing, real Google sign-in and verification of the hosted revision remain pending. |
+| Runtime acceptance and independent manual testing | The storyboard and voice matrices record their respective local runs and Safari checks. Independent participant testing, real Google sign-in and verification of the hosted revision remain pending. [Storyboard matrix](../video-generation/traceability.md) · [Voice matrix](../voice-interview/traceability.md) |
 | Teacher checkpoint feedback and resulting changes | **Not yet recorded.** The two iterations are completed and owner-confirmed. Record actual teacher feedback and its resulting changes separately from owner feedback and assistant critique. |
 | Final publication content and assets | **Partially supplied at the CI-02 checkpoint.** CI-01 and CI-02 provide work and selected education facts in all three languages, including the recorded public-repository approval for the selected grade package. The later site-wide T2 update has its own [content-review record](t2-content-review-2026-12-06.md); consult that record and the current inventory for subsequent copy and remaining inputs. This conversation's archival record does not replace that follow-up or establish exact translation sign-off, a teacher waiver, final asset clearance or live demonstrations. |
 | Deployed release, tag/archive, launch evidence and reflection | **Pending.** Versioned design commits and this documentation push do not constitute a deployed website release. |
