@@ -15,7 +15,10 @@ navigator.mediaDevices.getUserMedia = async () => {
   source.buffer = await ctx.decodeAudioData(bytes.buffer)
   const dest = ctx.createMediaStreamDestination()
   source.connect(dest)
-  source.start(ctx.currentTime + .35)
+  const ready = new MutationObserver(() => {
+    if (document.querySelector('.vi-meter')) { ready.disconnect(); source.start(ctx.currentTime + .2) }
+  })
+  ready.observe(document, {subtree:true, childList:true})
   tracks.push(...dest.stream.getTracks())
   source.onended = () => setTimeout(() => ctx.close(), 2500)
   return dest.stream

@@ -21,7 +21,8 @@ def create_app(dsn=None, **router_dependencies):
 
     @app.get("/api/voice/config")
     def public_config():
-        return {"publishable_key": os.getenv("CLERK_PUBLISHABLE_KEY")}
+        return {"publishable_key": os.getenv("CLERK_PUBLISHABLE_KEY"),
+                "revision": os.getenv("RENDER_GIT_COMMIT")}
 
     @app.get("/", include_in_schema=False)
     def home():

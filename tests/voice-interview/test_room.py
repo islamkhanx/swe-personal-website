@@ -1,19 +1,20 @@
 """Browser-to-HTTP exercises. Only the Clerk identity UI and microphone device are fixtures."""
 import base64
 import json
-import time
 from pathlib import Path
 
 import pytest
 from playwright.sync_api import expect, sync_playwright
 
+from qa_browser import chromium_launch_options
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture
 def chromium():
     with sync_playwright() as runner:
-        browser = runner.chromium.launch()
+        browser = runner.chromium.launch(**chromium_launch_options())
         yield browser
         browser.close()
 
@@ -37,6 +38,18 @@ def fake_device(page, recordings):
         const fixtures = %s;
         let index = 0;
         window.qaTracks = [];
+        window.qaTiming = {ends: [], next: null, saved: null};
+        const originalPlay = HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play = function (...args) {
+          if (this.src.endsWith("-2.mp3")) this.addEventListener('playing', () => {
+            qaTiming.next = performance.now()
+          }, {once: true});
+          return originalPlay.apply(this, args);
+        };
+        new MutationObserver(() => {
+          if (!qaTiming.saved && document.querySelector('main h1')?.textContent === 'Interview complete')
+            qaTiming.saved = performance.now()
+        }).observe(document, {subtree:true, childList:true, characterData:true});
         navigator.mediaDevices.getUserMedia = async () => {
           const audio = new AudioContext();
           await audio.resume();
@@ -45,7 +58,11 @@ def fake_device(page, recordings):
           source.buffer = await audio.decodeAudioData(bytes.buffer);
           const dest = audio.createMediaStreamDestination();
           source.connect(dest);
-          source.start(audio.currentTime + .35);
+          source.onended = () => { qaTiming.ends.push(performance.now()); setTimeout(() => audio.close(), 2500) };
+          const ready = new MutationObserver(() => {
+            if (document.querySelector('.vi-meter')) { ready.disconnect(); source.start(audio.currentTime + .2) }
+          });
+          ready.observe(document, {subtree:true, childList:true});
           window.qaTracks.push(...dest.stream.getTracks());
           return dest.stream;
         }
@@ -113,7 +130,7 @@ def test_vi11_switch_ui_preserves_session_and_language(chromium, fast_site):
         page.close()
 
 
-def test_vi12_record_two_turns_without_finish_button(chromium, site, audio_dir):
+def test_vi12_record_two_turns_without_finish_button(chromium, site, audio_dir, record_property):
     page = chromium.new_page(viewport={"width": 390, "height": 844})
     try:
         identity(page, site)
@@ -130,6 +147,10 @@ def test_vi12_record_two_turns_without_finish_button(chromium, site, audio_dir):
         expect(page.locator("blockquote").first).to_contain_text("blue")
         expect(page.locator("blockquote").nth(1)).to_contain_text("tickets")
         assert page.evaluate("qaTracks.every(t => t.readyState === 'ended')")
+        timing = page.evaluate("qaTiming")
+        assert len(timing["ends"]) == 2 and timing["saved"] and timing["next"]
+        record_property("end_to_next_question_ms", round(timing["next"] - timing["ends"][0]))
+        record_property("end_to_assessment_ms", round(timing["saved"] - timing["ends"][1]))
         check_axe(page)
         session_url = page.url
         page.get_by_role("link", name="All interviews").click()

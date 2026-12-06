@@ -13,6 +13,8 @@ import httpx
 import pytest
 from playwright.sync_api import expect, sync_playwright
 
+from qa_browser import chromium_launch_options
+
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = next(p for p in json.loads((ROOT / "content/site/projects.json").read_text())["projects"]
                if p["demo"]["id"] == "CNT-DEMO-02")
@@ -34,7 +36,7 @@ def engines():
 
 @pytest.fixture
 def page(engines):
-    browser = engines.chromium.launch()
+    browser = engines.chromium.launch(**chromium_launch_options())
     try:
         yield browser.new_page()
     finally:
@@ -158,11 +160,20 @@ def test_vc12_deployed_https_demo_and_private_boundary(engines):
         pytest.skip("Requires the deployed public HTTPS URL")
     origin = urlparse(url)
     assert origin.scheme == "https" and origin.hostname not in ("localhost", "127.0.0.1", "::1")
-    browser = engines.chromium.launch()
+    sha = os.getenv("VOICE_RELEASE_SHA", "")
+    assert re.fullmatch(r"[a-f0-9]{40}", sha), "Set VOICE_RELEASE_SHA to the expected full commit"
+    assert httpx.get(url + "/api/voice/config", timeout=30).json()["revision"] == sha
+    browser = engines.chromium.launch(**chromium_launch_options())
     try:
         tab = browser.new_page()
-        open_demo(tab, url)
-        expect(tab.get_by_text(PROJECT["demo"]["question"]["en"], exact=False).first).to_be_visible()
+        for locale in ("en", "ru", "kk"):
+            open_demo(tab, url, locale)
+            expect(tab.get_by_text(PROJECT["demo"]["question"][locale], exact=False).first).to_be_visible()
+            expect(tab.get_by_text(PROJECT["demo"]["feedback"][locale], exact=False).first).to_be_visible()
+            tab.locator(f'a[href$="/{locale}/app/interviews"]').first.click()
+            expect(tab).to_have_url(re.compile(f"/{locale}/app/interviews"))
+            clip = httpx.get(url + f"/voice-assets/q1-{locale}-1.mp3", timeout=30)
+            assert clip.is_success and clip.headers["content-type"].startswith("audio/")
         assert httpx.get(url + "/api/voice/interviews", timeout=30).status_code in (401, 403)
     finally:
         browser.close()

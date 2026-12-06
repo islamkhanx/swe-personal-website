@@ -26,7 +26,7 @@ function wave(chunks, inputRate, total) {
 }
 
 export async function openMicrophone({ signal, onLevel, onEnd, onReady, onError }) {
-  if (!navigator.mediaDevices?.getUserMedia || !window.AudioContext || !window.AudioWorkletNode) {
+  if (!navigator.mediaDevices?.getUserMedia || !window.AudioContext) {
     throw new Error('unsupported')
   }
   const ctx = new AudioContext()
@@ -53,17 +53,7 @@ export async function openMicrophone({ signal, onLevel, onEnd, onReady, onError 
     if (signal.aborted) return
     stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } })
     if (stopped) { stream.getTracks().forEach(track => track.stop()); return }
-    await ctx.audioWorklet.addModule('/voice-assets/capture.js')
-    if (stopped) return
-    source = ctx.createMediaStreamSource(stream)
-    node = new AudioWorkletNode(ctx, 'voice-interview-capture')
-    const mute = ctx.createGain()
-    mute.gain.value = 0
-    source.connect(node).connect(mute).connect(ctx.destination)
-    stream.getAudioTracks()[0].addEventListener('ended', () => {
-      if (!stopped) { stop(); onError('mic_lost') }
-    })
-    node.port.onmessage = ({ data }) => {
+    function acceptSamples(data) {
       if (stopped) return
       chunks.push(data)
       total += data.length
@@ -74,6 +64,31 @@ export async function openMicrophone({ signal, onLevel, onEnd, onReady, onError 
       if ((voiced >= 0.12 && seconds - lastVoice > 1.25) || seconds >= MAX_SECONDS ||
           (voiced < 0.12 && seconds >= 12)) stop(true)
     }
+    // Some browsers expose worklets but never finish loading one. Keep their PCM path usable.
+    let timer
+    try {
+      if (!ctx.audioWorklet || !window.AudioWorkletNode) throw new Error('unavailable worklet')
+      await Promise.race([
+        ctx.audioWorklet.addModule('/voice-assets/capture.js'),
+        new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('worklet timeout')), 1500) }),
+      ])
+      if (stopped) return
+      node = new AudioWorkletNode(ctx, 'voice-interview-capture')
+      node.port.onmessage = ({ data }) => acceptSamples(data)
+    } catch {
+      if (stopped) return
+      node = ctx.createScriptProcessor(2048, 1, 1)
+      node.onaudioprocess = event => acceptSamples(event.inputBuffer.getChannelData(0).slice())
+    } finally {
+      clearTimeout(timer)
+    }
+    source = ctx.createMediaStreamSource(stream)
+    const mute = ctx.createGain()
+    mute.gain.value = 0
+    source.connect(node).connect(mute).connect(ctx.destination)
+    stream.getAudioTracks()[0].addEventListener('ended', () => {
+      if (!stopped) { stop(); onError('mic_lost') }
+    })
     onReady()
     return () => stop(true)
   } catch (error) {

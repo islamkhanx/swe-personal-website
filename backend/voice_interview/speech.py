@@ -1,5 +1,6 @@
 """Raw waveforms are bounded in RAM and passed to the recognizer as arrays."""
 import io
+import json
 import os
 import wave
 from functools import lru_cache
@@ -40,7 +41,31 @@ def speech_model():
                         device="cpu", compute_type="int8", cpu_threads=int(os.getenv("VOICE_CPU_THREADS", "4")))
 
 
+@lru_cache(maxsize=1)
+def kazakh_model():
+    from vosk import Model
+
+    path = os.getenv("VOICE_KK_MODEL")
+    try:
+        return Model(model_path=path) if path else Model(model_name="vosk-model-small-kz-0.42")
+    except SystemExit as exc:
+        # Vosk exits when its catalogue cannot resolve a requested model.
+        raise RuntimeError("Kazakh speech model is unavailable") from exc
+
+
 def transcribe(samples, language):
+    if language == "kk":
+        from vosk import KaldiRecognizer
+
+        recognizer = KaldiRecognizer(kazakh_model(), RATE)
+        pcm = (samples * 32768).astype("<i2")
+        passages = []
+        for start in range(0, len(pcm), 4000):
+            if recognizer.AcceptWaveform(pcm[start:start + 4000].tobytes()):
+                passages.append(json.loads(recognizer.Result())["text"])
+        passages.append(json.loads(recognizer.FinalResult())["text"])
+        return " ".join(part for part in passages if part)
+
     segments, _ = speech_model().transcribe(samples, language=language, beam_size=5,
                                             condition_on_previous_text=False, vad_filter=True)
     return " ".join(segment.text.strip() for segment in segments if segment.text.strip()).strip()
