@@ -1,12 +1,12 @@
 # Design, content and implementation dialogue · 6 December 2026
 
-**SWE Personal Website · ISL-7 and ISL-11**
+**SWE Personal Website · ISL-7, ISL-11, ISL-12 and ISL-13**
 
 [Evidence index](README.md) · [Iteration record](design-iterations-2026-12-06.md) · [Current decision register](../design.md)
 
 ## Provenance and scope
 
-EX-01–EX-10 cover design and the iteration audit. EX-11–EX-20 cover work and education content. [VG-EX-01–04](#video-generation-dialogue) cover the video generation implementation conversation. Owner quotations retain their original wording and spelling. Assistant excerpts and summaries are labelled. The complete first video implementation prompt is preserved in the feature record.
+EX-01–EX-10 cover design and the iteration audit. EX-11–EX-20 cover work and education content. The implementation conversations have their own entries for [video generation](#video-generation-dialogue), [voice interviews](#voice-interview-dialogue) and [personal profile and contact](#personal-info-contact-dialogue). Owner quotations retain their original wording and spelling. Assistant excerpts and summaries are labelled. Each feature record preserves its complete first implementation prompt.
 
 The date is 6 December 2026 in the project's Asia/Almaty context. Exchange numbers establish sequence; no exact message timestamps are asserted. The earlier requirements interview remains in its [own record](../requirements-interview.md).
 
@@ -615,10 +615,178 @@ The saved report gives individual results for the two automated suites. The matr
 
 The owner asked to publish the storyboard work and preserve this exchange and its implementation refinements. The local-only deployment decision in VG-EX-02 still applies. [Iteration record](design-iterations-2026-12-06.md#video-generation-iteration)
 
+<a id="voice-interview-dialogue"></a>
+
+## Voice interview implementation dialogue · ISL-12
+
+<a id="voice-ex-01"></a>
+
+### VOICE-EX-01 · Define the voice work before coding
+
+**Owner · exact excerpt**
+
+> now lets go to implementation. now you will do voice part. in docs, in backend and in frontend explicity split interview voice so that other parts can be made concurrentyly by other agents.
+
+The owner asked for the documentation first, a matrix mapping every acceptance criterion to a test and its result, and at least 12 executed cases across eight areas. The assistant first published the frontend routes, backend interface, ownership boundaries and 19-criterion matrix. [Complete original request](../voice-interview/implementation-evidence.md#first-implementation-prompt) · [First documentation commit](https://github.com/islamkhanx/swe-personal-website/commit/4efec294e3a880abffd29d1ef7a945d349b751b3)
+
+<a id="voice-ex-02"></a>
+
+### VOICE-EX-02 · Choose the test environment
+
+**Assistant · exact question**
+
+> Which Render target should I use for the deployed-website tests? Render requires your workspace selection before I can inspect its services. You can also enter an existing public preview URL.
+
+**Owner · exact answer**
+
+> Keep deployment pending and run the implementation tests locally
+
+Browser, speech and persistence checks ran locally. The HTTPS smoke test VC-12 stayed in the suite with a deferred result. [Test environment and evidence](../voice-interview/test-results.md#environment-and-evidence)
+
+<a id="voice-ex-03"></a>
+
+### VOICE-EX-03 · Authorize publication to the shared repository
+
+**Assistant · exact question**
+
+> May I publish the voice feature and documentation to github.com/islamkhanx/swe-personal-website so other workstreams can use it? Automatic approval review blocked publishing the shared README because it already contains your education and profile details. The voice change adds links there.
+
+**Owner · exact answer**
+
+> Publish voice code, tests, docs and shared documentation links to that repository
+
+The first working version on `main` included the public example, private practice room, saved history and independent public-route tests. [First usable implementation](https://github.com/islamkhanx/swe-personal-website/commit/8fc8afde7055f88ab008c74f7278067e504306e9)
+
+<a id="voice-ex-04"></a>
+
+### VOICE-EX-04 · Report the verified results
+
+**Assistant · exact progress update**
+
+> A second browser check landed while I was merging the documentation. I ran it against the Russian public demo on Chromium 151, and it passed, bringing the total to 38. The matrix now also links the storyboard team’s results for criteria shared by both features.
+
+**Assistant · complete implementation handoff**
+
+> Implemented the voice interview and published it to `main`. It has its own Vue frontend, FastAPI router, database schema and test suite. The [integration contract](https://github.com/islamkhanx/swe-personal-website/blob/main/docs/voice-interview/README.md) gives other agents the routes and interfaces they can build against.
+>
+> **38 local automated checks passed.** English, Kazakh and Russian each completed a two-question browser interview using simulated microphone input, detected when the speaker stopped, and reopened saved feedback quoting both answers. The checks covered navigation, language switching, responsive layouts, input validation, accessibility, browser compatibility and error recovery. [Test results](https://github.com/islamkhanx/swe-personal-website/blob/main/docs/voice-interview/test-results.md)
+>
+> The [traceability matrix](https://github.com/islamkhanx/swe-personal-website/blob/main/docs/voice-interview/traceability.md) maps **all 19 acceptance criteria** to tests and results. Three limits remain visible:
+>
+> - Russian took **11.12 seconds** to play the next question against the 3-second target. English took 2.16 seconds and Kazakh took 2.43 seconds. All three displayed the final assessment within 10 seconds.
+> - Chromium and native Safari were exercised. Firefox and live Google sign-in remain unverified.
+> - Render deployment and the deployed-site smoke test remain pending at your request.
+
+<a id="voice-ex-05"></a>
+
+### VOICE-EX-05 · Record this conversation
+
+**Owner · exact message**
+
+> Nice push also dialogue and iteration in this conversation to respective evidence docs
+
+The [voice iteration record](design-iterations-2026-12-06.md#voice-interview-iteration) links the decisions above to the working implementation, the defects found during testing and the published results.
+
+<a id="personal-info-contact-dialogue"></a>
+
+## Personal profile and contact implementation dialogue · ISL-13
+
+<a id="pc-ex-01"></a>
+
+### PC-EX-01 · Test the profile and contact before building them
+
+**Owner · exact excerpt**
+
+> first write tests fot personal info and contact part:
+
+The owner assigned separate documentation, backend and frontend paths so that the storyboard and interview teams could keep working. They asked for every acceptance criterion to have a test and result, and for at least 12 cases across eight areas, including the deployed website. [Full original request][pc-prompt]
+
+**Assistant · exact response**
+
+> I’ll check the project’s approved content and acceptance criteria, then write the personal profile and contact tests before implementing the backend and frontend. I’ll keep the changes scoped so the other agents can work independently.
+
+<a id="pc-ex-02"></a>
+
+### PC-EX-02 · Choose public contact and interests
+
+| Assistant question · exact wording | Owner answer · exact wording |
+| --- | --- |
+| Which public contact link should visitors use? The content inventory leaves the destination open. | Use my GitHub profile at github.com/islamkhanx |
+| Which interests may I list publicly alongside your work and education? The approved copy already includes school training camps and your Ironman goal. | Running and swimming |
+
+Visitors can open the same GitHub profile from each language. The interests section lists both activities. The contact page collects no input. [Contact and interests checks PC-05 and PC-21][pc-matrix]
+
+<a id="pc-ex-03"></a>
+
+### PC-EX-03 · Choose where to run the checks
+
+**Assistant · question summary** The assistant asked whether to select a Render workspace and create a preview if the portfolio had no existing deployment.
+
+**Owner · exact answer**
+
+> Keep deployment pending and run the implementation tests locally
+
+The hosted HTTPS revision check PC-22 remains pending in the matrix. [AC-12 and PC-22][pc-matrix]
+
+<a id="pc-ex-04"></a>
+
+### PC-EX-04 · Decide which education material goes on the website
+
+**Assistant · exact question**
+
+> The selected GPA chart and PP2 anecdote are approved for public GitHub. Should they also appear on the hosted website? The coursework brief asks for grades to be omitted.
+
+**Owner · exact answer**
+
+> Publish the selected chart, table and anecdote on the website too
+
+The public profile build includes the localized chart, its equivalent table and the PP2 anecdote. The course brief’s grade restriction still needs a teacher decision under TC-11. [Education checks PC-20 and PC-25][pc-matrix]
+
+<a id="pc-ex-05"></a>
+
+### PC-EX-05 · Set the signed-in profile content
+
+**Assistant · exact question**
+
+> The signed-in profile has two sections: additional background and future plans. Do you have approved copy for those readers? I can test both sections with fictional data and keep them empty until you supply it.
+
+**Owner · exact answer**
+
+> Leave both empty for now
+
+The read-only endpoint returns empty fields for a signed-in reader when no copy has been supplied. The tests exercised populated sections, errors and sign-out with fictional content. [Reader checks][pc-matrix]
+
+<a id="pc-ex-06"></a>
+
+### PC-EX-06 · Report the browser failure and the retest
+
+**Assistant · exact excerpts from successive updates**
+
+> The headless browsers failed to start on this Mac, so I’m verifying browser behavior through the local browser tools.
+
+> All 16 browser cases now pass in Chromium, Firefox and Safari. The tests caught a Firefox skip-link focus issue, which I fixed and retested.
+
+The final handoff reported 26 distinct local cases and 58 passing executions. The profile also linked through to both teams’ local demos and signed-out app entry pages. [Run record][pc-run] · [Per-browser results][pc-browsers]
+
+<a id="pc-ex-07"></a>
+
+### PC-EX-07 · Publish this conversation’s evidence
+
+**Owner · exact message**
+
+> Nice push also dialogue and iteration in this conversation to respective evidence docs
+
+The owner requested this record after the feature and its local results were pushed. The linked iteration history traces the request through the initial failing checks, the working profile and the browser fixes. [Profile and contact iterations](design-iterations-2026-12-06.md#personal-info-contact-iteration)
+
+[pc-prompt]: https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/evidence.md#owner-request
+[pc-run]: https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/evidence.md#results
+[pc-matrix]: https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/traceability.md
+[pc-browsers]: https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/evidence/browser-results.json
+
 ## Handoff
 
 The baseline contains 19 functional requirements, 10 non-functional requirements, eight user stories, 19 acceptance criteria and 26 site acceptance procedures. The video generation matrix maps local results to those criteria and identifies the paths that still need a hosted run. [Site register](../acceptance-tests.md) · [Local results](../video-generation/traceability.md)
 
-The storyboard's first implementation prompt and output are available. The final coursework AI evidence PDF and teacher checkpoint feedback remain open. [Evidence status](README.md#evidence-status)
+The three feature records preserve their first implementation prompts and evidence of their first usable outputs. The final coursework AI evidence PDF and teacher checkpoint feedback remain open. [Storyboard evidence](../video-generation/implementation-evidence.md) · [Voice evidence](../voice-interview/implementation-evidence.md) · [Profile and contact evidence][pc-run] · [Evidence status](README.md#evidence-status)
 
 
