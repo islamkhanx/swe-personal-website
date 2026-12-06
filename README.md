@@ -7,7 +7,7 @@ I’m building this site for **portfolio visitors** who already know me or are d
 | Video Presentation Generator | Video creators | Turn a note into an editable storyboard, revise a scene and preview it. |
 | Interview Platform | Interview candidates | Practice answering questions aloud and get feedback based on their answers. |
 
-Both tools will work in Kazakh, Russian and English, including spoken interviews. Running either tool requires sign-in. Each person can reopen their saved storyboards and final assessments. The interview service discards raw audio after processing.
+Both tools will work in Kazakh, Russian and English. Running either tool requires sign-in. Creators can return to the same storyboard after a retry. Candidates can resume an interrupted interview and later reopen its text questions, completed answers and final assessment in their private history. Any temporary audio must be encrypted and deleted after transcription. Cleanup after a worker crash must finish within 15 minutes.
 
 [Requirements and scope](docs/requirements.md) · [Acceptance tests by audience](docs/acceptance-tests.md) · [Agile backlog](https://linear.app/islamkhanx/project/swe-personal-website-1be25c688f77) · [Repository instructions](AGENTS.md)
 
