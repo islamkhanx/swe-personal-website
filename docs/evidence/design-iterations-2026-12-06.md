@@ -1,10 +1,10 @@
 # Design, content and implementation iterations · 6 December 2026
 
-**SWE Personal Website · ISL-7, ISL-11 and ISL-12 · Almaty date**
+**SWE Personal Website · ISL-7, ISL-11, ISL-12 and ISL-13 · Almaty date**
 
 [Evidence index](README.md) · [Dialogue record](design-dialogue-2026-12-06.md) · [Current design](../design.md) · [Visual system](../visual-system.md) · [Acceptance register](../acceptance-tests.md)
 
-The owner confirmed two completed product, requirements and design iterations. The second includes three visual revisions, two T2 content passes and the implementations of [video generation](#video-generation-iteration) and [voice interviews](#voice-interview-iteration). Each entry links the change to its evidence.
+The owner confirmed two completed product, requirements and design iterations. The second includes three visual revisions, two T2 content passes and the implementations of [video generation](#video-generation-iteration), [voice interviews](#voice-interview-iteration) and [personal profile and contact](#personal-info-contact-iteration). Each entry links the change to its evidence.
 
 VI-03 records the selected graphite interface. CI-01 and CI-02 record the owner's work and education copy in three languages. VG-I-01 through VG-I-04 follow the storyboard from the first voice tests through local verification.
 
@@ -282,14 +282,40 @@ The owner assigned the interview to its own workstream so the portfolio, storybo
 
 The voice run used synthetic microphone input and real recognizers. It recovered a committed answer exactly once after a lost response and browser refresh. The crash check found zero application audio files after a worker was killed during transcription. Native Safari separately opened the Kazakh demo and followed its practice link. Firefox, physical-microphone quality and live Google sign-in still need verification. The owner deferred the Render smoke test VC-12. [Voice test report](../voice-interview/test-results.md) · [Acceptance matrix](../voice-interview/traceability.md) · [Owner's deployment decision](design-dialogue-2026-12-06.md#voice-ex-02)
 
+<a id="personal-info-contact-iteration"></a>
+
+## ISL-13 · Personal profile and contact implementation within I-02
+
+These five refinements belong to the existing second project iteration. The owner set the public content, reader copy and deployment scope. Local checks supplied the implementation findings. [Owner dialogue](design-dialogue-2026-12-06.md#personal-info-contact-dialogue) · [ISL-13](https://linear.app/islamkhanx/issue/ISL-13)
+
+| Refinement | What prompted the change | Implementation and observed result |
+| --- | --- | --- |
+| PC-I-01 · Write the acceptance tests first | The owner requested at least 12 cases and a result for every site criterion before implementation. | The first commit added browser and API contracts and mapped AC-01 through AC-19. The API tests initially failed to import the missing feature module, and the browser suite could not start the missing site. The pass counts exclude both attempts. [Test-first commit](https://github.com/islamkhanx/swe-personal-website/commit/499acb47c2d4fa443aefb737a979475ec41f4c6a) · [Initial run][pc-first-run] |
+| PC-I-02 · Build the public pages and project links | The owner chose GitHub for contact, running and swimming for interests, and the selected GPA chart, table and PP2 anecdote for the website. | Dedicated Vue and FastAPI modules serve profile, projects, contact and privacy in Kazakh, Russian and English. The chart has a localized alternative and a term table. All 12 localized demo and app links returned HTTP 200 with both peer services running. [Implementation commit](https://github.com/islamkhanx/swe-personal-website/commit/d01ea7d22b805b6ea6d00d9f170da7675bc774b3) · [First desktop and mobile views][pc-first-views] · [Walkthrough results][pc-run] |
+| PC-I-03 · Keep the reader sections empty | The owner supplied no signed-in copy and chose to leave additional background and future plans empty. | The read-only profile endpoint returns empty fields to an authenticated reader by default. Guest requests returned HTTP 401 with caching disabled. Two signed test identities received the same fictional copy when supplied. Browser tests covered retry and clearing the text on sign-out, including a late response. [Owner answer](design-dialogue-2026-12-06.md#pc-ex-05) · [AC-13 and reader cases][pc-matrix] |
+| PC-I-04 · Repair keyboard navigation | Firefox did not consistently focus the main landmark when a keyboard user activated the skip link. | The client explicitly focuses and scrolls the main element. PC-07 passed in Chromium, Firefox and Safari after the fix. A manual Tab and Return check in Chromium reached the landmark. [Finding and retest][pc-fixes] |
+| PC-I-05 · Correct the browser runner and verify the build | Headless browsers could not launch on the Mac. The replacement runner initially waited for a document load after a fragment change, and Safari sometimes reported its previous iframe width during resize. | The runner waits for the target fragment and measures the settled layout, accounting for the scrollbar gutter. PC-03 and PC-06 passed in all three installed browsers. Each measured 320, 768 and 1440 CSS pixels with text at 120%. [Final driver commit](https://github.com/islamkhanx/swe-personal-website/commit/4bb24539ec8146c6b4444a6fc75d10b9fabbd3a2) · [Recorded widths and case results][pc-browsers] |
+
+**Local verification.** All 16 browser cases passed in each of Chromium 158, Firefox Nightly 141 and Safari 18.5. Ten API and rendered-content cases passed once, giving **26 distinct cases and 58 passing executions**. The matrix covers all 19 site acceptance criteria and identifies which belong to the other workstreams. [Matrix][pc-matrix] · [Clean build and test environment][pc-build]
+
+**Open evidence.** The owner deferred deployment, so the hosted revision check PC-22 remains pending. Live Google sign-in, independent usability review and the teacher’s decision about the coursework grade restriction also remain open. [Deployment decision](design-dialogue-2026-12-06.md#pc-ex-03) · [Education decision](design-dialogue-2026-12-06.md#pc-ex-04)
+
+[pc-first-run]: https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/evidence.md#decisions-and-first-run
+[pc-first-views]: https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/evidence.md#first-usable-profile-views
+[pc-build]: https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/evidence.md#tested-code-and-environment
+[pc-run]: https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/evidence.md#results
+[pc-fixes]: https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/evidence.md#findings-and-retests
+[pc-matrix]: https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/traceability.md
+[pc-browsers]: https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/evidence/browser-results.json
+
 ## Pending evidence and review boundaries
 
 | Item | Current status |
 | --- | --- |
 | Complete original AI-response archive and final AI-evidence PDF | **Pending.** The sibling dialogue file preserves exact available owner wording and labelled assistant summaries. These documents are not a complete verbatim export of every assistant response. |
-| First implementation prompt and first usable feature output | The storyboard record preserves its exact request and a screenshot from the running Vue build. The voice record preserves its exact request and the first working implementation commit. [Storyboard](../video-generation/implementation-evidence.md) · [Voice interview](../voice-interview/implementation-evidence.md) |
+| First implementation prompt and first usable feature output | The storyboard record preserves its exact request and a screenshot from the running Vue build. The voice record preserves its exact request and the first working implementation commit. The profile record preserves its exact request and descriptions and hashes of the first desktop and mobile views. [Storyboard](../video-generation/implementation-evidence.md) · [Voice interview](../voice-interview/implementation-evidence.md) · [Profile views][pc-first-views] |
 | Verified AI code review, including accepted/corrected/rejected findings | **Pending.** No design choice or static document audit is substituted for review of application code. |
-| Runtime acceptance and independent manual testing | The storyboard and voice matrices record their respective local runs and Safari checks. Independent participant testing, real Google sign-in and verification of the hosted revision remain pending. [Storyboard matrix](../video-generation/traceability.md) · [Voice matrix](../voice-interview/traceability.md) |
+| Runtime acceptance and independent manual testing | The storyboard, voice and profile matrices record their local runs and browser checks. Independent participant testing, real Google sign-in and verification of the hosted revision remain pending. [Storyboard matrix](../video-generation/traceability.md) · [Voice matrix](../voice-interview/traceability.md) · [Profile matrix][pc-matrix] |
 | Teacher checkpoint feedback and resulting changes | **Not yet recorded.** The two iterations are completed and owner-confirmed. Record actual teacher feedback and its resulting changes separately from owner feedback and assistant critique. |
 | Final publication content and assets | **Partially supplied at the CI-02 checkpoint.** CI-01 and CI-02 provide work and selected education facts in all three languages, including the recorded public-repository approval for the selected grade package. The later site-wide T2 update has its own [content-review record](t2-content-review-2026-12-06.md); consult that record and the current inventory for subsequent copy and remaining inputs. This conversation's archival record does not replace that follow-up or establish exact translation sign-off, a teacher waiver, final asset clearance or live demonstrations. |
 | Deployed release, tag/archive, launch evidence and reflection | **Pending.** Versioned design commits and this documentation push do not constitute a deployed website release. |

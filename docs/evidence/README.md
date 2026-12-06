@@ -4,9 +4,9 @@ The [first voice implementation prompt and output](../voice-interview/implementa
 
 The [video generation dialogue](design-dialogue-2026-12-06.md#video-generation-dialogue) records the request, local-only testing decision, implementation handoff and publication request. The [iteration record](design-iterations-2026-12-06.md#video-generation-iteration) links the tests-first commit, working interface and retry correction to their results.
 
-**6 December 2026 · Asia/Almaty · ISL-7, ISL-11 and ISL-12**
+**6 December 2026 · Asia/Almaty · ISL-7, ISL-11, ISL-12 and ISL-13**
 
-The owner gave the following archival instruction after the graphite redesign (EX-09), the work/education publication (EX-20), the local storyboard implementation (VG-EX-04) and the voice interview handoff (VOICE-EX-05).
+The owner gave the following archival instruction after the graphite redesign (EX-09), the work/education publication (EX-20), the local storyboard implementation (VG-EX-04), the voice interview handoff (VOICE-EX-05) and the profile and contact implementation (PC-EX-07).
 
 > Nice push also dialogue and iteration in this conversation to respective evidence docs
 
@@ -16,8 +16,8 @@ After the design feedback, the owner corrected the iteration audit in [EX-10](de
 
 ## Evidence and baseline
 
-- The dialogue record includes twenty design and content exchanges, four storyboard entries and five voice interview entries. [Work and education](design-dialogue-2026-12-06.md#t2-content-dialogue) · [Video generation](design-dialogue-2026-12-06.md#video-generation-dialogue) · [Voice interviews](design-dialogue-2026-12-06.md#voice-interview-dialogue)
-- The [iteration record](design-iterations-2026-12-06.md) traces the two owner-confirmed project iterations, three visual stages, two T2 content passes and the refinements to both working features.
+- The dialogue record includes twenty design and content exchanges, four storyboard entries, five voice interview entries and seven profile and contact entries. [Work and education](design-dialogue-2026-12-06.md#t2-content-dialogue) · [Video generation](design-dialogue-2026-12-06.md#video-generation-dialogue) · [Voice interviews](design-dialogue-2026-12-06.md#voice-interview-dialogue) · [Profile and contact](design-dialogue-2026-12-06.md#personal-info-contact-dialogue)
+- The [iteration record](design-iterations-2026-12-06.md) traces the two owner-confirmed project iterations, three visual stages, two T2 content passes and the refinements to the storyboard, voice interview and profile.
 - [Requirements interview](../requirements-interview.md): decisions and later corrections.
 - [Design specification](../design.md): current scope, architecture and page structure.
 - [Visual system](../visual-system.md): current interface treatment and design rules.
@@ -46,11 +46,11 @@ These are authored-content refinements of the selected website direction. They d
 
 | Required record | Status |
 | --- | --- |
-| Design, content and implementation dialogue | EX-01–EX-20 cover design and content. VG-EX-01–04 and VOICE-EX-01–05 preserve the two implementation conversations and their deployment decisions. |
+| Design, content and implementation dialogue | EX-01–EX-20 cover design and content. VG-EX-01–04, VOICE-EX-01–05 and PC-EX-01–07 preserve the implementation conversations and their deployment decisions. |
 | Full chat / six complete AI responses | This record is not a full chat export or the final PDF containing six complete AI responses; that submission evidence remains pending. |
-| First implementation prompt and first usable feature output | The storyboard record includes the exact prompt, the tests-first commit and a screenshot of the running Vue demo. The voice record links its exact prompt and first usable implementation. [Storyboard](../video-generation/implementation-evidence.md) · [Voice interview](../voice-interview/implementation-evidence.md) |
+| First implementation prompt and first usable feature output | The storyboard record includes the exact prompt, the tests-first commit and a screenshot of the running Vue demo. The voice record links its exact prompt and first usable implementation. The profile record includes its original prompt and describes the first desktop and mobile views. [Storyboard](../video-generation/implementation-evidence.md) · [Voice interview](../voice-interview/implementation-evidence.md) · [Profile and contact](https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/evidence.md) |
 | Code review dispositions required by the course | The [storyboard review](../video-generation/implementation-evidence.md#implementation-review) records specific corrections. The full set of dispositions required for the submission remains pending. |
-| Acceptance and quality tests | Both feature matrices map all 19 criteria. The storyboard report recorded 50 passes, two runner failures and five skips across its two suites. The subsequent voice report recorded 38 local automated passes. The runs share public voice cases. Hosted verification is pending. [Storyboard matrix](../video-generation/traceability.md) · [Storyboard run](../video-generation/local-test-results.xml) · [Voice matrix](../voice-interview/traceability.md) · [Voice run](../voice-interview/test-results.md) |
+| Acceptance and quality tests | The three feature matrices map all 19 site criteria. The storyboard report recorded 50 passes, two runner failures and five skips across its two suites. The subsequent voice report recorded 38 local automated passes. The storyboard and voice runs share public voice cases. The profile recorded 26 distinct local cases across 58 passing executions. Hosted verification is pending. [Storyboard matrix](../video-generation/traceability.md) · [Storyboard run](../video-generation/local-test-results.xml) · [Voice matrix](../voice-interview/traceability.md) · [Voice run](../voice-interview/test-results.md) · [Profile matrix](https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/traceability.md) |
 | Manual testing and teacher feedback | A [native Safari check](../video-generation/traceability.md#storyboard-case-register) passed locally. Independent participant testing and teacher checkpoint feedback are pending. |
 | Iteration completion | **Two completed product/requirements/design iterations, confirmed by the owner:** general website concept → focused personal website with services/current design. [Change record](design-iterations-2026-12-06.md#two-completed-project-iterations). Teacher checkpoint evidence remains separate. |
 | T2 content refinement | CI-01 and CI-02 preserve the work and education content passes, their corrections, actual editorial checks, publication approval and immutable commits. Remaining content, exact translation review and the coursework grade-disclosure conflict remain open. |
@@ -66,3 +66,7 @@ These are authored-content refinements of the selected website direction. They d
 ## Voice interview
 
 The dialogue preserves the owner's scope, local-testing decision, publication approval and the assistant's implementation handoff. The iteration record traces the first working room, capture and recognition fixes, response times and final test count. [Voice dialogue](design-dialogue-2026-12-06.md#voice-interview-dialogue) · [Voice iterations](design-iterations-2026-12-06.md#voice-interview-iteration) · [Execution report](../voice-interview/test-results.md)
+
+## Personal profile and contact implementation
+
+The dialogue records the owner’s decisions about public contact, interests, education material, empty signed-in sections and local testing. The iteration history follows the first failing run, the Firefox skip-link fix and the retests. The matrix maps all 19 site criteria and reports 26 distinct local cases across 58 passing executions. Hosted PC-22 remains pending. [Dialogue](design-dialogue-2026-12-06.md#personal-info-contact-dialogue) · [Iterations](design-iterations-2026-12-06.md#personal-info-contact-iteration) · [Original request and run record](https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/evidence.md) · [Test matrix](https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/traceability.md) · [Feature contract](https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/README.md)
