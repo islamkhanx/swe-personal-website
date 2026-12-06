@@ -1,12 +1,12 @@
-# Design iterations and content refinement · 6 December 2026
+# Design, content and implementation iterations · 6 December 2026
 
-**SWE Personal Website · ISL-7 · Design and T2 content evidence, Almaty date**
+**SWE Personal Website · ISL-7 and ISL-11 · Almaty date**
 
 [Evidence index](README.md) · [Dialogue record](design-dialogue-2026-12-06.md) · [Current design](../design.md) · [Visual system](../visual-system.md) · [Acceptance register](../acceptance-tests.md)
 
-This record connects the conversation to two completed product, requirements and design iterations, confirmed by the owner, and to their versioned decisions and artifacts. Three visual stages and two T2 content passes document refinements within the second iteration. The content passes are recorded as CI-01 and CI-02; they do not add application-development iterations to the owner-confirmed I-01/I-02 history. Application/runtime evidence and teacher checkpoint records are tracked separately.
+The owner confirmed two completed product, requirements and design iterations. The second includes three visual revisions, two T2 content passes and the [video generation implementation](#video-generation-iteration). Each entry links the change to its evidence.
 
-The current direction is the graphite interface concept in VI-03. Owner feedback supports continuing with that visual direction and preserving the evidence. The later conversation supplies work content and selected education facts in three languages, with the recorded publication decisions below. Remaining personal topics, final imagery, complete service interactions, implementation and teacher review remain separate work.
+VI-03 records the selected graphite interface. CI-01 and CI-02 record the owner's work and education copy in three languages. VG-I-01 through VG-I-04 follow the storyboard from the first voice tests through local verification.
 
 ## Two completed project iterations
 
@@ -249,14 +249,31 @@ After the education completion report, the owner said in [EX-20](design-dialogue
 
 This is positive feedback on the delivered content package and an explicit instruction to archive this conversation and its refinements. It is not blanket sign-off of every exact translation, teacher approval, a grade-publication waiver or a runtime-test result. The evidence update preserves the existing I-01/I-02 and VI-01–03 history and adds CI-01/CI-02 with their actual content commits. The archival commit is identifiable through [this file's history](https://github.com/islamkhanx/swe-personal-website/commits/main/docs/evidence/design-iterations-2026-12-06.md); no future commit identifier is invented here.
 
+<a id="video-generation-iteration"></a>
+
+## ISL-11 · Video generation implementation within I-02
+
+The owner asked for a lightweight OpenAI implementation, separate frontend, backend and documentation, and voice tests first. The project requirement ends when a creator can preview a saved scene. Three scenes with an editable title, visual direction, narration and duration were implementation decisions. [Owner dialogue](design-dialogue-2026-12-06.md#video-generation-dialogue) · [ISL-11](https://linear.app/islamkhanx/issue/ISL-11) · [Feature boundaries](../video-generation/README.md)
+
+| Refinement | What changed | What was observed |
+| --- | --- | --- |
+| VG-I-01 · Write voice tests before storyboard code | Added independent tests against the voice service's public routes and signed-out API. The voice workstream could keep developing its own frontend and backend. | The local tests-first commit was `730a907`. The voice workstream published the same test file before the storyboard code reached GitHub. The reusable suite covers navigation, languages, mobile widths, keyboard access, browser coverage, validation, errors and a hosted smoke check. [Original test file on GitHub](https://github.com/islamkhanx/swe-personal-website/blob/8fc8afde7055f88ab008c74f7278067e504306e9/tests/voice-interview/test_public_contract.py) · [Executed voice cases](../video-generation/traceability.md#voice-case-register) |
+| VG-I-02 · Deliver a usable scene preview | A server-side OpenAI Responses call generates three scenes from one note. Vue previews edits locally, and FastAPI saves them for the signed-in creator. The public example uses the approved fictional library reservation. | In all three languages, the fixture-backed flow generated a storyboard, showed an edited scene, and reopened the saved change. Changing the interface language kept the scene language and board ID. [Implementation commit](https://github.com/islamkhanx/swe-personal-website/commit/e1f030f784ce4469aa30c68bfc9f65ecfc8091b1) · [First usable output](../video-generation/first-usable-output.png) |
+| VG-I-03 · Recover the same submission after an interruption | The first Retry action refreshed history after a lost creation response. It now resends the original submission ID, including after a reload. The worker gives replacement attempts a new token, and the editor checks the saved revision on each write. | Dropping the first response produced one job and one board. Killing a worker during a fixture provider request produced two provider attempts and one saved result. A stale edit returned HTTP 409 and preserved the newer edit. [SB-07, SB-20 and SB-25](../video-generation/traceability.md#storyboard-case-register) |
+| VG-I-04 · Retest language links, speech and browser behavior | A voice accessibility scan flagged three language links. The voice workstream included their visible language codes in the accessible names. Its first Russian speech sample missed “фильтр” and the workstream revised that synthetic recording. | The accessibility retest and the three-language speech-to-feedback checks passed. The storyboard passed its accessibility scan and a native Safari scene-selection check. The Firefox and WebKit test processes aborted before page load, and the headless voice room did not reach microphone capture or reconnect. [Voice observations](../video-generation/traceability.md#voice-case-register) · [Storyboard observations](../video-generation/traceability.md#storyboard-case-register) |
+
+The clean-checkout report contains 57 automated cases. Storyboard had 33 passes and four skips. The public voice suite had 17 passes, two runner-startup failures and one skip. Three live OpenAI language samples awaited a configured key. The other two skips were the hosted smoke checks the owner deferred. The matrix also records the six local portfolio-to-project navigation checks and the voice service tests. The voice workstream tracks subsequent browser and recognition runs in its own matrix. [JUnit results](../video-generation/local-test-results.xml) · [19-criterion traceability matrix](../video-generation/traceability.md) · [Subsequent voice results](../voice-interview/traceability.md) · [Owner's deployment decision](design-dialogue-2026-12-06.md#vg-ex-02)
+
+At publication, the shared voice test file gained both the voice workstream's hosted revision check and VC-13 for the second Chromium build. A local rerun against the merged file passed 16 cases, including VC-13. The signed-account form check and hosted smoke skipped because their inputs were absent. The two browser-launch cases were excluded from this targeted rerun. [Shared public tests](../../tests/voice-interview/test_public_contract.py)
+
 ## Pending evidence and review boundaries
 
 | Item | Current status |
 | --- | --- |
 | Complete original AI-response archive and final AI-evidence PDF | **Pending.** The sibling dialogue file preserves exact available owner wording and labelled assistant summaries. These documents are not a complete verbatim export of every assistant response. |
-| Exact initial website implementation prompt and first usable implementation output | **Pending.** The recorded design-start prompt and SVG/PNG outputs are design evidence; they are not relabelled as the first website build. |
+| First implementation prompt and first usable feature output | The storyboard record preserves the exact request and a screenshot from the running Vue build. [Prompt and first output](../video-generation/implementation-evidence.md) |
 | Verified AI code review, including accepted/corrected/rejected findings | **Pending.** No design choice or static document audit is substituted for review of application code. |
-| Runtime acceptance and independent manual testing | **Pending.** The 26 tests remain Planned. No Clerk/MCP authentication, account isolation, queue recovery, audio deletion, service timing or multilingual workflow is recorded as passing here. |
+| Runtime acceptance and independent manual testing | The [feature matrix](../video-generation/traceability.md) records the local automation and a manual Safari check. Independent participant testing, real Google sign-in and verification of the hosted revision remain pending. |
 | Teacher checkpoint feedback and resulting changes | **Not yet recorded.** The two iterations are completed and owner-confirmed. Record actual teacher feedback and its resulting changes separately from owner feedback and assistant critique. |
 | Final publication content and assets | **Partially supplied at the CI-02 checkpoint.** CI-01 and CI-02 provide work and selected education facts in all three languages, including the recorded public-repository approval for the selected grade package. The later site-wide T2 update has its own [content-review record](t2-content-review-2026-12-06.md); consult that record and the current inventory for subsequent copy and remaining inputs. This conversation's archival record does not replace that follow-up or establish exact translation sign-off, a teacher waiver, final asset clearance or live demonstrations. |
 | Deployed release, tag/archive, launch evidence and reflection | **Pending.** Versioned design commits and this documentation push do not constitute a deployed website release. |

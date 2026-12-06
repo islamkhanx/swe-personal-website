@@ -177,3 +177,18 @@ def test_vc12_deployed_https_demo_and_private_boundary(engines):
         assert httpx.get(url + "/api/voice/interviews", timeout=30).status_code in (401, 403)
     finally:
         browser.close()
+
+
+def test_vc13_second_chromium_build(engines, base):
+    path = os.getenv("VOICE_SECOND_CHROMIUM")
+    if not path:
+        pytest.skip("Set VOICE_SECOND_CHROMIUM to the second browser executable")
+    browser = engines.chromium.launch(executable_path=path, **chromium_launch_options())
+    try:
+        tab = browser.new_page()
+        open_demo(tab, base, "ru")
+        expect(tab.get_by_text(PROJECT["demo"]["answer"]["ru"], exact=False).first).to_be_visible()
+        tab.locator('a[href$="/ru/app/interviews"]').first.click()
+        expect(tab).to_have_url(re.compile(r"/ru/app/interviews"))
+    finally:
+        browser.close()

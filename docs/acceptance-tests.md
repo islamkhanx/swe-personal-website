@@ -1,5 +1,7 @@
 # Acceptance tests by audience
 
+The [video generation matrix](video-generation/traceability.md) records executed local storyboard and voice checks against every AC. The owner deferred deployed-site verification.
+
 The [implementation traceability matrix](voice-interview/traceability.md) maps every AC to its site test and result, with separate voice evidence. The [voice contract](voice-interview/README.md) identifies the feature and shared integration owners.
 
 Use this register to follow a product goal from design to the check on the hosted release. The [requirements](requirements.md#user-stories-and-acceptance-criteria) define the stories and acceptance criteria. Each row below has a stable test ID. When a check runs, record the result, revision, language, device or browser, and a link to the observed evidence. For a failure, link the defect and its retest.
@@ -8,7 +10,7 @@ The [design draft](design.md) maps the PostgreSQL-only application storage/queue
 
 The profile is one static, authored page belonging to the owner. Q-16 is resolved: the profile has no MCP interface or runtime editor. TC-13 covers the fixed public/protected content boundary; TC-26 covers side-project MCP permissions and the absence of profile tools/resources. The accepted live-tool tests remain planned. No test is marked passed by this revision.
 
-The [work](content/work-experience.md) and [education](content/education.md) content handoffs provide source material for the existing checks. The education chart is a documentation artifact awaiting website integration. The owner-authorized selected grade disclosure is distinct from the original course brief's no-grades restriction; no teacher waiver is recorded. TC-11 records that unresolved assessment condition. All 26 runtime acceptance checks remain **Planned**.
+The [work](content/work-experience.md) and [education](content/education.md) content handoffs provide source material for the existing checks. The education chart is a documentation artifact awaiting website integration. The owner-authorized selected grade disclosure is distinct from the original course brief's no-grades restriction; no teacher waiver is recorded. TC-11 records that unresolved assessment condition. At that content handoff, all 26 hosted acceptance checks were **Planned**. The feature matrices record later local executions.
 
 ## Portfolio visitors
 

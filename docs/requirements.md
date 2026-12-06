@@ -1,5 +1,7 @@
 # Requirements and release scope
 
+ISL-11 implements the [video generation workstream](video-generation/README.md). Its [local traceability matrix](video-generation/traceability.md) covers all 19 existing criteria and records the scope of each result.
+
 ISL-12 is the first implementation workstream. The [voice interview contract](voice-interview/README.md) assigns separate frontend, backend and verification paths for parallel development. The [traceability matrix](voice-interview/traceability.md) tracks all 19 acceptance criteria.
 
 **Owner interview, 6 December 2026 · Static work-first profile; structured product-interface redesign; profile excluded from MCP**

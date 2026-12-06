@@ -1,5 +1,7 @@
 # Website design and decision Q&A
 
+The [video generation contract](video-generation/README.md) fixes the ISL-11 route, API and database boundaries. An OpenAI worker produces three scenes. A creator can edit the on-screen title, visual direction, narration and duration and preview the saved change.
+
 Implementation begins with [the isolated voice-interview workstream](voice-interview/README.md). It defines the frontend mount points, FastAPI boundary and PostgreSQL ownership for ISL-12. Portfolio, storyboard and shared platform work can proceed independently.
 
 **6 December 2026 · ISL-7 · Palantir/Bloomberg-inspired interface direction with Linear-like restraint; work-first profile retained**

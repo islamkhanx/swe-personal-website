@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="Local implementation checks">
+  <testsuite name="Storyboard" tests="37" errors="0" failures="0" skipped="4" time="58.891">
+    <testcase classname="tests.video-generation.test_backend" name="test_sb01_sdk_contract_creation_edit_and_saved_result[kk]" time="0.526" />
+    <testcase classname="tests.video-generation.test_backend" name="test_sb01_sdk_contract_creation_edit_and_saved_result[ru]" time="0.028" />
+    <testcase classname="tests.video-generation.test_backend" name="test_sb01_sdk_contract_creation_edit_and_saved_result[en]" time="0.027" />
+    <testcase classname="tests.video-generation.test_backend" name="test_sb02_concurrent_replays_same_job_and_one_queue_record" time="0.020" />
+    <testcase classname="tests.video-generation.test_backend" name="test_sb03_submission_id_with_different_note_is_conflict" time="0.008" />
+    <testcase classname="tests.video-generation.test_backend" name="test_sb04_atomic_enqueue_rollback" time="0.004" />
+    <testcase classname="tests.video-generation.test_backend" name="test_sb05_replacement_attempt_rejects_late_success_or_failure" time="0.017" />
+    <testcase classname="tests.video-generation.test_backend" name="test_sb06_failed_provider_can_retry_same_job_without_duplicate" time="0.026" />
+    <testcase classname="tests.video-generation.test_backend" name="test_sb07_stale_edit_returns_conflict_preserving_newer_scene" time="0.015" />
+    <testcase classname="tests.video-generation.test_backend" name="test_sb08_account_boundaries_on_history_detail_edit_and_retry" time="0.015" />
+    <testcase classname="tests.video-generation.test_backend" name="test_sb09_invalid_inputs_cannot_enqueue[body0]" time="0.003" />
+    <testcase classname="tests.video-generation.test_backend" name="test_sb09_invalid_inputs_cannot_enqueue[body1]" time="0.004" />
+    <testcase classname="tests.video-generation.test_backend" name="test_sb09_invalid_inputs_cannot_enqueue[body2]" time="0.004" />
+    <testcase classname="tests.video-generation.test_backend" name="test_sb09_invalid_inputs_cannot_enqueue[body3]" time="0.004" />
+    <testcase classname="tests.video-generation.test_backend" name="test_sb10_guest_expired_or_wrong_origin_token_cannot_create" time="0.007" />
+    <testcase classname="tests.video-generation.test_backend" name="test_sb11_invalid_scene_and_provider_output_rejected" time="0.000" />
+    <testcase classname="tests.video-generation.test_backend" name="test_sb12_idempotent_database_setup" time="0.008" />
+    <testcase classname="tests.video-generation.test_backend" name="test_sb13_live_provider_on_approved_sample[kk]" time="0.000">
+      <skipped message="Live provider sample requires OPENAI_API_KEY and STORYBOARD_LIVE_OPENAI=1" />
+    </testcase>
+    <testcase classname="tests.video-generation.test_backend" name="test_sb13_live_provider_on_approved_sample[ru]" time="0.000">
+      <skipped message="Live provider sample requires OPENAI_API_KEY and STORYBOARD_LIVE_OPENAI=1" />
+    </testcase>
+    <testcase classname="tests.video-generation.test_backend" name="test_sb13_live_provider_on_approved_sample[en]" time="0.000">
+      <skipped message="Live provider sample requires OPENAI_API_KEY and STORYBOARD_LIVE_OPENAI=1" />
+    </testcase>
+    <testcase classname="tests.video-generation.test_browser" name="test_sb14_public_navigation_scene_selection_and_guest_gate" time="1.628" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb15_three_language_switches_preserve_the_demo" time="0.431" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb16_responsive_layout_and_reachable_controls[320]" time="0.299" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb16_responsive_layout_and_reachable_controls[390]" time="0.279" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb16_responsive_layout_and_reachable_controls[1280]" time="0.269" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb17_landmarks_names_keyboard_and_focus" time="0.305" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb18_signed_in_invalid_note_and_error_recovery" time="0.662" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb19_generate_edit_preview_language_switch_and_reopen[kk-True]" time="2.246" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb19_generate_edit_preview_language_switch_and_reopen[ru-False]" time="2.165" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb19_generate_edit_preview_language_switch_and_reopen[en-False]" time="2.158" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb20_browser_recovers_lost_creation_acknowledgement" time="0.689" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb21_second_chromium_build" time="0.602" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb22_missing_private_storyboard_is_localized" time="0.155" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb23_deployed_demo_and_auth_boundary" time="0.000">
+      <skipped message="Deployment pending; set STORYBOARD_RELEASE_URL for the HTTPS smoke" />
+    </testcase>
+    <testcase classname="tests.video-generation.test_browser" name="test_sb24_sign_out_removes_private_scene_from_open_page" time="0.506" />
+    <testcase classname="tests.video-generation.test_browser" name="test_sb26_accessibility_scan_on_demo_form_and_editor" time="0.517" />
+    <testcase classname="tests.video-generation.test_worker" name="test_sb25_worker_crash_recovery_and_exactly_one_saved_board" time="45.217" />
+  </testsuite>
+  <testsuite name="Public voice contract" tests="20" errors="0" failures="2" skipped="1" time="11.878">
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc01_public_demo_has_sample_input_and_result" time="1.066" />
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc02_demo_links_to_signed_out_app" time="0.551" />
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc03_demo_has_localized_content_and_title[kk]" time="0.437" />
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc03_demo_has_localized_content_and_title[ru]" time="0.468" />
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc03_demo_has_localized_content_and_title[en]" time="0.448" />
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc04_switch_language_on_demo" time="0.319" />
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc05_layout_reflows_without_horizontal_scroll[320]" time="0.456" />
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc05_layout_reflows_without_horizontal_scroll[390]" time="3.243" />
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc05_layout_reflows_without_horizontal_scroll[1280]" time="0.396" />
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc06_keyboard_can_reach_open_app" time="0.849" />
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc07_page_has_primary_landmark_and_named_actions" time="0.314" />
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc08_browser_engines_render_demo_and_entry[firefox]" time="0.568">
+      <failure type="BrowserLaunchError" message="Headless process aborted before page load." />
+    </testcase>
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc08_browser_engines_render_demo_and_entry[webkit]" time="0.356">
+      <failure type="BrowserLaunchError" message="Headless process aborted before page load." />
+    </testcase>
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc09_guest_cannot_list_create_or_read_interviews[GET--None]" time="0.093" />
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc09_guest_cannot_list_create_or_read_interviews[POST--body1]" time="0.017" />
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc09_guest_cannot_list_create_or_read_interviews[GET-/f585c2c3-f508-48c5-b5a1-36a8f397a36a-None]" time="0.018" />
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc10_guest_audio_submission_rejected" time="0.018" />
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc11_invalid_practice_language" time="0.021" />
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc13_second_chromium_build" time="1.137" />
+    <testcase classname="tests.voice-interview.test_public_contract" name="test_vc12_deployed_https_demo_and_private_boundary" time="0.006">
+      <skipped message="Requires the deployed public HTTPS URL" />
+    </testcase>
+  </testsuite>
+</testsuites>

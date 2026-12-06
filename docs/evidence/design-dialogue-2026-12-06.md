@@ -1,12 +1,12 @@
-# Design and content dialogue · 6 December 2026
+# Design, content and implementation dialogue · 6 December 2026
 
-**Swe Personal Website · ISL-7 · EX-01–EX-20**
+**SWE Personal Website · ISL-7 and ISL-11**
 
 [Evidence index](README.md) · [Iteration record](design-iterations-2026-12-06.md) · [Current decision register](../design.md)
 
 ## Provenance and scope
 
-This record follows the design conversation from the request to begin design through evidence publication, the later iteration-audit correction, and the work/education content passes. EX-01–EX-10 preserve the earlier design record; EX-11–EX-20 add this T2 content conversation. Owner quotations reproduce the available wording, including spelling; bullet indentation may be normalized for Markdown. Questions quoted back by the owner are identified as such. Assistant material is labelled either an exact excerpt or a condensed summary. Excerpts omit the rest of the response; this is not a full verbatim conversation export.
+EX-01–EX-10 cover design and the iteration audit. EX-11–EX-20 cover work and education content. [VG-EX-01–04](#video-generation-dialogue) cover the video generation implementation conversation. Owner quotations retain their original wording and spelling. Assistant excerpts and summaries are labelled. The complete first video implementation prompt is preserved in the feature record.
 
 The date is 6 December 2026 in the project's Asia/Almaty context. Exchange numbers establish sequence; no exact message timestamps are asserted. The earlier requirements interview remains in its [own record](../requirements-interview.md).
 
@@ -555,10 +555,70 @@ Positive feedback on the delivered content and an explicit instruction to publis
 This feedback does not establish teacher approval, certify every translation, resolve the assignment's no-grades condition or turn content checks into runtime tests. The record remains a curated dialogue with labelled excerpts and summaries, not a complete verbatim export of all assistant responses.
 
 
+<a id="video-generation-dialogue"></a>
+
+## Video generation implementation dialogue · ISL-11
+
+<a id="vg-ex-01"></a>
+
+### VG-EX-01 · Keep generation small and write the voice tests first
+
+**Owner · exact excerpt**
+
+> now lets go to implementation. now you will do vdieo generation part - bare minimum with openai api only impl not so heavy as my main project.
+
+The rest of the request assigned separate documentation, backend and frontend paths so the other workstreams could proceed concurrently. The owner asked for voice interview tests first, a matrix for every acceptance criterion, and at least 12 tests across eight named areas. The first local commit added the voice checks. The voice workstream also published that exact test file before the storyboard implementation. [Full verbatim request](../video-generation/implementation-evidence.md#first-implementation-prompt-6-december-2026) · [Voice tests as first published](https://github.com/islamkhanx/swe-personal-website/blob/8fc8afde7055f88ab008c74f7278067e504306e9/tests/voice-interview/test_public_contract.py)
+
+**Assistant · exact excerpt**
+
+> The project defines the video deliverable as a note-to-storyboard flow that ends at scene preview. I’ve committed the voice checks first. I’ll now wire the storyboard to one OpenAI call per generation, with local previews for edits and PostgreSQL for saved work and retries.
+
+<a id="vg-ex-02"></a>
+
+### VG-EX-02 · Decide where to run the tests
+
+**Assistant · deployment question**
+
+> Which deployed site should I test? The release issue has no URL yet. You can paste the HTTPS address or select the Render workspace I should check while the local implementation continues.
+
+**Owner · exact answer**
+
+> Keep deployment pending and run the implementation tests locally
+
+The two HTTPS smoke tests stayed in the suite. Their recorded results identify them as skipped. [Storyboard SB-23 and voice VC-12](../video-generation/traceability.md#quality-check-coverage)
+
+<a id="vg-ex-03"></a>
+
+### VG-EX-03 · Deliver the working storyboard and report local results
+
+**Assistant · completion response, with repository links substituted for workstation file links**
+
+> Implemented the video storyboard generator on the local `feature/video-generation` branch, with separate frontend, backend, tests, and documentation. One OpenAI request turns a note into three scenes in Kazakh, Russian, or English. Creators can edit, preview, save, and reopen scenes without another model call. [Open local demo](http://127.0.0.1:8711/en/projects/storyboard) · [Setup and integration guide](../video-generation/README.md)
+>
+> | Local verification | Result |
+> | --- | --- |
+> | Storyboard | **33 tests passed** from a clean checkout, including account isolation, lost-response retries, and recovery after killing a worker. Live OpenAI verification awaits a configured API key. |
+> | Voice interview | Wrote these tests first. **17 public contract checks passed**, and speech recognition and feedback passed in all three languages. Browser microphone capture and reconnect remain open. The automated Firefox and WebKit runners stopped before loading the page. |
+> | Navigation and compatibility | Both project links worked from the local portfolio in all three languages. The storyboard demo also passed checks in native Safari and two Chromium builds. |
+>
+> The matrix maps **all 19 acceptance criteria** to tests and results. Render verification is pending at your request. [Traceability matrix](../video-generation/traceability.md)
+
+The saved report gives individual results for the two automated suites. The matrix records the additional voice service, native Safari and cross-project checks. [JUnit results](../video-generation/local-test-results.xml) · [First usable output](../video-generation/first-usable-output.png)
+
+<a id="vg-ex-04"></a>
+
+### VG-EX-04 · Archive this implementation conversation
+
+**Owner · exact message**
+
+> Nice push also dialogue and iteration in this conversation to respective evidence docs
+
+The owner asked to publish the storyboard work and preserve this exchange and its implementation refinements. The local-only deployment decision in VG-EX-02 still applies. [Iteration record](design-iterations-2026-12-06.md#video-generation-iteration)
+
 ## Handoff
 
-The current baseline remains 19 functional requirements, 10 non-functional requirements, eight user stories, 19 acceptance criteria and 26 planned tests. The fixed owner profile has no MCP interface; the previously accepted storyboard and voice-interview workflows remain. This archive adds traceability without adding product features or recording tests that have not run.
+The baseline contains 19 functional requirements, 10 non-functional requirements, eight user stories, 19 acceptance criteria and 26 site acceptance procedures. The video generation matrix maps local results to those criteria and identifies the paths that still need a hosted run. [Site register](../acceptance-tests.md) · [Local results](../video-generation/traceability.md)
 
-For the final coursework AI evidence PDF, obtain complete assistant responses from the original conversation and preserve the later first implementation prompt/output separately. [Evidence status and outstanding items](README.md#evidence-status).
+The storyboard's first implementation prompt and output are available. The final coursework AI evidence PDF and teacher checkpoint feedback remain open. [Evidence status](README.md#evidence-status)
 
 
