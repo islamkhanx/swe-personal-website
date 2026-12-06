@@ -2,19 +2,17 @@
 
 **Owner interview, 6 December 2026 · Requirements checkpoint**
 
-The owner is building a personal website for people who know them or are curious about their work. A visitor can get to know the person behind the projects and see what each service does through a public demonstration. Signing in unlocks two tools on the site. Video Presentation Generator turns a note into an editable storyboard. Interview Platform conducts a short voice interview and assesses the visitor’s answers. The course assessor starts from the demo file to review the KBTU requirements and engineering evidence. The teacher’s requirements review is pending.
+My website introduces me through the things I build. Alongside my portfolio, visitors will be able to plan a video from notes or practice an interview aloud. Both tools will support Kazakh, Russian and English.
 
-The attached course brief defines the mandatory baseline. The owner chose the two services, the public demos, sign-in for live use, saved outputs and working support for Kazakh, Russian and English in both tools. The story register below records the agreed paths. Open decisions are listed before the backlog. [Course brief and checkpoints](https://linear.app/islamkhanx/project/swe-personal-website-1be25c688f77) · [Scope interview](https://linear.app/islamkhanx/issue/ISL-5/define-the-website-audience-user-goals-and-release-scope) · [Requirements and stories](https://linear.app/islamkhanx/issue/ISL-6/turn-the-agreed-scope-into-testable-requirements-and-stories)
+[Scope interview](https://linear.app/islamkhanx/issue/ISL-5/define-the-website-audience-user-goals-and-release-scope) · [Requirements and stories](https://linear.app/islamkhanx/issue/ISL-6/turn-the-agreed-scope-into-testable-requirements-and-stories) · [Course brief and checkpoints](https://linear.app/islamkhanx/project/swe-personal-website-1be25c688f77)
 
 ## Audience and user goals
 
-| Reader | What a successful visit or review looks like |
-| --- | --- |
-| People who know the owner or are curious about their work, primary audience | Get to know the person behind the projects, see a public demonstration of either service and choose whether to try it. |
-| Signed-in visitor trying a service | Bring a note and leave with a storyboard they can edit and preview, or answer several interview questions aloud and receive feedback based on their answers. |
-| Course assessor | From the submitted demo file, open the student’s public profile, locate every required topic and match the submission to the released revision. Sign in to see their own profile and a private profile shared with their account. |
-| Signed-in member | Open their own profile and find private profiles shared with them. Another member’s private information is visible only when that member grants access. |
-| Site owner and student | Approve public facts and assets, review the three translations and explain a requirement from the original decision through design, implementation and testing. |
+| Audience | Why they visit | What they can do |
+| --- | --- | --- |
+| **Portfolio visitors** (primary) | They know me or have come across my work and want to learn more. | Explore my background and interests, watch a project demo or find a way to get in touch. |
+| **Video creators** | They have notes for a video and want to plan the scenes. | Turn a note into a storyboard, edit a scene and preview the change. |
+| **Interview candidates** | They want to rehearse before an interview and see where their answers could improve. | Answer several questions aloud and get feedback based on what they said. |
 
 ## First-release boundaries
 
@@ -44,13 +42,14 @@ Saved storyboards and assessments belong to the account that created them. A pro
 
 | Story | Given / When / Then acceptance criteria |
 | --- | --- |
-| US-01 · As someone curious about the owner’s work, I want to see what the two tools do before signing in. | **AC-01** Given a signed-out visitor, when they open either service from home and select the demo, then they can see an example input and its result without an account. **AC-02** Given a signed-out visitor, when they try to start a live feature, then the site offers sign-in and starts no generation or interview. |
-| US-02 · As a signed-in visitor, I want to turn my own note into a storyboard I can revise. | **AC-03** Given a signed-in visitor with a note, when they generate a storyboard, then its scenes reflect that note and can be previewed on the site. **AC-04** Given a generated storyboard, when the visitor edits a scene and opens its preview, then the preview reflects the edit. |
-| US-03 · As a signed-in visitor, I want to practice answering questions aloud and understand how I did. | **AC-05** Given a signed-in visitor who enables the microphone, when they start an interview, then they can answer at least two questions by voice on the site. **AC-06** Given a completed interview, when the assessment appears, then it gives feedback tied to the visitor’s answers from that interview. |
-| US-04 · As a returning member, I want my work waiting for me and my interview audio discarded. | **AC-07** Given a saved storyboard and final assessment, when their owner returns in a new session, then they can reopen and edit the storyboard and read the assessment. **AC-08** Given that processing of interview audio has ended, when stored artifacts and temporary media are inspected, then no raw recording remains. |
-| US-05 · As a Kazakh-, Russian- or English-speaking visitor, I want to use the tools in my language. | **AC-09** Given each of the three languages, when a visitor supplies a note in that language, then they can generate, edit and preview the storyboard in it. **AC-10** Given each language, when the visitor completes a voice interview, then the questions, spoken-answer processing and assessment work in that language. |
-| US-06 · As a course assessor, I want to locate the required topics and verify the release. | **AC-11** Given the demo file, when the assessor opens the public website, then they can locate the introduction, education, subjects, interests, achievements, activities, projects or skills, future plans, safe contact method and privacy statement. **AC-12** Given the submitted commit, when the assessor follows the evidence, then it identifies the tested Render revision and recorded results. |
-| US-07 · As a member, I want private profile sharing to respect the people I have chosen. | **AC-13** Given a private profile shared with one account, when the owner, recipient, unrelated member and guest visit, then only the owner and recipient can read it. **AC-14** Given that same share, when the recipient requests the owner’s saved storyboard or assessment, then access is denied. |
+| US-01 · As a portfolio visitor, I want to see what each project does so I can decide which to try. | **AC-01** Given a signed-out visitor, when they open either service from home and select the demo, then they can see an example input and its result without an account. **AC-02** Given a signed-out visitor, when they try to start a live feature, then the site offers sign-in and starts no generation or interview. |
+| US-02 · As a video creator, I want to turn my notes into scenes I can revise before making the video. | **AC-03** Given a signed-in visitor with a note, when they generate a storyboard, then its scenes reflect that note and can be previewed on the site. **AC-04** Given a generated storyboard, when the visitor edits a scene and opens its preview, then the preview reflects the edit. |
+| US-03 · As an interview candidate, I want to rehearse answers aloud and get feedback on what I said. | **AC-05** Given a signed-in visitor who enables the microphone, when they start an interview, then they can answer at least two questions by voice on the site. **AC-06** Given a completed interview, when the assessment appears, then it gives feedback tied to the visitor’s answers from that interview. |
+| US-04 · When I return, I want to keep editing my storyboard or read my interview feedback. I want the raw recording discarded after processing. | **AC-07** Given a saved storyboard and final assessment, when their owner returns in a new session, then they can reopen and edit the storyboard and read the assessment. **AC-08** Given that processing of interview audio has ended, when stored artifacts and temporary media are inspected, then no raw recording remains. |
+| US-05 · When I plan a video or practice for an interview, I want to work in Kazakh, Russian or English. | **AC-09** Given each of the three languages, when a visitor supplies a note in that language, then they can generate, edit and preview the storyboard in it. **AC-10** Given each language, when the visitor completes a voice interview, then the questions, spoken-answer processing and assessment work in that language. |
+| US-07 · When I share my profile, I want to choose who can read it and keep my saved work private. | **AC-13** Given a private profile shared with one account, when the owner, recipient, unrelated member and guest visit, then only the owner and recipient can read it. **AC-14** Given that same share, when the recipient requests the owner’s saved storyboard or assessment, then access is denied. |
+
+[US-06 and its acceptance criteria are part of the coursework review.](#coursework-review)
 
 ### Who can read a profile
 
@@ -60,7 +59,7 @@ Saved storyboards and assessments belong to the account that created them. A pro
 | Signed-in member without a share from the other person | Read | Read own profile | Denied |
 | Signed-in member with a share from the other person | Read | Read own profile | Read the content covered by that share |
 
-The assessor uses the same account rules as every other member. A share grants access to its named recipient. The person testing the demo should be able to try the same private URL with an unrelated account and see access denied.
+A share grants access to its named recipient. A direct request to the same private URL from an unrelated account must be denied.
 
 ## Delivery constraints
 
@@ -72,6 +71,14 @@ The assessor uses the same account rules as every other member. A share grants a
 - Keep at least six meaningful AI exchanges. Verify review findings and explain at least three accepted suggestions, one corrected suggestion and one rejected suggestion. Map each acceptance criterion to a test and result. Execute at least 12 tests and involve at least one other person in manual testing.
 - The final package includes a 400–600 word reflection, a tagged or archived release, launch evidence and known limitations. Teacher decisions and participant feedback require actual review.
 
+### Coursework review
+
+The assessor starts from the submitted demo file, checks the public content, tests private sharing with a recipient account and traces the hosted release to its evidence. The student approves the public material, reviews all three translations and explains the engineering decisions. The teacher’s requirements review is pending.
+
+| Coursework story | Given / When / Then acceptance criteria |
+| --- | --- |
+| US-06 · As a course assessor, I want to locate the required topics and verify the release. | **AC-11** Given the demo file, when the assessor opens the public website, then they can locate the introduction, education, subjects, interests, achievements, activities, projects or skills, future plans, safe contact method and privacy statement. **AC-12** Given the submitted commit, when the assessor follows the evidence, then it identifies the tested Render revision and recorded results. |
+
 ## Functional requirements
 
 These IDs cover the course requirements and the owner’s choices for the personal site, services and member profiles.
@@ -79,20 +86,20 @@ These IDs cover the course requirements and the owner’s choices for the person
 | ID | Requirement | Observable check |
 | --- | --- | --- |
 | FR-01 | Introduce the owner on the home page and provide entry points to the profile, featured services and language selector. | A first-time visitor can identify whose site this is, find a service and reach the required profile topics from home. |
-| FR-02 | Present KBTU, the major, previous high school and selected completed subjects or learning portfolio. | The assessor finds an approved, accurate description for the education and coursework material. |
-| FR-03 | Present interests, achievements and extracurricular activities. | The assessor can locate an approved example or description for each topic. |
-| FR-04 | Present projects or evidence of skills, with safe links where the owner approves them. | The assessor can identify a skill and the work that demonstrates it. |
+| FR-02 | Present KBTU, the major, previous high school and selected completed subjects or learning portfolio. | A portfolio visitor can find the owner’s education and read accurate descriptions of selected subjects. |
+| FR-03 | Present interests, achievements and extracurricular activities. | A portfolio visitor can find an approved example or description for each topic. |
+| FR-04 | Present projects or evidence of skills, with safe links where the owner approves them. | A portfolio visitor can identify a skill and the project that demonstrates it. |
 | FR-05 | Present future study or career plans. | A visitor can identify an owner-approved future goal. |
 | FR-06 | Provide an approved contact route and a short privacy statement. | A visitor can find and use the contact route and read the statement in their selected language. |
 | FR-07 | Offer language switching from every main page. | Switching among Kazakh, Russian and English keeps the visitor at the equivalent page or topic. |
 | FR-08 | Localize essential content, labels, buttons, validation messages and page metadata. | Complete the public, sign-in and service journeys in each language, including a validation error. |
-| FR-09 | Let visitors sign in through OAuth, enter the member area and sign out. | On Render, the assessor enters their own member area. A fresh request following sign-out cannot retrieve private content. |
+| FR-09 | Let visitors sign in through OAuth, enter the member area and sign out. | On Render, a visitor can sign in and open their own profile. A fresh request following sign-out cannot retrieve private content. |
 | FR-10 | Make public profile information readable without an account, including the student’s project profile. | A signed-out visitor opening the student’s profile sees the required topics. A private profile URL reveals no private content. |
 | FR-11 | Give every signed-in member their own profile and support changes to profile visibility. | Two independent test accounts open their respective profiles. A visibility change alters what an unrelated reader can retrieve. |
 | FR-12 | Restrict a private profile to its owner and the accounts explicitly granted access. | For the same private profile, the owner and intended recipient can read it. A signed-out visitor and an unrelated signed-in member cannot. |
 | FR-13 | Show the signed-in member their own profile and the private profiles shared with them. | A recipient can find a shared profile from their signed-in area without needing its direct URL. An unrelated member sees no entry for it. |
-| FR-14 | Let a signed-in visitor turn a note into an editable storyboard and preview its scenes within the website. | Generate scenes from a note, edit one scene and verify that its preview reflects the change. See AC-03 and AC-04. |
-| FR-15 | Let a signed-in visitor complete a short multi-question voice interview and receive an assessment within the website. | Answer at least two questions aloud and verify that the feedback refers to the answers given. See AC-05 and AC-06. |
+| FR-14 | Let video creators turn notes into editable storyboards and preview scenes on the website after signing in. | Generate scenes from a note, edit one scene and verify that its preview reflects the change. See AC-03 and AC-04. |
+| FR-15 | Let interview candidates practice aloud and receive an assessment on the website after signing in. | Answer at least two questions aloud and verify that the feedback refers to the answers given. See AC-05 and AC-06. |
 | FR-16 | Show a public demonstration of each service and require sign-in to execute either live workflow. | In a signed-out browser, view both demos and try starting each live workflow. No generation or interview starts before sign-in. See AC-01 and AC-02. |
 | FR-17 | Save editable storyboards and final interview assessments to the account that created them. | Reopen both after signing out and back in, edit the saved storyboard and check that a different account cannot read either item. See AC-07 and AC-14. |
 | FR-18 | Support Kazakh, Russian and English throughout both live tools, including storyboard generation and spoken interviewing. | Complete one note-to-preview workflow and one voice interview with assessment in each language. See AC-09 and AC-10. |

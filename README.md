@@ -1,13 +1,13 @@
 # My personal website
 
-I’m building this site for people who know me or are curious about my work. Visitors can read about me and see a public demonstration of each side project. After signing in, they can try either tool directly on my site.
+I’m building this site for **portfolio visitors** who already know me or are discovering my work. They can explore my background and watch a demo of either side project.
 
-| Side project | What visitors can do in the first release |
-| --- | --- |
-| Video Presentation Generator | Turn a note into an editable storyboard, revise a scene and preview it. |
-| Interview Platform | Complete a short voice interview with several questions and receive an assessment based on their answers. |
+| Side project | Who it’s for | What they can do |
+| --- | --- | --- |
+| Video Presentation Generator | Video creators | Turn a note into an editable storyboard, revise a scene and preview it. |
+| Interview Platform | Interview candidates | Practice answering questions aloud and get feedback based on their answers. |
 
-Both tools will work in Kazakh, Russian and English, including spoken interviews. Signed-in visitors can reopen their editable storyboards and final assessments. The interview service discards raw audio after processing.
+Both tools will work in Kazakh, Russian and English, including spoken interviews. Running either tool requires sign-in. Each person can reopen their saved storyboards and final assessments. The interview service discards raw audio after processing.
 
 [Requirements and scope](docs/requirements.md) · [Agile backlog](https://linear.app/islamkhanx/project/swe-personal-website-1be25c688f77) · [Repository instructions](AGENTS.md)
 
