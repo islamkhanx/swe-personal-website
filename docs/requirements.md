@@ -1,5 +1,7 @@
 # Requirements and release scope
 
+ISL-12 is the first implementation workstream. The [voice interview contract](voice-interview/README.md) assigns separate frontend, backend and verification paths for parallel development. The [traceability matrix](voice-interview/traceability.md) tracks all 19 acceptance criteria.
+
 **Owner interview, 6 December 2026 · Static work-first profile; structured product-interface redesign; profile excluded from MCP**
 
 My website introduces me through the things I build. Alongside my portfolio, visitors will be able to plan a video from notes or practice an interview aloud. Both tools will support Kazakh, Russian and English.
