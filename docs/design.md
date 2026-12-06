@@ -1,6 +1,6 @@
 # Website design and decision Q&A
 
-**6 December 2026 · ISL-7 · Work-first profile layout selected; visual styling remains open**
+**6 December 2026 · ISL-7 · Work-first profile, warm off-white background and large visual project panels selected**
 
 [Requirements](requirements.md) · [Acceptance tests](acceptance-tests.md) · [Decision history](requirements-interview.md) · [Design task](https://linear.app/islamkhanx/issue/ISL-7)
 
@@ -30,6 +30,8 @@ The owner prefers **PostgreSQL alone if it can cover state and queues**, and acc
 | D-14 | Sign-in unlocks more detailed background and future plans. | Accepted categories; exact content remains to be approved |
 | D-15 | MCP serves side-project services only; the profile is not exposed through MCP tools or resources. | Accepted scope; exact service tool catalogue remains open |
 | D-16 | Use option B: a brief introduction with the selected projects higher on the profile page. | Accepted by the owner; applies to desktop and mobile |
+| D-17 | Warm off-white is the background direction for the first styled version. | Accepted by the owner; no theme-switching feature implied |
+| D-18 | Present the two featured projects as large visual panels with prominent imagery and minimal text. | Accepted by the owner; supersedes the proposed product-preview card treatment |
 
 **Scope clarification Q-16 resolved.** The owner clarified: “1.st profile doesn’t need mcp, 2nd profile is single and static, it is my profile”. This selects one fixed owner profile and excludes profile read, edit, publication and visibility operations from MCP. It does not cancel the previously accepted live storyboard and interview workflows. Exact service MCP operations remain an open design choice.
 
@@ -266,7 +268,7 @@ The owner chose one longer profile page. Do not create a separate About page. Us
 
 ### Profile layout options
 
-**Selected: B · Work first.** The owner answered “B · Brief introduction, projects higher”. Use this opening hierarchy on desktop and mobile. Both editable wireframes remain available as design evidence; A is the unselected alternative. The selection approves the layout direction, not placeholder copy, final styling, implementation or teacher design feedback.
+**Selected: B · Work first.** The owner answered “B · Brief introduction, projects higher”. Use this opening hierarchy on desktop and mobile. Both editable wireframes remain available as design evidence; A is the unselected alternative. The selection approves the layout direction. The later decisions in the styled-profile section select the warm off-white background and large visual panel treatment; placeholder copy, final imagery, implementation and teacher design feedback are not approved by these choices.
 
 | Option | Opening and order | Trade-off | Editable source and preview |
 | --- | --- | --- | --- |
@@ -277,17 +279,41 @@ The selected page order is:
 
 1. Header with owner identity, project/tool navigation, language selection and Google sign-in.
 2. Brief introduction: name and one concise statement.
-3. Selected projects: the Video Presentation Generator and Interview Platform, each linking to its project page and live-tool entry.
+3. Selected projects: two large visual panels for the Video Presentation Generator and Interview Platform, each linking to its project page and live-tool entry.
 4. Education and public background.
 5. Interests, achievements and activities.
 6. Public future-plans summary and the entry to additional background/plans after sign-in.
 7. Contact route and privacy/footer information.
 
-On mobile, the two project cards stack directly below the brief introduction; detailed background follows them. Keep the project context/demo path usable without sign-in and require Google sign-in when a visitor starts a live tool. Preserve the selected section when changing language or returning from sign-in.
+On desktop and mobile, the two large visual project panels follow the brief introduction; detailed background follows both projects. The styled draft uses broad stacked panels on desktop and a fitted single-column treatment on mobile. Keep the project context/demo path usable without sign-in and require Google sign-in when a visitor starts a live tool. Preserve the selected section when changing language or returning from sign-in.
 
 Both wireframes preserve separate project/tool pages and fixed additional background/future-plan sections. They contain no profile-editing controls. Any signed-in content shown in a design state is sample text only.
 
 Other service wireframes remain to be produced. Include empty, loading, invalid-input, denied-access, microphone-waiting/denied, listening, transcribing, speaking, disconnect/resume and failed-generation states.
+
+### Styled profile direction
+
+The owner selected **“Warm off-white — recommended”** and **“Large visual panels — prominent imagery, minimal text”**. Apply these decisions to the work-first layout. The background and panel treatment are settled; exact colour tokens, type scale and illustration composition below are design choices expressed in this first draft.
+
+The [styled desktop/mobile mockup](wireframes/profile-work-first-styled.png) and its [editable SVG source](wireframes/profile-work-first-styled.svg) show the proposed result. The earlier A/B files remain low-fidelity design history. Sample profile text and artwork labelled **Concept preview** are placeholders, not approved biography, actual product screenshots or proof of implemented features.
+
+| Element | Proposed treatment | Purpose |
+| --- | --- | --- |
+| Page | Warm off-white `#F6F2EA` | Calm base behind colourful project imagery |
+| Primary text | Dark ink `#222521` | Clear headings, titles and body copy |
+| Secondary text | Muted `#62655E` | Readable supporting copy |
+| Actions | Muted olive `#435641`, white label | A restrained accent for the main action and keyboard focus |
+| Separators | `#DAD6CE` | Decorative separation; not the sole control boundary or focus indicator |
+| Typography | Clear sans-serif with a system fallback; final font must render Kazakh, Russian and English | Consistent legibility across languages |
+| Project artwork | Two broad, individually visible panels with generous image area | Makes both projects the primary visual feature |
+
+Each panel contains the project title, at most a short purpose statement, a project/detail link and the live-tool entry. Detailed descriptions belong on the separate project page. Put titles and controls on a solid surface outside the artwork; do not bake essential text or actions into images. The concept uses a storyboard/timeline composition for the video tool and a dialogue/waveform composition for interview practice, without fabricated performance metrics or personal data.
+
+On narrow screens, preserve the subject with a deliberate crop or simplified composition and move all essential copy below the visual. Do not shrink an entire desktop product screen until its text is unreadable. Both projects stay in ordinary page flow before detailed background; no carousel, autoplay or hover-only discovery is required by this choice. Any later motion remains optional and must respect reduced-motion preferences.
+
+Palette calculation for solid colours gives 13.88:1 for primary text/page, 5.31:1 for secondary text/page, 7.94:1 for white/action and 7.11:1 for accent/page. The decorative border/page ratio is only 1.30:1. These calculations validate the proposed pairs; actual focus, image crops, translated content and rendered controls still need implementation checks. They are not a completed accessibility audit.
+
+Keep the existing three-language navigation, Google-only sign-in, fixed protected sections and separate project/tool pages. Nothing in these styling decisions changes the service permissions or introduces profile editing.
 
 ## Q&A record and next decisions
 
@@ -301,7 +327,7 @@ Other service wireframes remain to be produced. Include empty, loading, invalid-
 | Q-06 · Exact MCP operations | Open for side-project services only; profile tools and resources are excluded |
 | Q-07 · Editable storyboard scene fields | Exact fields remain open under the accepted editable-storyboard requirement; Q-16 clarified the fixed profile, not scene controls |
 | Q-08 · Interview preparation and interaction | Open |
-| Q-09 · Visual direction and navigation | Opening hierarchy resolved: B, brief introduction with projects higher, on desktop and mobile. Visual styling remains open |
+| Q-09 · Visual direction and navigation | Resolved direction: work-first B, warm off-white background and large visual project panels. Review/refine the styled draft and approve final content/assets |
 | Q-10 · Exact public/protected facts, assets and contact destination | Protected categories selected: more detailed background and future plans. Exact content and public contact/assets remain open |
 | Q-11 · Existing engine contracts and deployment readiness | Inspect before selecting adapters |
 | Q-12 · Deployment arrangement and concrete monthly cost | Open; PostgreSQL-only topology selected |
@@ -310,9 +336,9 @@ Other service wireframes remain to be produced. Include empty, loading, invalid-
 | Q-15 · How the owner updates content | Retired as a product question: fixed authored content, no runtime profile editor or CMS |
 | Q-16 · Target of “Nothing only my profile read” | Resolved: one static owner profile; no profile MCP interface |
 
-Next choose the visual styling for the selected work-first layout. The opening hierarchy, profile ownership, static authoring, the absence of profile MCP, additional-content categories and the long-page structure are settled. Exact facts/assets still require approval for their audience; selecting a category does not approve publishing personal material from conversation history.
+The work-first layout, warm off-white background and large visual project panels are selected. The styled draft now makes those choices reviewable. Next approve the actual profile content and project imagery, and design the remaining project/tool screens. Profile ownership, static authoring, the absence of profile MCP, additional-content categories and the long-page structure are settled. Exact facts/assets still require approval for their audience; selecting a category does not approve publishing personal material from conversation history.
 
-Then resolve styling, storyboard/interview interaction details, side-project MCP operations, engine integration and priced deployment. No answer is inferred from silence.
+Then resolve storyboard/interview interaction details, side-project MCP operations, engine integration and priced deployment. No answer is inferred from silence.
 
 ## Traceability and review
 
