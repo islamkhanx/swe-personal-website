@@ -5,7 +5,6 @@ import { render } from '../.ssr/render.js'
 
 const feature = fileURLToPath(new URL('../', import.meta.url))
 const dist = path.join(feature, 'dist')
-const root = path.resolve(feature, '../..')
 const layout = await readFile(path.join(dist, 'index.html'), 'utf8')
 const locales = ['kk', 'ru', 'en']
 const pages = ['home', 'projects', 'contact', 'privacy', '404', 'unavailable']
@@ -26,10 +25,6 @@ for (const locale of locales) {
       .replace('<!--profile-head-->', () => head.join('\n'))
       .replace('<!--profile-page-->', () => html))
   }
-}
-const edu = JSON.parse(await readFile(path.join(root, 'content/profile/education.json'), 'utf8'))
-for (const chart of Object.values(edu.chart.png)) {
-  await copyFile(path.join(root, chart), path.join(dist, '_profile', path.basename(chart)))
 }
 await copyFile(path.join(feature, 'node_modules/vue/LICENSE'), path.join(dist, '_profile/vue-license.txt'))
 await copyFile(path.join(feature, 'node_modules/vite/LICENSE.md'), path.join(dist, '_profile/vite-license.txt'))

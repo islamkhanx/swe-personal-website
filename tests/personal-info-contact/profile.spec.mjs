@@ -22,16 +22,24 @@ test('PC-01 · landing, identity and primary navigation', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Contact')
 })
 
-test('PC-02 · both modules precede background with separate demo and app routes', async ({ page }) => {
-  await page.goto('/en/')
-  const ids = await page.locator('main section[id]').evaluateAll(nodes => nodes.map(node => node.id))
-  expect(ids.indexOf('projects')).toBeGreaterThanOrEqual(0)
-  expect(ids.indexOf('background')).toBeGreaterThan(ids.indexOf('projects'))
-  for (const [i, path, application] of [[0, 'storyboard', 'storyboards'], [1, 'interview', 'interviews']]) {
-    const card = page.locator('#projects article').nth(i)
-    await expect(card.getByRole('heading')).toContainText(projects[i].title.en)
-    await expect(card.getByRole('link', { name: 'View project' })).toHaveAttribute('href', new RegExp('/en/projects/' + path + '/?$'))
-    await expect(card.getByRole('link', { name: 'Open app' })).toHaveAttribute('href', new RegExp('/en/app/' + application + '/?$'))
+test('PC-02 · work-first biography and distinct cards on Projects', async ({ page }) => {
+  for (const locale of locales) {
+    await page.goto('/' + locale + '/')
+    const sections = await page.locator('.hero, #achievements, #background, #interests, #profile-reader, #contact')
+      .evaluateAll(nodes => nodes.map(node => node.id || 'hero'))
+    expect(sections).toEqual(['hero', 'achievements', 'background', 'interests', 'profile-reader', 'contact'])
+    await expect(page.locator('main .project-card, main #projects, main .sidebar')).toHaveCount(0)
+    await page.locator('header a[href="/' + locale + '/projects"]').click()
+    await expect(page.locator('main .project-card')).toHaveCount(projects.length)
+    for (const [i, slug, app] of [[0, 'storyboard', 'storyboards'], [1, 'interview', 'interviews']]) {
+      const card = page.getByRole('article', { name: projects[i].title[locale], exact: true })
+      await expect(card.getByRole('heading', { level: 2 })).toHaveText(projects[i].title[locale])
+      await expect(card).toContainText(projects[i].description[locale])
+      await expect(card.locator('.project-preview')).toBeVisible()
+      await expect(card.locator('.actions a')).toHaveCount(2)
+      await expect(card.locator('.actions a').first()).toHaveAttribute('href', '/' + locale + '/projects/' + slug)
+      await expect(card.locator('.actions a').last()).toHaveAttribute('href', '/' + locale + '/app/' + app)
+    }
   }
 })
 
@@ -50,22 +58,26 @@ test('PC-03 · language switch keeps the current section and contact/privacy pag
   }
 })
 
-test('PC-04 · profile facts and coursework match the authored copy in every language', async ({ page }) => {
+test('PC-04 · biography, compact career timeline and courses in every language', async ({ page }) => {
   for (const locale of locales) {
     await page.goto('/' + locale + '/')
-    const main = page.locator('main')
-    for (const item of overview.items.filter(item => item.classification === 'public')) {
-      if (item.kind === 'future_plans') {
-        for (const goal of item.goals) await expect(main).toContainText(goal.text[locale])
-      } else if (item.text) await expect(main).toContainText(item.text[locale])
+    await expect(page.locator('.hero')).toContainText(overview.items.find(item => item.kind === 'introduction').text[locale])
+    const roles = work.employment[0].roles
+    const entries = page.locator('#achievements .career-timeline > li')
+    await expect(entries).toHaveCount(roles.length)
+    for (const [i, role] of roles.entries()) {
+      const entry = entries.nth(i)
+      await expect(entry.getByRole('heading')).toHaveText(role.officialTitle)
+      await expect(entry.locator('.career-dates')).toContainText(role.startDate.slice(0, 4))
+      await expect(entry.locator('p').last()).toBeVisible()
+      await expect(entry.locator('p').last()).toHaveText(/\S/)
+      await expect(entry.locator('details')).toHaveCount(0)
     }
-    for (const subject of education.selectedCompletedSubjects) await expect(main).toContainText(subject.name[locale])
-    await expect(main).toContainText(education.broaderCoursework.text[locale])
-    for (const role of work.employment[0].roles) {
-      await expect(main).toContainText(role.officialTitle)
-      for (const fact of role.highlights) await expect(main).toContainText(fact.text[locale])
+    await expect(page.locator('.training')).toContainText('Avito')
+    for (const subject of education.selectedCompletedSubjects) {
+      await expect(page.locator('#completed-subjects')).toContainText(subject.name[locale])
     }
-    await expect(main).toContainText(work.training[0].evaluationNote.text[locale])
+    await expect(page.locator('#school-background')).toBeVisible()
   }
 })
 
@@ -166,46 +178,63 @@ test('PC-12 · guest pages contain no private material and private API denies gu
   await expect(page.locator('main')).not.toContainText('PRIVATE_FIXTURE_')
 })
 
-test('PC-20 · published education chart, data and source qualifications match', async ({ page }) => {
+test('PC-20 · native GPA chart and equivalent exact semester data', async ({ page }) => {
   for (const locale of locales) {
     await page.goto('/' + locale + '/')
-    const details = page.locator('#academic-record')
-    await details.locator('summary').click()
-    const chart = details.getByRole('img', { name: education.chart.alt[locale] })
+    const chart = page.locator('#academic-record svg[role="img"]')
     await expect(chart).toBeVisible()
-    await expect.poll(() => chart.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true)
-    await expect(details.locator('tbody tr')).toHaveCount(education.semesterGpas.terms.length)
-    await expect(details.locator('tbody tr').last()).toContainText(education.labels.unreported[locale])
-    await expect(details).toContainText(education.gpaWorkComparison.interpretation[locale])
-    await expect(details).toContainText(education.cumulativeGpa.note[locale])
-    await expect(details).toContainText(education.pp2Anecdote.text[locale])
+    await expect(chart).toHaveAccessibleName(/\S/)
+    await expect(page.locator('#academic-record img')).toHaveCount(0)
+    const ids = await page.locator('#academic-record, #completed-subjects, #school-background').evaluateAll(nodes => nodes.map(n => n.id))
+    expect(ids).toEqual(['academic-record', 'completed-subjects', 'school-background'])
+    const table = page.locator('#semester-data')
+    await table.locator('summary').click()
+    const rows = table.locator('tbody tr')
+    await expect(rows).toHaveCount(education.semesterGpas.terms.length)
+    const format = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    for (const [i, term] of education.semesterGpas.terms.entries()) {
+      await expect(rows.nth(i)).toContainText(term.label[locale])
+      await expect(rows.nth(i)).toContainText(term.semesterGpa === null ? education.labels.unreported[locale] : format.format(term.semesterGpa))
+    }
+    await expect(page.locator('#pp2-story')).toContainText('PP2')
   }
 })
 
-test('PC-21 · approved contact, interests and section links match the owner decision', async ({ page }) => {
+test('PC-21 · two sport cards and an approved contact link', async ({ page }) => {
+  for (const locale of locales) {
+    await page.goto('/' + locale + '/')
+    const cards = page.locator('#interests .sport-card')
+    await expect(cards).toHaveCount(2)
+    for (const card of await cards.all()) await expect(card.getByRole('heading')).toBeVisible()
+  }
   await page.goto('/en/')
-  await expect(page.locator('#interests')).toContainText(/running/i)
-  await expect(page.locator('#interests')).toContainText(/swimming/i)
+  await expect(page.locator('#interests .sport-card h3')).toHaveText([/running/i, /swimming/i])
   await expect(page.locator('main')).not.toContainText(/3D printing/i)
-  const links = await page.locator('main a[href^="#"]').evaluateAll(nodes => nodes.map(n => n.hash))
-  expect(links.length).toBeGreaterThan(2)
-  for (const hash of links) await expect(page.locator(hash)).toHaveCount(1)
   await page.goto('/en/contact')
   await expect(page.locator('main a[href="https://github.com/islamkhanx"]')).toBeVisible()
 })
 
 // Replace only the browser identity provider and network for these UI-state tests.
 // The Python suite exercises the real token validator separately.
-async function installReader(page) {
-  await page.addInitScript(() => {
+async function installReader(page, delayed = false) {
+  await page.addInitScript(delayed => {
     const session = { id: 'sess_browser_fixture', getToken: async () => 'ui-fixture' }
     let listener
     window.Clerk = {
-      loaded: true, session,
+      loaded: !delayed, session,
+      async load() {
+        await new Promise(resolve => { window.resolveIdentity = resolve })
+        this.loaded = true
+      },
       addListener(fn) { listener = fn; fn({ session: this.session }); return () => {} },
       async signOut() { this.session = null; listener?.({ session: null }) }
     }
-  })
+  }, delayed)
+}
+
+async function signOut(page) {
+  await page.locator('#profile-auth summary').click()
+  await page.getByRole('button', { name: 'Sign out', exact: true }).click()
 }
 
 test('PC-23 · reader error can retry and private text clears on sign-out', async ({ page }) => {
@@ -215,16 +244,19 @@ test('PC-23 · reader error can retry and private text clears on sign-out', asyn
     expect(route.request().headers().authorization).toBe('Bearer ui-fixture')
     attempts++
     await route.fulfill(attempts === 1 ? { status: 503, body: '{}' } : {
-      json: { background: 'PRIVATE_FIXTURE_demo', futurePlans: 'PRIVATE_PLANS_demo' }
+      json: { background: 'PRIVATE_FIXTURE_demo', futurePlans: 'PRIVATE_PLANS_demo', goals: ['PRIVATE_GOAL'],
+        work: [{ id: 'role', title: 'Reader role', highlights: ['PRIVATE_WORK'] }] }
     })
   })
   await page.goto('/en/#background-details')
   await page.getByRole('button', { name: 'Try again' }).click()
   await expect(page.locator('#background-details')).toContainText('PRIVATE_FIXTURE_demo')
   await expect(page.locator('#future-plans-details')).toContainText('PRIVATE_PLANS_demo')
-  await page.getByRole('button', { name: 'Sign out' }).click()
+  await expect(page.locator('#profile-reader')).toContainText('PRIVATE_GOAL')
+  await expect(page.locator('#profile-reader')).toContainText('PRIVATE_WORK')
+  await signOut(page)
   await expect(page.locator('body')).not.toContainText('PRIVATE_FIXTURE_demo')
-  await expect(page.locator('body')).not.toContainText('PRIVATE_PLANS_demo')
+  await expect(page.locator('body')).not.toContainText(/PRIVATE_PLANS_demo|PRIVATE_GOAL|PRIVATE_WORK/)
 })
 
 test('PC-24 · late protected responses cannot restore signed-out content', async ({ page }) => {
@@ -239,8 +271,26 @@ test('PC-24 · late protected responses cannot restore signed-out content', asyn
   await page.goto('/ru/contact')
   await page.goto('/en/')
   await started
-  await page.getByRole('button', { name: 'Sign out' }).click()
+  await signOut(page)
   release()
-  await expect(page.locator('#background-details')).toContainText(/sign in/i)
+  await expect(page.locator('#profile-reader')).toContainText(/sign in/i)
   await expect(page.locator('body')).not.toContainText('LATE_PRIVATE_FIXTURE')
+})
+
+test('PC-28 · account label is stable through initial load and navigation', async ({ page }) => {
+  await installReader(page, true)
+  await page.route('**/api/profile/en/details', route => route.fulfill({ json: { goals: [], work: [] } }))
+  await page.goto('/en/')
+  for (const path of ['', 'projects', 'contact']) {
+    if (path) await page.locator('header a[href="/en/' + path + '"]').click()
+    const account = page.locator('#profile-auth')
+    await expect(account.locator('summary')).toHaveText('Account')
+    await expect(account).not.toContainText('Reader access')
+    await expect.poll(() => page.evaluate(() => typeof window.resolveIdentity)).toBe('function')
+    await page.evaluate(() => window.resolveIdentity())
+    await account.locator('summary').click()
+    await expect(account.getByRole('button', { name: 'Sign out', exact: true })).toBeVisible()
+    await expect(account.locator('summary')).toHaveText('Account')
+    await account.locator('summary').click()
+  }
 })

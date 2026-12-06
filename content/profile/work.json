@@ -65,231 +65,100 @@
           "id": "CNT-WORK-01",
           "classification": "public",
           "officialTitle": "Team Lead",
+          "publicSummary": {
+            "en": "Redesigned how the ML team develops and releases software.",
+            "ru": "Перестроил процесс разработки и выпуска ПО в команде машинного обучения.",
+            "kk": "Машиналық оқыту тобында бағдарламалық жасақтаманы әзірлеу және шығару үдерісін жаңарттым."
+          },
           "startDate": "2026-12",
           "endDate": null,
           "sourceIds": [
             "SRC-WORK-01"
           ],
-          "highlights": [
-            {
-              "id": "CNT-WORK-27",
-              "classification": "public",
-              "sourceIds": [
-                "SRC-WORK-05"
-              ],
-              "text": {
-                "en": "Redesigned ML processes so the team operates with no dedicated data analyst roles, down from two.",
-                "ru": "Перестроил ML-процессы так, что команда работает без выделенных аналитиков данных вместо прежних двух DA-ролей.",
-                "kk": "ML процестерін қайта құрып, осы жұмысқа арнайы бөлінетін деректер талдаушыларына (DA) қажеттілікті 2 штат бірлігінен 0-ге дейін қысқарттым."
-              }
-            },
-            {
-              "id": "CNT-WORK-28",
-              "classification": "public",
-              "sourceIds": [
-                "SRC-WORK-05"
-              ],
-              "text": {
-                "en": "Introduced an agentic software development lifecycle (SDLC), increasing throughput for major product iterations by 40% without increasing team headcount.",
-                "ru": "Внедрил агентный цикл разработки ПО (SDLC), повысив пропускную способность команды по крупным продуктовым итерациям на 40% без увеличения численности команды.",
-                "kk": "AI агенттеріне негізделген бағдарламалық жасақтаманы әзірлеу циклін (SDLC) енгізіп, штат санын көбейтпей, өнімнің ірі итерацияларын орындау қарқынын 40%-ға арттырдым."
-              }
-            },
-            {
-              "id": "CNT-WORK-29",
-              "classification": "public",
-              "sourceIds": [
-                "SRC-WORK-05"
-              ],
-              "text": {
-                "en": "Established software-factory workflows supporting around 80 pull requests per week.",
-                "ru": "Выстроил процессы программной фабрики с объёмом около 80 pull request в неделю.",
-                "kk": "Бағдарламалық фабрика жұмыс процестеріндегі апталық жұмыс көлемі — шамамен 80 pull request (PR)."
-              }
-            }
+          "readerHighlightIds": [
+            "CNT-WORK-27",
+            "CNT-WORK-28",
+            "CNT-WORK-29"
           ]
         },
         {
           "id": "CNT-WORK-02",
           "classification": "public",
           "officialTitle": "Senior ML Engineer",
+          "publicSummary": {
+            "en": "Led engineers building voice and chat services for customer support.",
+            "ru": "Руководил инженерами, которые разрабатывали голосовые и чат-сервисы для поддержки клиентов.",
+            "kk": "Клиенттерге қолдау көрсетуге арналған дауыстық және чат сервистерін әзірлейтін инженерлер тобын басқардым."
+          },
           "startDate": "2025-11",
           "endDate": "2026-12",
           "sourceIds": [
             "SRC-WORK-01"
           ],
-          "highlights": [
-            {
-              "id": "CNT-WORK-21",
-              "classification": "public",
-              "sourceIds": [
-                "SRC-WORK-05"
-              ],
-              "text": {
-                "en": "Led and mentored a team of 4 engineers across HR, Service Desk, customer requests, chat and BI initiatives, maintaining performance monitoring and production ML standards.",
-                "ru": "Руководил командой из 4 инженеров и развивал их навыки в проектах для HR, Service Desk, клиентских обращений, чата и BI. Поддерживал мониторинг производительности и стандарты эксплуатации ML-систем.",
-                "kk": "HR, Service Desk, клиент өтініштері, чат және BI бағыттарындағы коммуникация жобаларында 4 инженерге жетекшілік етіп, тәлімгерлік көрсеттім. Өнімділік мониторингін жүргізіп, өндірістік ортадағы ML стандарттарының сақталуын қадағаладым."
-              }
-            },
-            {
-              "id": "CNT-WORK-22",
-              "classification": "public",
-              "sourceIds": [
-                "SRC-WORK-05"
-              ],
-              "text": {
-                "en": "Developed and deployed an LLM-powered chat auto-completion system using RAG, input/output guardrails and customer-data context, reducing response latency for customer queries.",
-                "ru": "Разработал и внедрил систему автодополнения ответов в чате на базе LLM. Интегрировал RAG, guardrails для контроля входных и выходных данных и клиентский контекст, сократив задержку ответа на запросы клиентов.",
-                "kk": "RAG, кіріс пен шығысты тексеру тетіктері (guardrails) және клиент туралы деректерді контекстке қосу тәсілін қолданатын, LLM негізіндегі чат жауаптарын автоматты толықтыру жүйесін әзірлеп, өндірістік ортаға енгіздім. Жүйе клиент сұрауларына жауап беру кідірісін қысқартты."
-              }
-            },
-            {
-              "id": "CNT-WORK-23",
-              "classification": "public",
-              "sourceIds": [
-                "SRC-WORK-05"
-              ],
-              "text": {
-                "en": "Built a previous-dialogue summarization service using extractive and abstractive methods, helping agents review conversation histories faster and resolve requests sooner.",
-                "ru": "Разработал сервис суммаризации предыдущих диалогов с экстрактивными и абстрактивными методами. Он помог операторам быстрее просматривать историю общения и сократить время решения обращений.",
-                "kk": "Алдыңғы диалогтарды экстрактивті және абстрактивті әдістермен қысқаша қорытындылайтын сервисті әзірледім. Бұл операторларға әңгіме тарихымен жылдам танысып, өтініштерді тезірек шешуге көмектесті."
-              }
-            },
-            {
-              "id": "CNT-WORK-24",
-              "classification": "public",
-              "sourceIds": [
-                "SRC-WORK-05"
-              ],
-              "text": {
-                "en": "Co-developed automated review-moderation pipelines combining NLP models and rule-based classifiers.",
-                "ru": "Совместно разрабатывал пайплайны автоматической модерации отзывов, объединяющие NLP-модели и классификаторы на основе правил.",
-                "kk": "NLP модельдері мен ережелерге негізделген классификаторларды біріктіретін пікірлерді автоматты модерациялау жүйесін бірлесіп әзірледім."
-              }
-            },
-            {
-              "id": "CNT-WORK-25",
-              "classification": "public",
-              "sourceIds": [
-                "SRC-WORK-05"
-              ],
-              "text": {
-                "en": "Led chatbot R&D with product, voice, dialogue-logic and labeling teams, using automated fine-tuning, new-intent training, clustering and pseudo-labeling workflows.",
-                "ru": "Руководил R&D по оптимизации чат-ботов совместно с продуктовыми командами и командами голосовых технологий, диалоговой логики и разметки. Использовал автоматизированное дообучение, обучение новым интентам, кластеризацию и псевдоразметку.",
-                "kk": "Чатботты жетілдіруге арналған R&D жұмысын өнім, дауыс, логика және деректерді таңбалау командаларымен бірге басқардым. Негізгі бағыттар: модельдерді автоматты түрде қосымша үйрету, жаңа интенттерге үйрету, кластерлеу және псевдотаңбалау."
-              }
-            },
-            {
-              "id": "CNT-WORK-26",
-              "classification": "public",
-              "sourceIds": [
-                "SRC-WORK-05",
-                "SRC-WORK-06"
-              ],
-              "text": {
-                "en": "Scaled voice and chat agents, increasing automation rates by 15–25% relative to the prior baseline.",
-                "ru": "Масштабировал голосовых и чат-агентов, повысив уровень автоматизации на 15–25% относительно исходного уровня.",
-                "kk": "Дауыстық және чат агенттерінің қолданылу ауқымын кеңейтіп, автоматтандыру деңгейін бастапқы мәніне қатысты 15–25%-ға арттырдым."
-              }
-            },
-            {
-              "id": "CNT-WORK-30",
-              "classification": "public",
-              "sourceIds": [
-                "SRC-WORK-05",
-                "SRC-WORK-07"
-              ],
-              "text": {
-                "en": "Contributed to voice and chat automation that freed capacity equivalent to hundreds of full-time roles (FTE).",
-                "ru": "Участвовал в автоматизации голосовых и чат-каналов, которая высвободила рабочее время, эквивалентное сотням полных ставок (FTE).",
-                "kk": "Дауыс және чат арналарын автоматтандыруға үлес қосып, жүздеген толық штат бірлігіне (FTE) баламалы жұмыс уақытын үнемдеуге көмектестім."
-              }
-            }
+          "readerHighlightIds": [
+            "CNT-WORK-21",
+            "CNT-WORK-22",
+            "CNT-WORK-23",
+            "CNT-WORK-24",
+            "CNT-WORK-25",
+            "CNT-WORK-26",
+            "CNT-WORK-30"
           ]
         },
         {
           "id": "CNT-WORK-03",
           "classification": "public",
           "officialTitle": "Middle ML Engineer",
+          "publicSummary": {
+            "en": "Used natural language processing to automate call-centre tasks.",
+            "ru": "Автоматизировал задачи контакт-центра с помощью обработки естественного языка.",
+            "kk": "Табиғи тілді өңдеу әдістері арқылы байланыс орталығының жұмысын автоматтандырдым."
+          },
           "startDate": "2025-04",
           "endDate": "2025-11",
           "sourceIds": [
             "SRC-WORK-01"
           ],
-          "highlights": [
-            {
-              "id": "CNT-WORK-20",
-              "classification": "public",
-              "sourceIds": [
-                "SRC-WORK-05"
-              ],
-              "text": {
-                "en": "Worked on NLP automation for call-centre operations.",
-                "ru": "Занимался NLP-автоматизацией процессов контакт-центра.",
-                "kk": "NLP әдістері арқылы байланыс орталығындағы процестерді автоматтандырумен айналыстым."
-              }
-            }
+          "readerHighlightIds": [
+            "CNT-WORK-20"
           ]
         },
         {
           "id": "CNT-WORK-04",
           "classification": "public",
           "officialTitle": "Junior ML Engineer",
+          "publicSummary": {
+            "en": "Helped automate the moderation of customer reviews in Kaspi Shop.",
+            "ru": "Участвовал в автоматизации модерации отзывов покупателей в Kaspi Магазине.",
+            "kk": "Kaspi Магазиніндегі сатып алушылардың пікірлерін модерациялауды автоматтандыруға атсалыстым."
+          },
           "startDate": "2024-12",
           "endDate": "2025-04",
           "sourceIds": [
             "SRC-WORK-01"
           ],
-          "highlights": [
-            {
-              "id": "CNT-WORK-19",
-              "classification": "public",
-              "sourceIds": [
-                "SRC-WORK-05"
-              ],
-              "text": {
-                "en": "Worked on automated moderation of customer reviews in Kaspi Shop.",
-                "ru": "Занимался автоматической модерацией отзывов в Магазине Kaspi.kz.",
-                "kk": "Kaspi Shop-та пікірлерді автоматты модерациялаумен айналыстым."
-              }
-            }
+          "readerHighlightIds": [
+            "CNT-WORK-19"
           ]
         },
         {
           "id": "CNT-WORK-05",
           "classification": "public",
           "officialTitle": "Junior Data Miner",
+          "publicSummary": {
+            "en": "Built and deployed models for loan repayment.",
+            "ru": "Разрабатывал и внедрял модели для работы с погашением кредитов.",
+            "kk": "Несиені өтеуге арналған модельдер әзірлеп, қолданысқа енгіздім."
+          },
           "startDate": "2024-04",
           "endDate": "2024-12",
           "sourceIds": [
             "SRC-WORK-01",
             "SRC-WORK-03"
           ],
-          "highlights": [
-            {
-              "id": "CNT-WORK-06",
-              "classification": "public",
-              "sourceIds": [
-                "SRC-WORK-02"
-              ],
-              "text": {
-                "en": "Built two loan repayment models using uplift modeling (CATE estimation), covering data collection, deployment and monitoring. The models helped reduce defaults and monthly nonperforming loans.",
-                "ru": "Разработал две модели для улучшения возвратности кредитов с использованием uplift-моделирования и оценки CATE — от сбора данных до внедрения и мониторинга. Модели помогли снизить показатели дефолтов и ежемесячные показатели проблемных кредитов.",
-                "kk": "Кредиттердің өтелуін жақсартуға арналған екі модельді uplift-модельдеу және CATE бағалау әдістерімен әзірледім — деректерді жинаудан бастап өндірістік ортаға енгізу мен мониторингке дейін. Модельдер дефолт жағдайлары мен ай сайынғы проблемалық кредиттерді азайтуға көмектесті."
-              }
-            },
-            {
-              "id": "CNT-WORK-07",
-              "classification": "public",
-              "sourceIds": [
-                "SRC-WORK-02"
-              ],
-              "text": {
-                "en": "Optimized 15 production models by reducing feature sets and rewriting SQL queries. Made inference approximately 3× faster on average, reduced incidents and saved around 9 compute hours per day.",
-                "ru": "Оптимизировал 15 моделей в промышленной эксплуатации: сократил наборы признаков и переписал SQL-запросы. Ускорил инференс в среднем примерно в 3 раза, сократил число инцидентов и сэкономил около 9 часов вычислительного времени в день.",
-                "kk": "Белгілер санын қысқартып, SQL сұрауларын қайта жазу арқылы өндірістік ортадағы 15 модельді оңтайландырдым. Болжам жасау орта есеппен шамамен 3 есе жылдамдап, инциденттер саны азайды және тәулігіне шамамен 9 сағат есептеу уақыты үнемделді."
-              }
-            }
+          "readerHighlightIds": [
+            "CNT-WORK-06",
+            "CNT-WORK-07"
           ]
         }
       ]

@@ -21,6 +21,9 @@ def test_shared_api_worker_and_transcription(monkeypatch):
         pytest.skip("Supply a disposable RELEASE_TEST_DATABASE_URL")
     origin, issuer = "https://site.example.test", "https://identity.example.test"
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    reader_goal = {"en": "Fixture goal", "ru": "Тестовая цель", "kk": "Сынақ мақсаты"}
+    monkeypatch.setenv("PROFILE_READER_CONTENT_JSON", json.dumps({"goals": [{"text": reader_goal}], "work": []}))
+    monkeypatch.delenv("PROFILE_DETAILS_FILE", raising=False)
     monkeypatch.setenv("DATABASE_URL", dsn)
     monkeypatch.setenv("CLERK_AUTHORIZED_PARTIES", origin)
     monkeypatch.setenv("CLERK_ISSUER", issuer)
@@ -76,7 +79,10 @@ def test_shared_api_worker_and_transcription(monkeypatch):
             guest = api.get(path, headers={"Origin": origin})
             assert guest.status_code == 401 and "no-store" in guest.headers["Cache-Control"]
             assert guest.headers["Access-Control-Allow-Origin"] == origin
-        assert api.get("/api/profile/kk/details", headers=owner).json() == {"background": None, "futurePlans": None}
+        for reader in (owner, other):
+            assert api.get("/api/profile/kk/details", headers=reader).json() == {
+                "background": None, "futurePlans": None, "goals": [reader_goal["kk"]], "work": [],
+            }
         root = "/api/video/storyboards"
         submission = {"submission_id": str(uuid4()), "note": "Three views of a library.", "language": "en"}
         created = api.post(root, headers=owner, json=submission)

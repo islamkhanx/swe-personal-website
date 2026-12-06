@@ -1,4 +1,5 @@
-import { createApp, h, reactive, shallowRef } from 'vue'
+import { createSSRApp, h, nextTick, reactive, shallowRef } from 'vue'
+import AccountControl from './AccountControl.vue'
 import ReaderPanel from './ReaderPanel.vue'
 import { copyFor } from './copy.js'
 import { apiOrigin } from '../../api-origin.js'
@@ -10,22 +11,21 @@ const reader = document.getElementById('profile-reader')
 const account = document.getElementById('profile-auth')
 const auth = shallowRef(null)
 const session = shallowRef(null)
-const model = reactive({ state: 'guest', details: null })
+const model = reactive({ state: 'connecting', details: null, accountStatus: 'connecting' })
 let currentRequest
 
-function cancelDetails() {
+function cancelDetails(state = 'guest') {
   currentRequest?.abort()
   currentRequest = undefined
   model.details = null
-  model.state = 'guest'
+  model.state = state
 }
 
 async function readDetails() {
-  cancelDetails()
+  cancelDetails(session.value ? 'loading' : 'guest')
   if (!session.value || !reader) return
   const request = new AbortController()
   currentRequest = request
-  model.state = 'loading'
   try {
     const token = await session.value.getToken()
     if (!token || request.signal.aborted) throw new Error('Ended session')
@@ -44,7 +44,7 @@ async function readDetails() {
 }
 
 function sessionChanged(next) {
-  if (next?.id === session.value?.id) return
+  if (next?.id === session.value?.id && model.state !== 'connecting') return
   session.value = next ?? null
   readDetails()
 }
@@ -55,7 +55,7 @@ function signin() {
 }
 
 async function signout() {
-  cancelDetails()
+  cancelDetails('loading')
   try {
     await auth.value.signOut()
     sessionChanged(null)
@@ -64,13 +64,14 @@ async function signout() {
   }
 }
 
-if (account) createApp({
-  render: () => auth.value
-    ? h('button', { class: 'account', onClick: session.value ? signout : signin }, session.value ? t.signout : t.signin)
-    : h('a', { class: 'account', href: '/' + locale + '/#background-details' }, t.readerPage)
+if (account) createSSRApp({
+  render: () => h(AccountControl, {
+    t, status: model.accountStatus, signedIn: Boolean(session.value),
+    onSignin: signin, onSignout: signout
+  })
 }).mount(account)
 
-if (reader) createApp({
+if (reader) createSSRApp({
   render: () => h(ReaderPanel, {
     t, state: model.state, details: model.details, available: Boolean(auth.value),
     onSignin: signin, onRetry: readDetails
@@ -92,7 +93,11 @@ function loadScript(src, key) {
 async function connectReader() {
   let clerk = window.Clerk
   const key = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
-  if (!clerk && !key) return
+  if (!clerk && !key) {
+    model.accountStatus = 'unavailable'
+    model.state = 'unavailable'
+    return
+  }
   if (!clerk) {
     const domain = atob(key.split('_')[2]).replace(/\$$/, '')
     if (!/^[a-z\d.-]+$/i.test(domain)) throw new Error('Invalid Clerk domain')
@@ -104,10 +109,16 @@ async function connectReader() {
   }
   if (!clerk.loaded) await clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } })
   auth.value = clerk
+  model.accountStatus = 'ready'
   clerk.addListener(({ session }) => sessionChanged(session))
   sessionChanged(clerk.session)
 }
-connectReader().catch(() => { auth.value = null; sessionChanged(null) })
+connectReader().catch(() => {
+  auth.value = null
+  session.value = null
+  model.accountStatus = 'unavailable'
+  cancelDetails('unavailable')
+})
 
 document.querySelector('.skip')?.addEventListener('click', event => {
   const main = document.getElementById('main-content')
@@ -126,25 +137,20 @@ function keepTopic() {
 }
 keepTopic()
 window.addEventListener('hashchange', keepTopic)
-window.addEventListener('pagehide', cancelDetails)
-window.addEventListener('pageshow', event => {
-  if (event.persisted && auth.value) {
+window.addEventListener('pagehide', () => {
+  if (reader) reader.hidden = true
+  cancelDetails()
+})
+window.addEventListener('pageshow', async event => {
+  if (!event.persisted) return
+  if (auth.value) {
     session.value = auth.value.session ?? null
     readDetails()
+  } else {
+    model.state = model.accountStatus
+  }
+  if (reader) {
+    await nextTick()
+    reader.hidden = false
   }
 })
-
-const sectionLinks = [...document.querySelectorAll('.sidebar a')]
-if (sectionLinks.length && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        for (const link of sectionLinks) {
-          if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'location')
-          else link.removeAttribute('aria-current')
-        }
-      }
-    }
-  }, { rootMargin: '0px 0px -55% 0px' })
-  sectionLinks.forEach(link => observer.observe(document.querySelector(link.hash)))
-}

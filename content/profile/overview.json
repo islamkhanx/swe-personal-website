@@ -32,21 +32,68 @@
       "kind": "school_background",
       "sourceIds": [
         "SRC-SITE-05",
-        "SRC-SITE-03"
+        "SRC-SITE-03",
+        "SRC-SITE-08"
       ],
       "heading": {
-        "en": "School background",
-        "ru": "Школа",
-        "kk": "Мектеп"
+        "en": "Kazakh-Turkish Lyceum, Kyzylorda",
+        "ru": "Казахско-турецкий лицей, Кызылорда",
+        "kk": "Қазақ-түрік лицейі, Қызылорда"
       },
       "text": {
         "en": "My school had a strong focus on physics.",
         "ru": "В моей школе был сильный уклон в физику.",
         "kk": "Менің мектебімде физикаға ерекше көңіл бөлінді."
       },
-      "institutionName": null,
-      "city": null,
-      "editorialLimit": "Exact school name/city and IELTS/Olympiad results were unclear in the transcribed message; do not infer them."
+      "institutionName": {
+        "en": "Kazakh-Turkish Lyceum",
+        "ru": "Казахско-турецкий лицей",
+        "kk": "Қазақ-түрік лицейі"
+      },
+      "city": {
+        "en": "Kyzylorda",
+        "ru": "Кызылорда",
+        "kk": "Қызылорда"
+      },
+      "editorialLimit": "The owner confirmed the historical school name, city, achievements and exam results for this section. The specific SAT Subject Test subject remains unspecified.",
+      "milestones": [
+        {
+          "grade": {
+            "en": "Grade 9",
+            "ru": "9 класс",
+            "kk": "9-сынып"
+          },
+          "text": {
+            "en": "I won the national physics olympiad.",
+            "ru": "Я выиграл республиканскую олимпиаду по физике.",
+            "kk": "Физикадан республикалық олимпиадада жеңіске жеттім."
+          }
+        },
+        {
+          "grade": {
+            "en": "Grade 10",
+            "ru": "10 класс",
+            "kk": "10-сынып"
+          },
+          "text": {
+            "en": "I made the national physics team. I won bronze at the International Junior Science Olympiad (IJSO) and the Zhautykov Olympiad, and silver at Tuymaada. I missed selection for the International Physics Olympiad (IPhO). I also earned a perfect score on an SAT Subject Test and a 7 on IELTS.",
+            "ru": "Я вошёл в сборную страны по физике. Получил бронзу на Международной естественно-научной олимпиаде юниоров (IJSO) и Жаутыковской олимпиаде, серебро — на олимпиаде «Туймаада». На Международную физическую олимпиаду (IPhO) я не прошёл. Ещё в том же году набрал максимальный балл на предметном тесте SAT и 7 баллов на IELTS.",
+            "kk": "Физикадан ұлттық құрамаға кірдім. Жасөспірімдердің халықаралық жаратылыстану олимпиадасында (IJSO) және Жәутіков олимпиадасында қола, «Туймаада» олимпиадасында күміс медаль алдым. Халықаралық физика олимпиадасына (IPhO) іріктеуден өтпедім. Сол жылы SAT пәндік тестінен ең жоғары балл, IELTS-тен 7 балл жинадым."
+          }
+        },
+        {
+          "grade": {
+            "en": "Grade 11",
+            "ru": "11 класс",
+            "kk": "11-сынып"
+          },
+          "text": {
+            "en": "After three SAT sittings, my superscore was 1510. I scored 140 on the Duolingo English Test.",
+            "ru": "Я трижды сдавал SAT. Мой результат по лучшим баллам за отдельные секции (superscore) составил 1510. На Duolingo English Test я набрал 140 баллов.",
+            "kk": "SAT-ты үш рет тапсырдым. Әр бөлім бойынша ең жоғары нәтижелерімді қосқанда 1510 балл шықты (superscore). Duolingo English Test-тен 140 балл жинадым."
+          }
+        }
+      ]
     },
     {
       "id": "CNT-SITE-05",
@@ -64,7 +111,35 @@
         "en": "Outside work and university, I enjoy running and swimming.",
         "ru": "Вне работы и учёбы я увлекаюсь бегом и плаванием.",
         "kk": "Жұмыс пен оқудан тыс уақытта жүгірумен және жүзумен айналысамын."
-      }
+      },
+      "sports": [
+        {
+          "id": "running",
+          "label": {
+            "en": "Running",
+            "ru": "Бег",
+            "kk": "Жүгіру"
+          },
+          "stat": {
+            "en": "10 km in 47 minutes",
+            "ru": "10 км за 47 минут",
+            "kk": "10 км — 47 минутта"
+          }
+        },
+        {
+          "id": "swimming",
+          "label": {
+            "en": "Swimming",
+            "ru": "Плавание",
+            "kk": "Жүзу"
+          },
+          "stat": {
+            "en": "600 m in one swim session",
+            "ru": "600 м за одну тренировку",
+            "kk": "Бір жаттығуда 600 м"
+          }
+        }
+      ]
     },
     {
       "id": "CNT-SITE-06",
@@ -88,7 +163,7 @@
     },
     {
       "id": "CNT-SITE-07",
-      "classification": "public",
+      "classification": "private",
       "kind": "future_plans",
       "claimState": "aspirations_not_achievements",
       "sourceIds": [
@@ -100,51 +175,10 @@
         "ru": "Что дальше",
         "kk": "Алдағы мақсаттар"
       },
-      "text": {
-        "en": "Three goals: grow into a VP role, finish an Ironman and become a father.",
-        "ru": "Три цели: вырасти до роли VP, финишировать на Ironman и стать отцом.",
-        "kk": "Үш мақсатым бар: VP лауазымына дейін өсу, Ironman жарысын аяқтау және әке болу."
-      },
-      "goals": [
-        {
-          "id": "CNT-FUTURE-01",
-          "classification": "public",
-          "sourceIds": [
-            "SRC-SITE-01",
-            "SRC-SITE-03"
-          ],
-          "text": {
-            "en": "Grow into a VP role.",
-            "ru": "Вырасти до роли VP.",
-            "kk": "VP лауазымына дейін өсу."
-          }
-        },
-        {
-          "id": "CNT-FUTURE-02",
-          "classification": "public",
-          "sourceIds": [
-            "SRC-SITE-01",
-            "SRC-SITE-03"
-          ],
-          "text": {
-            "en": "Finish an Ironman.",
-            "ru": "Финишировать на Ironman.",
-            "kk": "Ironman жарысын аяқтау."
-          }
-        },
-        {
-          "id": "CNT-FUTURE-03",
-          "classification": "public",
-          "sourceIds": [
-            "SRC-SITE-01",
-            "SRC-SITE-03"
-          ],
-          "text": {
-            "en": "Become a father.",
-            "ru": "Стать отцом.",
-            "kk": "Әке болу."
-          }
-        }
+      "readerGoalIds": [
+        "CNT-FUTURE-01",
+        "CNT-FUTURE-02",
+        "CNT-FUTURE-03"
       ]
     }
   ],
@@ -155,12 +189,6 @@
     "CNT-WORK-28"
   ],
   "pendingItems": [
-    {
-      "classification": "public_intended",
-      "state": "general_school_copy_prepared_exact_name_and_city_unclear",
-      "value": null,
-      "contentId": "CNT-SITE-03"
-    },
     {
       "classification": "private",
       "audience": "all_authenticated_readers",

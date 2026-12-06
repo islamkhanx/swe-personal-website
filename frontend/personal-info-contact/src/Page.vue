@@ -3,9 +3,9 @@ import { languages } from './copy.js'
 import ProjectModules from './ProjectModules.vue'
 import Background from './Background.vue'
 import ReaderPanel from './ReaderPanel.vue'
+import AccountControl from './AccountControl.vue'
 const { m } = defineProps({ m: Object })
 const path = slug => '/' + m.locale + '/' + slug
-const topics = [['projects', 'selected'], ['background', 'background'], ['achievements', 'achievements'], ['interests', 'interests'], ['future-plans', 'plans'], ['contact', 'contact']]
 const localePath = code => '/' + code + '/' + (m.page === 'home' || ['404', 'unavailable'].includes(m.page) ? '' : m.page)
 </script>
 <template>
@@ -18,15 +18,12 @@ const localePath = code => '/' + code + '/' + (m.page === 'home' || ['404', 'una
     </nav>
     <nav class="languages" :aria-label="m.t.language"><a v-for="(name, code) in languages" :key="code" :lang="code" :hreflang="code"
       :href="localePath(code)" :aria-label="name" :title="name" :aria-current="m.locale === code ? 'true' : null">{{ code.toUpperCase() }}</a></nav>
-    <div id="profile-auth"><a class="account" :href="path('#background-details')">{{ m.t.readerPage }}</a></div>
+    <div id="profile-auth"><AccountControl :t="m.t"/></div>
   </div></header>
 
   <main v-if="m.page === 'home'" id="main-content" tabindex="-1" class="page-layout">
-    <aside class="sidebar"><nav :aria-label="m.t.contents"><p class="micro">{{ m.t.contents }}</p>
-      <a v-for="[id, key] in topics" :key="id" :href="'#' + id">{{ m.t[key] }}</a></nav></aside>
     <div class="profile-body">
       <div class="hero"><span class="place"><i aria-hidden="true"></i>{{ m.location }}</span><h1>{{ m.name }}</h1><p>{{ m.info.introduction.text }}</p></div>
-      <section id="projects" class="selected-projects"><h2>{{ m.t.selected }}</h2><ProjectModules :model="m"/></section>
       <Background :m="m"/>
       <div id="profile-reader"><ReaderPanel :t="m.t"/></div>
       <section id="contact" class="section-block contact-strip"><div><h2>{{ m.t.contact }}</h2><p>{{ m.t.contactShort }}</p></div>
@@ -37,7 +34,7 @@ const localePath = code => '/' + code + '/' + (m.page === 'home' || ['404', 'una
 
   <main v-else id="main-content" class="subpage" tabindex="-1">
     <a class="back" :href="path('')"><span aria-hidden="true">←</span> {{ m.t.returnProfile }}</a>
-    <template v-if="m.page === 'projects'"><div class="sub-hero"><h1>{{ m.t.projects }}</h1><p>{{ m.t.projectsDesc }}</p></div><ProjectModules :model="m" heading-level="h2"/></template>
+    <template v-if="m.page === 'projects'"><div class="sub-hero"><h1>{{ m.t.projects }}</h1><p>{{ m.t.projectsDesc }}</p></div><ProjectModules :model="m"/></template>
     <template v-else-if="m.page === 'contact'">
       <div class="sub-hero"><h1>{{ m.contact.title }}</h1><p>{{ m.contact.text }}</p></div>
       <div class="contact-card"><div class="contact-account"><i class="brand-mark" aria-hidden="true"></i><div><strong>GitHub</strong><span>@islamkhanx</span></div></div>

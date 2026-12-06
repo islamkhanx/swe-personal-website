@@ -15,6 +15,10 @@ export function publicModel(locale, page) {
   const info = Object.fromEntries(published(overview.items).map(item => [
     item.kind, { title: item.heading && local(item.heading), text: local(item.text) }
   ]))
+  const school = published(overview.items).find(item => item.kind === 'school_background')
+  info.school_background.milestones = (school.milestones ?? []).map(row => ({
+    grade: local(row.grade), text: local(row.text)
+  }))
   const date = value => value
     ? new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(value + '-01T00:00:00Z'))
     : local(work.labels.present)
@@ -38,11 +42,13 @@ export function publicModel(locale, page) {
   })
   return {
     locale, page, t, name: 'Islamkhan Serikbayev', location: local(org.location), info, cards,
-    goals: published(published(overview.items).find(item => item.kind === 'future_plans').goals).map(g => local(g.text)),
+    sports: overview.items.find(item => item.kind === 'interests').sports.map(sport => ({
+      id: sport.id, label: local(sport.label), stat: sport.stat && local(sport.stat)
+    })),
     org: org.organization,
     roles: published(org.roles).map(role => ({
       id: role.id, title: role.officialTitle, dates: date(role.startDate) + ' — ' + date(role.endDate),
-      facts: published(role.highlights).map(h => local(h.text))
+      summary: local(role.publicSummary)
     })),
     training: { org: training.organization, title: training.officialTitle,
       dates: date(training.startDate) + ' — ' + date(training.endDate), text: local(training.summary),
@@ -52,12 +58,12 @@ export function publicModel(locale, page) {
     edu: {
       name: local(e.institution.name), summary: local(e.institution.text),
       labels: Object.fromEntries(Object.entries(e.labels).map(([key, val]) => [key, local(val)])),
-      subjects: published(e.selectedCompletedSubjects).map(s => ({ name: local(s.name), description: local(s.description) })),
-      broader: local(e.broaderCoursework.text), anecdote: local(e.pp2Anecdote.text),
-      trend: local(e.gpaWorkComparison.text), interpretation: local(e.gpaWorkComparison.interpretation),
-      context: local(e.gpaWorkComparison.context), cumulative: local(e.cumulativeGpa.note),
-      chartAlt: local(e.chart.alt), chart: '/_profile/' + local(e.chart.png).split('/').pop(),
+      subjects: published(e.selectedCompletedSubjects).map(s => ({ name: local(s.name) })),
+      broader: local(e.broaderCoursework.text),
+      trend: local(e.gpaWorkComparison.text),
+      joiningTermId: e.gpaWorkComparison.joiningTermId, cumulativeValue: e.cumulativeGpa.value,
       terms: e.semesterGpas.terms.map(term => ({
+        id: term.termId, gpa: term.semesterGpa,
         label: local(term.label), value: term.semesterGpa === null ? local(e.labels.unreported)
           : new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(term.semesterGpa)
       }))

@@ -57,11 +57,21 @@ await test('PC-01', async () => {
   check(find('h1').textContent === 'Contact', 'Contact')
 })
 await test('PC-02', async () => {
-  await go('/en/')
-  const sections = all('main section[id]').map(e => e.id)
-  check(sections.indexOf('projects') < sections.indexOf('background'), 'Work order')
-  const links = all('#projects .actions a').map(a => new URL(a.href).pathname)
-  check(links.join('|') === '/en/projects/storyboard|/en/app/storyboards|/en/projects/interview|/en/app/interviews', 'Feature handoff')
+  for (const lang of locales) {
+    await go('/' + lang + '/')
+    const order = all('.hero, #achievements, #background, #interests, #profile-reader, #contact').map(e => e.id || 'hero')
+    check(order.join('/') === 'hero/achievements/background/interests/profile-reader/contact', 'Biography section order')
+    check(!find('main .project-card, main #projects, main .sidebar'), 'Project showcase or sidebar still on profile')
+    await follow('header a[href="/' + lang + '/projects"]')
+    const cards = all('article.project-card')
+    check(cards.length === 2, 'Expected two projects')
+    for (const [i, slug, app] of [[0, 'storyboard', 'storyboards'], [1, 'interview', 'interviews']]) {
+      const card = cards[i], title = card.querySelector('h2'), actions = [...card.querySelectorAll('.actions a')]
+      check(!!title?.textContent.trim() && card.getAttribute('aria-labelledby') === title.id, 'Card heading')
+      check(!!card.querySelector('.project-detail p')?.textContent.trim() && !!card.querySelector('.project-preview'), 'Card grouping')
+      check(actions.map(a => a.pathname).join('|') === '/' + lang + '/projects/' + slug + '|/' + lang + '/app/' + app, 'Project destinations')
+    }
+  }
 })
 await test('PC-03', async () => {
   await go('/en/#future-plans')
@@ -73,8 +83,10 @@ await test('PC-03', async () => {
 await test('PC-04', async () => {
   for (const lang of locales) {
     await go('/' + lang + '/')
-    check(all('#background .subject-list li').length === 3 && all('.role').length === 5, 'Subjects or employment')
-    check(all('#future-plans .goal-list li').length === 3 && find('#interests').textContent.trim(), 'Activities and goals')
+    check(find('#completed-subjects')?.textContent.trim() && find('#school-background')?.textContent.trim(), 'Subjects and school')
+    const roles = all('#achievements .career-timeline > li')
+    check(roles.length === 5 && roles.every(role => role.querySelector('h4')?.textContent.trim() &&
+      role.querySelector('.career-dates')?.textContent.trim() && role.querySelector('p')?.textContent.trim() && !role.querySelector('details')), 'Visible role history')
     check(find('.training').textContent.includes('Avito'), 'Professional training')
   }
 })
@@ -160,34 +172,42 @@ await test('PC-12', async () => {
 await test('PC-20', async () => {
   for (const lang of locales) {
     await go('/' + lang + '/')
-    const record = find('#academic-record')
-    record.open = true; record.scrollIntoView()
-    const image = record.querySelector('img')
-    await until(() => image.naturalWidth === 2550, 'Chart load')
-    check(image.alt.length > 150 && record.querySelectorAll('tbody tr').length === 11 && record.textContent.includes('PP2'), 'Accessible chart and table')
+    const chart = find('#academic-record svg[role="img"]')
+    check(chart?.getBoundingClientRect().height > 0 && !find('#academic-record img'), 'Visible native chart')
+    const names = (chart.getAttribute('aria-labelledby') || '').split(/\s+/).filter(Boolean)
+    check(chart.getAttribute('aria-label')?.trim() || names.some(id => doc().getElementById(id)?.textContent.trim()), 'Chart has an accessible name')
+    check(all('#academic-record, #completed-subjects, #school-background').map(n => n.id).join('/') ===
+      'academic-record/completed-subjects/school-background', 'Education order')
+    find('#semester-data summary').click()
+    const rows = all('#semester-data tbody tr')
+    check(rows.length === 11 && rows[0].getBoundingClientRect().height > 0 && rows.at(-1).lastElementChild.textContent.trim(), 'Equivalent HTML table')
+    check(find('#pp2-story').textContent.includes('PP2'), 'PP2 anecdote')
   }
 })
 await test('PC-21', async () => {
   await go('/en/')
-  check(/running and swimming/i.test(find('#interests').textContent), 'Public interests')
-  check(all('.sidebar a').every(a => doc().getElementById(a.hash.slice(1))), 'Broken section link')
+  const sports = all('#interests .sport-card h3').map(h => h.textContent.trim().toLowerCase())
+  check(sports.join('/') === 'running/swimming', 'Two separately named sport cards')
   await go('/en/contact'); check(find('main a[rel~=me]').href === 'https://github.com/islamkhanx', 'Contact URL')
 })
 
-async function readerFixture(mode) {
-  const html = await (await fetch('/en/')).text()
+async function readerFixture(mode, path = '/en/') {
+  const html = await (await fetch(path)).text()
   const init = function (mode) {
     let listener, attempts = 0
     const session = { id: 'fixture', getToken: async () => 'browser-fixture' }
-    window.Clerk = { loaded: true, session, addListener(fn) { listener = fn; fn({ session }) },
+    window.Clerk = { loaded: mode !== 'delayed', session,
+      async load() { await new Promise(resolve => { window.resolveIdentity = resolve }); this.loaded = true },
+      addListener(fn) { listener = fn; fn({ session }) },
       async signOut() { this.session = null; listener({ session: null }) } }
     const original = window.fetch.bind(window)
     window.fetch = async (url, options) => {
-      if (url !== '/api/profile/en/details') return original(url, options)
+      if (!String(url).endsWith('/api/profile/en/details')) return original(url, options)
       if (options.headers.Authorization !== 'Bearer browser-fixture') throw Error('Missing token')
       if (mode === 'retry' && ++attempts === 1) return new Response('{}', { status: 503 })
       if (mode === 'late') await new Promise(resolve => { window.releaseFixture = resolve })
-      return Response.json({ background: 'PRIVATE_FIXTURE_bg', futurePlans: 'PRIVATE_FIXTURE_plans' })
+      return Response.json({ background: 'PRIVATE_FIXTURE_bg', futurePlans: 'PRIVATE_FIXTURE_plans',
+        goals: ['PRIVATE_FIXTURE_goal'], work: [{ id: 'role', title: 'Reader role', highlights: ['PRIVATE_FIXTURE_work'] }] })
     }
   }
   const boot = '<base href="/en/"><script>(' + init.toString() + ')(' + JSON.stringify(mode) + ')</script>'
@@ -199,17 +219,31 @@ await test('PC-23', async () => {
   check(find('#profile-reader button').textContent === 'Try again', 'Localized retry')
   find('#profile-reader button').click()
   await until(() => find('#background-details').textContent.includes('PRIVATE_FIXTURE_bg'), 'Private background')
-  check(find('#future-plans-details').textContent.includes('PRIVATE_FIXTURE_plans'), 'Private plans')
+  check(['PRIVATE_FIXTURE_plans', 'PRIVATE_FIXTURE_goal', 'PRIVATE_FIXTURE_work'].every(value => find('#profile-reader').textContent.includes(value)), 'Member content')
+  find('#profile-auth summary').click()
   find('#profile-auth button').click()
   await until(() => !find('#profile-reader').textContent.includes('PRIVATE_FIXTURE'), 'Sign-out cleanup')
 })
 await test('PC-24', async () => {
   await readerFixture('late')
   await until(() => !!frame.contentWindow.releaseFixture, 'Request started')
+  find('#profile-auth summary').click()
   find('#profile-auth button').click()
   frame.contentWindow.releaseFixture()
   await nextFrame(); await nextFrame()
-  check(find('#background-details').textContent.includes('Sign in') && !find('#profile-reader').textContent.includes('PRIVATE_FIXTURE'), 'Late private text after sign-out')
+  check(find('#profile-reader').textContent.includes('Sign in') && !find('#profile-reader').textContent.includes('PRIVATE_FIXTURE'), 'Late private text after sign-out')
+})
+await test('PC-28', async () => {
+  for (const path of ['/en/', '/en/projects', '/en/contact']) {
+    await readerFixture('delayed', path)
+    await until(() => !!frame.contentWindow.resolveIdentity, 'Waiting for identity')
+    const summary = find('#profile-auth summary')
+    check(summary?.textContent.trim() === 'Account', 'Pending header changed on ' + path)
+    frame.contentWindow.resolveIdentity()
+    summary.click()
+    await until(() => find('#profile-auth button')?.textContent.trim() === 'Sign out', 'Member account action')
+    check(find('#profile-auth summary').textContent.trim() === 'Account', 'Resolved header changed on ' + path)
+  }
 })
 const summary = { browser, completed: new Date().toISOString(), viewportMeasurements, results }
 await fetch('/_checks/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(summary) })

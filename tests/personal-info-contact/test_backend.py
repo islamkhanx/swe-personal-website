@@ -18,6 +18,23 @@ from backend.personal_info_contact.app import create_app
 ORIGIN = "https://portfolio.example"
 ISSUER = "https://pws-fixture.clerk.accounts.dev"
 LOCALES = ("en", "ru", "kk")
+READER_CONTENT = {
+    "goals": [{"text": {locale: f"PRIVATE_GOAL_{locale}" for locale in LOCALES}}],
+    "work": [{"id": "fixture-role", "title": "Fixture role", "highlights": [
+        {"text": {locale: f"PRIVATE_WORK_{locale}" for locale in LOCALES}}
+    ]}],
+}
+
+
+def expected_reader(locale):
+    return {
+        "goals": [goal["text"][locale] for goal in READER_CONTENT["goals"]],
+        "work": [
+            {"id": role["id"], "title": role["title"],
+             "highlights": [item["text"][locale] for item in role["highlights"]]}
+            for role in READER_CONTENT["work"]
+        ],
+    }
 
 
 class ProfileAccessTests(unittest.TestCase):
@@ -40,6 +57,7 @@ class ProfileAccessTests(unittest.TestCase):
         self.private.write_text(json.dumps(self.payload), encoding="utf-8")
         env = patch.dict(os.environ, {
             "PROFILE_DETAILS_FILE": str(self.private),
+            "PROFILE_READER_CONTENT_JSON": json.dumps(READER_CONTENT),
             "CLERK_JWT_KEY": self.public_key,
             "PROFILE_CLERK_ISSUER": ISSUER,
             "PROFILE_AUTHORIZED_PARTIES": ORIGIN
@@ -76,7 +94,7 @@ class ProfileAccessTests(unittest.TestCase):
                 with self.subTest(locale=locale, subject=subject):
                     response = self.read(locale, self.token(subject))
                     self.assertEqual(response.status_code, 200)
-                    self.assertEqual(response.json(), self.payload[locale])
+                    self.assertEqual(response.json(), self.payload[locale] | expected_reader(locale))
                     self.assertEqual(response.headers["content-language"], locale)
                     self.assertIn("no-store", response.headers["cache-control"])
 
@@ -94,16 +112,34 @@ class ProfileAccessTests(unittest.TestCase):
         self.assertEqual(self.read("de", self.token()).status_code, 404)
         response = self.client.post("/api/profile/en/details", json={"futurePlans": "change"})
         self.assertEqual(response.status_code, 405)
-        self.assertEqual(self.read(token=self.token()).json(), self.payload["en"])
+        self.assertEqual(self.read(token=self.token()).json(), self.payload["en"] | expected_reader("en"))
 
-    def test_pc17_unpublished_and_broken_server_content_have_safe_responses(self):
+    def test_pc17_reviewed_default_and_broken_server_content_have_safe_responses(self):
         with patch.dict(os.environ, {"PROFILE_DETAILS_FILE": ""}):
-            self.assertEqual(self.read(token=self.token()).json(), {"background": None, "futurePlans": None})
+            for locale in LOCALES:
+                details = self.read(locale, self.token()).json()
+                self.assertEqual(details, {"background": None, "futurePlans": None} | expected_reader(locale))
+
         self.private.write_text('{"en":', encoding="utf-8")
         response = self.read(token=self.token())
         self.assertEqual(response.status_code, 503)
         self.assertIn("no-store", response.headers["cache-control"])
         self.assertNotIn(str(self.private), response.text)
+
+    def test_legacy_optional_file_without_new_configuration(self):
+        del os.environ["PROFILE_READER_CONTENT_JSON"]
+        self.assertEqual(self.read("kk", self.token()).json(), self.payload["kk"] | {"goals": [], "work": []})
+
+    def test_invalid_reader_configuration_is_private_and_fails_closed(self):
+        for invalid in ("", "{", '{"goals":[]}', json.dumps({
+            "goals": [{"text": {"en": "PRIVATE_PARTIAL"}}], "work": []
+        })):
+            with self.subTest(config=invalid), patch.dict(os.environ, {"PROFILE_READER_CONTENT_JSON": invalid}):
+                response = self.read("en", self.token())
+                self.assertEqual(response.status_code, 503)
+                self.assertIn("no-store", response.headers["cache-control"])
+                self.assertNotIn("PRIVATE_", response.text)
+                self.assertEqual(self.read("en").status_code, 401)
 
     def test_pc18_missing_auth_configuration_denies_bearer_request(self):
         with patch.dict(os.environ, {"CLERK_JWT_KEY": "", "PROFILE_CLERK_ISSUER": "", "PROFILE_AUTHORIZED_PARTIES": ""}):
@@ -113,15 +149,19 @@ class ProfileAccessTests(unittest.TestCase):
         self.assertIn("no-store", response.headers["cache-control"])
 
     def test_pc19_private_file_and_editorial_sources_are_not_served(self):
-        for path in ("/reader.json", "/en/reader.json", "/content/profile/overview.json", "/docs/content/education.md"):
+        for path in ("/reader.json", "/en/reader.json", "/content/profile/overview.json",
+                     "/backend/personal_info_contact/reader_content.json", "/docs/content/education.md"):
             with self.subTest(path=path):
                 self.assertEqual(self.client.get(path).status_code, 404)
         dist = Path(__file__).resolve().parents[2] / "frontend/personal-info-contact/dist"
         files = [f for f in dist.rglob('*') if f.suffix in {'.html', '.js', '.json', '.css'}]
         self.assertTrue(files, 'build the production website before the asset audit')
+        protected = [item["text"][lang] for item in READER_CONTENT["goals"] for lang in LOCALES]
+        protected.extend(fact["text"][lang] for role in READER_CONTENT["work"]
+                         for fact in role["highlights"] for lang in LOCALES)
         for f in files:
             contents = f.read_text(encoding="utf-8")
-            for marker in ("PRIVATE_FIXTURE_", "PRIVATE_PLANS_", "SRC-EDU-01", "classification", "evidenceNote"):
+            for marker in ["PRIVATE_FIXTURE_", "PRIVATE_PLANS_", "SRC-EDU-01", "classification", "evidenceNote", *protected]:
                 self.assertNotIn(marker, contents, str(f))
 
 
@@ -148,21 +188,18 @@ class PublicProfileTests(unittest.TestCase):
                     document.feed(client.get(f"/{lang}/").text)
                     content = " ".join(document.pieces)
                     for item in overview["items"]:
-                        if item["kind"] == "future_plans":
-                            for goal in item["goals"]:
-                                self.assertIn(goal["text"][lang], content)
-                        else:
+                        if item["kind"] in ("introduction", "school_background", "extracurricular_activities"):
                             self.assertIn(item["text"][lang], content)
+                        elif item["kind"] == "interests":
+                            for sport in item["sports"]:
+                                self.assertIn(sport["label"][lang], content)
                     for role in work["employment"][0]["roles"]:
-                        for fact in role["highlights"]:
-                            self.assertIn(fact["text"][lang], content)
+                        self.assertIn(role["officialTitle"], content)
+                        self.assertIn(role["publicSummary"][lang], content)
                     for subject in education["selectedCompletedSubjects"]:
                         self.assertIn(subject["name"][lang], content)
-                        self.assertIn(subject["description"][lang], content)
-                    for field in ("context", "interpretation", "text"):
-                        self.assertIn(education["gpaWorkComparison"][field][lang], content)
-                    self.assertIn(education["cumulativeGpa"]["note"][lang], content)
-                    self.assertIn(education["pp2Anecdote"]["text"][lang], content)
+                    self.assertIn(education["broaderCoursework"]["text"][lang], content)
+                    self.assertIn("PP2", content)
                     self.assertIn(work["training"][0]["evaluationNote"]["text"][lang], content)
                     notice = ExtractText()
                     notice.feed(client.get(f"/{lang}/privacy").text)

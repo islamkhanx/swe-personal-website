@@ -60,9 +60,9 @@
         "kk": "Аккаунтқа кіру"
       },
       "text": {
-        "en": "Sign in with Google through Clerk to use the private tools. Clerk manages your account and session. The website uses your Clerk account ID to find your saved work.",
-        "ru": "Для работы с личными инструментами войдите через Google с помощью Clerk. Clerk управляет аккаунтом и сеансом. Сайт находит ваши сохранённые работы по идентификатору аккаунта Clerk.",
-        "kk": "Жеке құралдарды пайдалану үшін Clerk арқылы Google аккаунтымен кіріңіз. Clerk аккаунт пен сеансты басқарады. Сайт сақталған жұмыстарыңызды Clerk аккаунтының идентификаторы арқылы табады."
+        "en": "Sign in with Google through Clerk to use the private tools. Clerk manages your account and session. The website uses your Clerk account ID to find your saved work. With an account, you can also read my future plans and selected details about my work.",
+        "ru": "Для работы с личными инструментами войдите через Google с помощью Clerk. Clerk управляет аккаунтом и сеансом. Сайт находит ваши сохранённые работы по идентификатору аккаунта Clerk. После входа вы также можете прочитать о моих планах и подробнее узнать о некоторых рабочих достижениях.",
+        "kk": "Жеке құралдарды пайдалану үшін Clerk арқылы Google аккаунтымен кіріңіз. Clerk аккаунт пен сеансты басқарады. Сайт сақталған жұмыстарыңызды Clerk аккаунтының идентификаторы арқылы табады. Аккаунтқа кірген соң алдағы жоспарларым және жұмыстағы кейбір жетістіктерім туралы толығырақ оқи аласыз."
       },
       "classification": "public",
       "sourceIds": [
