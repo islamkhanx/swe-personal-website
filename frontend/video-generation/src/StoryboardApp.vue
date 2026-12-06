@@ -27,6 +27,10 @@ const busy = ref(false)
 const loading = ref(false)
 const error = ref('')
 const notice = ref('')
+const videoUrl = ref('')
+const captionsUrl = ref('')
+const rendering = ref(false)
+let renderController
 let epoch = 0
 let timer
 let pending = null
@@ -39,20 +43,35 @@ watchEffect(() => {
   if (meta) meta.content = project.description[props.locale]
 })
 
-async function api(path = '', method = 'GET', body) {
+async function request(path = '', method = 'GET', body, signal) {
   const token = await props.identity.token?.()
   if (!token) throw new Error('signIn')
   const res = await fetch(apiOrigin + '/api/video/storyboards' + path, {
-    method, cache: 'no-store', headers: { Authorization: 'Bearer ' + token, ...(body && { 'Content-Type': 'application/json' }) },
+    method, signal, cache: 'no-store', headers: { Authorization: 'Bearer ' + token, ...(body && { 'Content-Type': 'application/json' }) },
     body: body && JSON.stringify(body),
   })
   if (!res.ok) {
-    const code = { 401: 'signIn', 403: 'signIn', 404: 'missing', 409: method === 'PUT' ? 'conflict' : 'mismatch',
-      422: method === 'PUT' ? 'invalidScene' : 'invalid' }[res.status]
+    const code = { 401: 'signIn', 403: 'signIn', 404: 'missing', 409: method === 'POST' && path === '' ? 'mismatch' : 'conflict',
+      422: method === 'PUT' ? 'invalidScene' : 'invalid', 429: 'renderBusy' }[res.status]
     throw new Error(code || 'unavailable')
   }
-  return res.json()
+  return res
 }
+
+async function api(path, method, body) {
+  return (await request(path, method, body)).json()
+}
+
+function clearVideo() {
+  renderController?.abort()
+  renderController = undefined
+  rendering.value = false
+  if (videoUrl.value) URL.revokeObjectURL(videoUrl.value)
+  if (captionsUrl.value) URL.revokeObjectURL(captionsUrl.value)
+  videoUrl.value = captionsUrl.value = ''
+}
+
+watch(() => board.value?.revision, clearVideo)
 
 function failure(e, retryAction = null) {
   error.value = Object.hasOwn(t.value, e.message) ? e.message : 'unavailable'
@@ -77,6 +96,7 @@ async function load() {
 
 watch(() => [props.identity?.account, props.identity?.ready, props.boardId, props.demo], () => {
   epoch++
+  clearVideo()
   clearTimeout(timer)
   board.value = null
   boards.value = []
@@ -86,7 +106,7 @@ watch(() => [props.identity?.account, props.identity?.ready, props.boardId, prop
   error.value = notice.value = ''
   if (!props.demo && props.identity?.account) load()
 }, { immediate: true })
-onBeforeUnmount(() => { epoch++; clearTimeout(timer) })
+onBeforeUnmount(() => { epoch++; clearVideo(); clearTimeout(timer) })
 
 async function mutate(action, retryAction) {
   if (busy.value) return
@@ -129,6 +149,51 @@ async function save(number, scene) {
     if (active === epoch) { board.value = updated; notice.value = 'saved' }
   }, () => save(number, scene))
 }
+function narrationTrack(scenes, durationsHeader) {
+  const durations = durationsHeader?.split(',').map(Number)
+  if (durations?.length !== scenes.length || durations.some(seconds => !Number.isFinite(seconds) || seconds <= 0)) return ''
+  const timestamp = seconds => new Date(Math.round(seconds * 1000)).toISOString().slice(11, 23)
+  let start = 0
+  const cues = scenes.map((scene, index) => {
+    const end = start + durations[index]
+    const narration = scene.narration.replace(/\s+/gu, ' ').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    const cue = timestamp(start) + ' --> ' + timestamp(end) + '\n' + narration
+    start = end
+    return cue
+  })
+  return URL.createObjectURL(new Blob(['WEBVTT\n\n' + cues.join('\n\n') + '\n'], { type: 'text/vtt' }))
+}
+
+async function createVideo() {
+  if (!board.value || busy.value || rendering.value) return
+  const active = epoch
+  const revision = board.value.revision
+  const controller = new AbortController()
+  renderController = controller
+  rendering.value = true
+  error.value = notice.value = ''
+  repeat = null
+  try {
+    const response = await request('/' + props.boardId + '/video?revision=' + revision, 'POST', undefined, controller.signal)
+    if (response.headers.get('content-type')?.split(';')[0] !== 'video/mp4') throw new Error('unavailable')
+    const blob = await response.blob()
+    if (active !== epoch || controller.signal.aborted || revision !== board.value?.revision) return
+    if (!blob.size) throw new Error('unavailable')
+    if (videoUrl.value) URL.revokeObjectURL(videoUrl.value)
+    if (captionsUrl.value) URL.revokeObjectURL(captionsUrl.value)
+    videoUrl.value = URL.createObjectURL(blob)
+    captionsUrl.value = narrationTrack(board.value.scenes, response.headers.get('X-Scene-Durations'))
+    notice.value = 'videoReady'
+  } catch (e) {
+    if (active === epoch && !controller.signal.aborted) failure(e)
+  } finally {
+    if (renderController === controller) {
+      renderController = undefined
+      rendering.value = false
+    }
+  }
+}
+
 async function retry() {
   await mutate(async active => {
     await api('/' + props.boardId + '/retry', 'POST')
@@ -146,7 +211,7 @@ async function signIn() {
     <header class="vg-bar"><nav :aria-label="t.studio">
       <a :href="demoPath" :aria-current="demo ? 'page' : undefined">{{ t.demo }}</a>
       <a :href="workspace" :aria-current="!demo && !boardId ? 'page' : undefined">{{ t.workspace }}</a>
-      <button v-if="!demo && identity.account && identity.signOut" class="vg-signout" @click="mutate(() => identity.signOut())">{{ t.signOut }}</button>
+      <button v-if="identity.account && identity.signOut" class="vg-signout" @click="mutate(() => identity.signOut())">{{ t.signOut }}</button>
     </nav><nav class="vg-languages" :aria-label="t.languageChoice">
       <a v-for="(name, code) in languages" :key="code" :lang="code" :href="route(code)"
         :hreflang="code" :aria-label="code.toUpperCase() + ' · ' + name" :aria-current="locale === code ? 'page' : undefined">{{ code.toUpperCase() }}</a>
@@ -182,7 +247,15 @@ async function signIn() {
           <h2>{{ t.newBoard }}</h2><label for="vg-note">{{ t.note }}</label>
           <textarea id="vg-note" v-model="note" rows="5" required maxlength="8000" :placeholder="t.prompt"
             :aria-invalid="error === 'invalid'" :aria-describedby="error === 'invalid' ? 'vg-error' : 'vg-data'"></textarea>
-          <label>{{ t.outputLanguage }}<select v-model="language"><option v-for="(name, code) in languages" :key="code" :value="code">{{ name }}</option></select></label>
+          <fieldset class="vg-language-choice">
+            <legend>{{ t.outputLanguage }}</legend>
+            <div class="vg-language-options">
+              <label v-for="(name, code) in languages" :key="code">
+                <input v-model="language" type="radio" name="board-language" :value="code">
+                <span :lang="code">{{ name }}</span>
+              </label>
+            </div>
+          </fieldset>
           <p id="vg-data" class="vg-disclosure">{{ t.privacy }}</p>
           <button class="vg-primary" :disabled="busy">{{ busy ? t.loading : t.create }}</button>
         </form><section class="vg-history"><h2>{{ t.history }}</h2>
@@ -192,16 +265,17 @@ async function signIn() {
         </section></div>
       </template>
       <template v-else-if="board">
-        <BoardEditor v-if="board.status === 'ready'" :board="board" :t="t" :busy="busy" @save="save"/>
+        <BoardEditor v-if="board.status === 'ready'" :board="board" :t="t" :busy="busy" :rendering="rendering"
+          :video-url="videoUrl" :captions-url="captionsUrl" @save="save" @create-video="createVideo"/>
         <div v-else class="vg-card" aria-live="polite"><h2>{{ t[board.status] }}</h2>
           <button v-if="board.status === 'failed'" :disabled="busy" @click="retry">{{ t.retry }}</button>
           <p v-else>{{ t.pending }}</p></div>
       </template>
       <p v-else-if="loading" role="status">{{ t.loading }}</p>
-      <div v-if="error" id="vg-error" class="vg-message" role="alert"><p>{{ t[error] }}</p>
-        <button v-if="identity.account && (error === 'conflict' || (error === 'unavailable' && repeat))" type="button" @click="error === 'conflict' ? load() : repeat()">
-          {{ error === 'conflict' ? t.reopen : t.retry }}</button></div>
-      <p role="status" class="vg-notice">{{ notice && t[notice] }}</p>
     </template>
+    <div v-if="error" id="vg-error" class="vg-message" role="alert"><p>{{ t[error] }}</p>
+      <button v-if="identity.account && (error === 'conflict' || (error === 'unavailable' && repeat))" type="button" @click="error === 'conflict' ? load() : repeat()">
+        {{ error === 'conflict' ? t.reopen : t.retry }}</button></div>
+    <p role="status" class="vg-notice">{{ notice && t[notice] }}</p>
   </main>
 </template>

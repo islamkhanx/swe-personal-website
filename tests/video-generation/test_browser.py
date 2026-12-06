@@ -5,6 +5,7 @@ from uuid import uuid4
 import pytest
 from playwright.sync_api import expect
 
+from backend.video_generation.models import Submission
 from backend.video_generation.worker import process
 from conftest import SAMPLES, fixture_generator, launch, sign_in
 
@@ -86,7 +87,7 @@ def test_sb19_generate_edit_preview_language_switch_and_reopen(browser_tab, setu
     sign_in(page, setup, account.id)
     page.goto(setup.base + f"/{lang}/app/storyboards")
     page.locator("#vg-note").fill(SAMPLES["input"][lang])
-    page.locator("form select").select_option(lang)
+    page.get_by_role("radio", name=NAMES[lang]).check()
     with page.expect_navigation():
         page.locator("form button").click()
     board_id = page.url.rsplit("/", 1)[1]
@@ -186,7 +187,6 @@ def test_sb23_deployed_demo_and_auth_boundary(engines):
 
 
 def test_sb24_sign_out_removes_private_scene_from_open_page(browser_tab, setup, account):
-    from backend.video_generation.models import Submission
     board = setup.store.create(account.id, Submission(submission_id=uuid4(), language="en", note=SAMPLES["input"]["en"]))
     process(setup.store, board["id"], fixture_generator)
     page = browser_tab
@@ -200,7 +200,6 @@ def test_sb24_sign_out_removes_private_scene_from_open_page(browser_tab, setup, 
 
 def test_sb26_accessibility_scan_on_demo_form_and_editor(browser_tab, setup, account):
     from pathlib import Path
-    from backend.video_generation.models import Submission
     bundle = Path(__file__).resolve().parents[2] / "frontend/video-generation/node_modules/axe-core/axe.min.js"
     page = browser_tab
     def audit():
@@ -220,3 +219,113 @@ def test_sb26_accessibility_scan_on_demo_form_and_editor(browser_tab, setup, acc
     page.goto(setup.base + "/en/app/storyboards/" + str(board["id"]))
     expect(page.locator("figure")).to_be_visible()
     audit()
+
+
+@pytest.fixture
+def ready_board(setup, account):
+    saved = setup.store.create(account.id, Submission(
+        submission_id=uuid4(), language="en", note=SAMPLES["input"]["en"]
+    ))
+    process(setup.store, saved["id"], fixture_generator)
+    return setup.base + "/en/app/storyboards/" + str(saved["id"])
+
+
+def test_sb29_output_language_keyboard_selection(browser_tab, setup, account):
+    page = browser_tab
+    sign_in(page, setup, account.id)
+    page.goto(setup.base + "/en/app/storyboards")
+    picker = page.get_by_role("group", name="Storyboard language")
+    english = picker.get_by_role("radio", name="English")
+    expect(english).to_be_checked()
+    page.get_by_label("Your note").focus()
+    page.keyboard.press("Tab")
+    expect(english).to_be_focused()
+    for language in ("kk", "ru", "en"):
+        page.keyboard.press("ArrowRight")
+        choice = picker.get_by_role("radio", name=NAMES[language])
+        expect(choice).to_be_focused()
+        expect(choice).to_be_checked()
+
+
+def test_sb30_edit_narration_updates_preview_and_saved_duration(browser_tab, setup, account, ready_board):
+    page = browser_tab
+    sign_in(page, setup, account.id)
+    page.goto(ready_board)
+    narration = page.get_by_role("textbox", name="Narration")
+    estimate = page.get_by_label("Estimated duration")
+    preview_time = page.locator(".vg-frame-meta span").last
+    expect(page.get_by_role("spinbutton")).to_have_count(0)
+    narration.fill("Find a book.")
+    expect(estimate).to_have_text("2 s")
+    expect(preview_time).to_have_text("2 s")
+    expanded = "Search the catalogue by title. Select an available copy and reserve it for pickup."
+    narration.fill(expanded)
+    expect(estimate).to_have_text("6 s")
+    expect(preview_time).to_have_text("6 s")
+    page.get_by_role("button", name="Save scene").click()
+    expect(page.get_by_text("Scene saved.", exact=True)).to_be_visible()
+    page.reload()
+    expect(narration).to_have_value(expanded)
+    expect(estimate).to_have_text("6 s")
+    expect(preview_time).to_have_text("6 s")
+
+
+def test_sb31_create_and_play_saved_revision(engines, setup, account, ready_board, monkeypatch):
+    from backend.video_generation import render
+
+    # Replace only external speech synthesis. Request, encoder, media stream and player are real.
+    monkeypatch.setattr(render, "narrate", lambda scene: b"\x00\x00" * 24000)
+    browser = launch(engines, os.getenv("STORYBOARD_SECOND_CHROMIUM"))
+    try:
+        page = browser.new_page()
+        if not page.evaluate("""document.createElement('video').canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"')"""):
+            pytest.skip("Set STORYBOARD_SECOND_CHROMIUM to an H.264/AAC-capable Chromium for the playback test")
+        sign_in(page, setup, account.id)
+        page.goto(ready_board)
+        create = page.get_by_role("button", name="Create video")
+        narration = "Check the library hold confirmation before collecting the book."
+        page.get_by_role("textbox", name="Narration").fill(narration)
+        expect(create).to_be_disabled()
+        page.get_by_role("button", name="Save scene").click()
+        expect(page.get_by_text("Scene saved.", exact=True)).to_be_visible()
+        board_id = ready_board.rsplit("/", 1)[-1]
+        detail = setup.api.get("/api/video/storyboards/" + board_id, headers=account.headers)
+        render_path = f"/{board_id}/video?revision={detail.json()['revision']}"
+        with page.expect_response(
+            lambda r: r.request.method == "POST" and r.url.endswith(render_path), timeout=60000
+        ) as response:
+            create.click()
+        assert response.value.ok and response.value.headers["content-type"] == "video/mp4"
+        player = page.locator("video")
+        expect(player).to_be_visible()
+        expect(page.get_by_role("link", name="Download MP4")).to_have_attribute("href", re.compile("^blob:"))
+        page.wait_for_function("document.querySelector('video')?.readyState >= 1")
+        assert player.evaluate("(video) => video.videoWidth > 0 && video.duration > 0")
+        player.evaluate("""async video => { video.muted = true; await video.play() }""")
+        page.wait_for_function("document.querySelector('video').currentTime > 0")
+        player.evaluate("video => video.pause()")
+        captions = player.locator("track[kind=captions]")
+        captions.evaluate("el => { el.track.mode = 'hidden' }")
+        page.wait_for_function("document.querySelector('video track').track.cues?.length === 3")
+        assert captions.evaluate("el => el.track.cues[0].text") == narration
+        page.get_by_role("textbox", name="On-screen title").fill("Revised scene")
+        page.get_by_role("button", name="Save scene").click()
+        expect(player).to_have_count(0)
+    finally:
+        browser.close()
+
+
+def test_sb32_demo_keeps_sign_out_across_navigation(browser_tab, setup, account):
+    page = browser_tab
+    sign_in(page, setup, account.id)
+    page.goto(setup.base + "/en/app/storyboards")
+    sign_out = page.get_by_role("button", name="Sign out")
+    for link in ("Project demo", "My storyboards", "Project demo"):
+        expect(sign_out).to_be_visible()
+        page.get_by_role("link", name=link, exact=True).click()
+    expect(sign_out).to_be_visible()
+    sign_out.click()
+    expect(sign_out).to_have_count(0)
+    expect(page.get_by_role("heading", name="Video Presentation Generator")).to_be_visible()
+    page.get_by_role("link", name="My storyboards").click()
+    expect(page.get_by_role("button", name="Sign in with Google")).to_be_visible()

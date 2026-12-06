@@ -114,9 +114,9 @@
         "kk": "ЖИ көмегі және материалдарыңыз"
       },
       "text": {
-        "en": "For storyboards, OpenAI receives your note and chosen language and returns three suggested scenes. Review them before use. Interview coaching is generated from your transcribed answers using the site's practice rules. Keep confidential material and other people's identifying details out of your submissions.",
-        "ru": "Для раскадровки OpenAI получает вашу заметку и выбранный язык и предлагает три сцены. Проверьте их перед использованием. Разбор интервью формируется по правилам сайта на основе текста ваших ответов. Не отправляйте конфиденциальные материалы и персональные данные других людей.",
-        "kk": "Кадр жоспарын құру үшін OpenAI жазбаңыз бен таңдаған тіліңізді қабылдап, үш көрініс ұсынады. Қолданар алдында оларды тексеріңіз. Сұхбат бойынша пікір сайттағы жаттығу ережелеріне және жауап мәтіндеріңізге сүйенеді. Құпия материалдар мен басқа адамдарды анықтауға болатын мәліметтерді жібермеңіз."
+        "en": "For storyboards, OpenAI receives your note and chosen language and returns three suggested scenes. Review them before use. When you choose Create video, OpenAI receives the saved narration for each scene and produces an AI-generated voice. Interview coaching is generated from your transcribed answers using the site's practice rules. Keep confidential material and other people's identifying details out of your submissions.",
+        "ru": "Для раскадровки OpenAI получает вашу заметку и выбранный язык и предлагает три сцены. Проверьте их перед использованием. При создании видео OpenAI получает сохранённый текст каждой сцены и озвучивает его голосом, созданным ИИ. Разбор интервью формируется по правилам сайта на основе текста ваших ответов. Не отправляйте конфиденциальные материалы и персональные данные других людей.",
+        "kk": "Кадр жоспарын құру үшін OpenAI жазбаңыз бен таңдаған тіліңізді қабылдап, үш көрініс ұсынады. Қолданар алдында оларды тексеріңіз. Бейне жасауды таңдағанда, OpenAI әр көріністің сақталған диктор мәтінін алып, оны жасанды дауыспен оқиды. Сұхбат бойынша пікір сайттағы жаттығу ережелеріне және жауап мәтіндеріңізге сүйенеді. Құпия материалдар мен басқа адамдарды анықтауға болатын мәліметтерді жібермеңіз."
       },
       "classification": "public",
       "sourceIds": [

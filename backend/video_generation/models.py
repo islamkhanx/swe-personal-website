@@ -1,3 +1,4 @@
+from math import ceil
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -14,12 +15,16 @@ class Submission(BaseModel):
     note: Note
 
 
-class Scene(BaseModel):
+def estimate_seconds(narration: str) -> int:
+    """Estimate a scene's speaking time at 150 words per minute."""
+    return min(60, max(1, ceil(len(narration.split()) * 60 / 150)))
+
+
+class SceneText(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, strict=True)
     title: str
     visual: str
     narration: str
-    seconds: int
 
     @field_validator("title", "visual", "narration")
     @classmethod
@@ -29,17 +34,16 @@ class Scene(BaseModel):
             raise ValueError("Scene text is empty or too long")
         return value
 
-    @field_validator("seconds")
-    @classmethod
-    def check_duration(cls, value):
-        if not 1 <= value <= 60:
-            raise ValueError("Scene duration must be between 1 and 60 seconds")
-        return value
+
+class Scene(SceneText):
+    seconds: int = Field(
+        default_factory=lambda fields: estimate_seconds(fields["narration"]), ge=1, le=60
+    )
 
 
-class Storyboard(BaseModel):
+class Script(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    scenes: list[Scene]
+    scenes: list[SceneText]
 
     @field_validator("scenes")
     @classmethod
@@ -47,6 +51,10 @@ class Storyboard(BaseModel):
         if len(value) != 3:
             raise ValueError("Expected three scenes")
         return value
+
+
+class Storyboard(Script):
+    scenes: list[Scene]
 
 
 class Edit(BaseModel):

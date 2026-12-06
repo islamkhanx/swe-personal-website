@@ -40,7 +40,7 @@ def test_shared_api_worker_and_transcription(monkeypatch):
         assert request.url.path == "/v1/responses"
         prompt = json.loads(request.content)
         assert prompt["store"] is False and prompt["input"] == "Three views of a library."
-        scenes = [{"title": str(i), "visual": "A book", "narration": "Reading", "seconds": 3} for i in range(3)]
+        scenes = [{"title": str(i), "visual": "A book", "narration": "Reading"} for i in range(3)]
         return httpx.Response(200, json={
             "id": "resp_test", "object": "response", "created_at": 1, "model": "fixture", "status": "completed",
             "output": [{"id": "msg_test", "type": "message", "role": "assistant", "status": "completed",
@@ -83,6 +83,7 @@ def test_shared_api_worker_and_transcription(monkeypatch):
                 break
             time.sleep(.1)
         assert board["status"] == "ready" and len(board["scenes"]) == 3
+        assert [scene["seconds"] for scene in board["scenes"]] == [1, 1, 1]
         assert api.post(root, headers=owner, json=submission).json()["id"] == board["id"]
         assert api.get(board_url, headers=other).status_code == 404
 

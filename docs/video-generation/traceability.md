@@ -103,3 +103,15 @@ The local runner used macOS 15.5 on arm64, Python 3.13 for the video suite, Node
 Database checks used psycopg against the PostgreSQL 19 engine packaged as PGlite 0.6.1 over its local wire-protocol adapter. It multiplexes connections onto a single engine. Concurrency and crash results describe this local configuration. Hosted PostgreSQL performance and concurrency await release verification. The queue crash case ran two actual Procrastinate processes, killed the first one and allowed the normal periodic job to recover its claim.
 
 The voice service used a local signing key, approved synthetic recordings and a local multilingual recognizer for VI-08. Instrumented recognition supplied controlled failure and interruption points in VI-01–07. Native microphones, interactive Google sign-in, an independent participant and the Render release were outside this local execution.
+
+## Iteration 2 verification
+
+The [owner review](iteration-2-review/README.md) records the original screens and comments. These checks cover the fixes in the integrated site. The backend, rendering and worker tests passed 30 cases locally, including crash recovery. Two additional slide-layout tests and the integrated API/worker regression passed. Four opt-in live model cases were skipped locally. The release check exercises OpenAI separately.
+
+| Issue | Verification |
+| --- | --- |
+| [ISL-14 · Language picker](https://linear.app/islamkhanx/issue/ISL-14) | Keyboard selection and form submission in all three languages. [Browser tests](../../tests/video-generation/test_browser.py) |
+| [ISL-15 · Scene narration](https://linear.app/islamkhanx/issue/ISL-15) | The structured response contains scene text. Tests exercise the request instructions and three-language response processing. The release provider check uses a three-paragraph fictional note, checks coverage of its subjects and reports narration length. [Narration tests](../../tests/video-generation/test_narration.py) · [Provider check](../../scripts/check_openai.py) |
+| [ISL-16 · Duration estimate](https://linear.app/islamkhanx/issue/ISL-16) | Tests cover live edits, omitted seconds, older saved timings and reopening the edit. [Timing tests](../../tests/video-generation/test_narration.py) · [Browser tests](../../tests/video-generation/test_browser.py) |
+| [ISL-17 · Create video](https://linear.app/islamkhanx/issue/ISL-17) · AC-20 / TC-27 | FFmpeg decodes the MP4. The test compares each frame to its saved scene, checks audio length and caption order, and rejects stale revisions or another account’s requests. Separate tests cover slide layouts and Kazakh characters. [Render tests](../../tests/video-generation/test_render.py) · [Slide tests](../../tests/video-generation/test_slides.py) |
+| [ISL-18 · Signed-in navigation](https://linear.app/islamkhanx/issue/ISL-18) | The browser follows workspace → public demo → workspace with one test identity and signs out from the demo. [Browser tests](../../tests/video-generation/test_browser.py) |

@@ -6,7 +6,7 @@ from psycopg import sql
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
-from .models import Edit, Storyboard, Submission
+from .models import Edit, Storyboard, Submission, estimate_seconds
 
 DETAIL = sql.SQL("id, language, note, status, revision, scenes, created_at")
 
@@ -79,7 +79,12 @@ class Boards:
                 raise Conflict("edit_conflict")
             if not 1 <= number <= len(board["scenes"]):
                 raise MissingBoard
-            board["scenes"][number - 1] = edit.scene.model_dump()
+            previous = board["scenes"][number - 1]
+            scene = edit.scene.model_dump()
+            # Keep the saved timing of older boards until their narration changes.
+            scene["seconds"] = (previous["seconds"] if scene["narration"] == previous["narration"]
+                                else estimate_seconds(scene["narration"]))
+            board["scenes"][number - 1] = scene
             return conn.execute(sql.SQL("""
                 UPDATE video_generation.storyboards SET scenes = %s, revision = revision + 1
                 WHERE owner_id = %s AND id = %s RETURNING {}

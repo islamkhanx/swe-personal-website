@@ -1,6 +1,6 @@
 # Website design and decision Q&A
 
-The [video generation contract](video-generation/README.md) fixes the ISL-11 route, API and database boundaries. An OpenAI worker produces three scenes. A creator can edit the on-screen title, visual direction, narration and duration and preview the saved change.
+The [video generation contract](video-generation/README.md) fixes the ISL-11 route, API and database boundaries. An OpenAI worker produces three scenes. A creator edits the title, visual direction and narration. The editor estimates duration from the narration and previews changes. Create video renders the saved storyboard as an MP4 with an AI-generated voice.
 
 Implementation begins with [the isolated voice-interview workstream](voice-interview/README.md). It defines the frontend mount points, FastAPI boundary and PostgreSQL ownership for ISL-12. Portfolio, storyboard and shared platform work can proceed independently.
 

@@ -29,12 +29,20 @@ SAMPLES = next(p for p in json.loads((ROOT / "content/site/projects.json").read_
                if p["demo"]["id"] == "CNT-DEMO-01")["demo"]
 
 
-def sample_story(lang):
+def sample_script(lang):
     scenes = []
     for item in SAMPLES["scenes"]:
         title, visual = item["text"][lang].split(". ", 1)
-        scenes.append(dict(title=title, visual=visual, narration=item["text"][lang], seconds=item["seconds"]))
+        scenes.append(dict(title=title, visual=visual, narration=item["text"][lang]))
     return {"scenes": scenes}
+
+
+def sample_story(lang):
+    timings = {"en": (5, 4, 5), "ru": (4, 3, 4), "kk": (4, 2, 5)}
+    script = sample_script(lang)
+    for scene, seconds in zip(script["scenes"], timings[lang], strict=True):
+        scene["seconds"] = seconds
+    return script
 
 
 def provider_response(lang):
@@ -42,7 +50,7 @@ def provider_response(lang):
     return {"id": "resp_fixture", "object": "response", "created_at": 1, "model": "fixture",
             "status": "completed", "output": [{"id": "msg_fixture", "type": "message",
             "role": "assistant", "status": "completed", "content": [{"type": "output_text",
-            "text": json.dumps(sample_story(lang), ensure_ascii=False), "annotations": []}]}]}
+            "text": json.dumps(sample_script(lang), ensure_ascii=False), "annotations": []}]}]}
 
 
 def fixture_generator(note, lang):
@@ -129,7 +137,14 @@ def sign_in(tab, setup, owner):
     # Stand-in for Clerk's UI only. The actual HTTP boundary still verifies a signed JWT.
     session = {"id": owner, "token": setup.token(owner)}
     tab.add_init_script("""const local = """ + json.dumps(session) + """;
-      window.Clerk = { loaded: true, user: {id: local.id},
-        session: { getToken: async () => local.token },
+      const signOutKey = 'fixture-signed-out:' + local.id;
+      const signedIn = !sessionStorage.getItem(signOutKey);
+      window.Clerk = { loaded: true, user: signedIn ? {id: local.id} : null,
+        session: signedIn ? { getToken: async () => local.token } : null,
         addListener: fn => { window.qaSessionChanged = fn; return () => {} },
-        openSignIn: () => {}, signOut: async () => { window.Clerk.user = null; window.Clerk.session = null; window.qaSessionChanged({user: null}) } };""")
+        openSignIn: () => {}, signOut: async () => {
+          sessionStorage.setItem(signOutKey, '1');
+          window.Clerk.user = null;
+          window.Clerk.session = null;
+          window.qaSessionChanged({user: null});
+        } };""")

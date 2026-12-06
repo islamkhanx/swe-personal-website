@@ -1,6 +1,6 @@
 # Video Presentation Generator
 
-[ISL-11](https://linear.app/islamkhanx/issue/ISL-11) covers a creator's path from a note to three editable scenes in Kazakh, Russian or English. The public project page shows the library-book example from CNT-DEMO-01. A signed-in creator can generate a storyboard, edit its title, visual direction, narration and duration, preview a scene, and reopen the saved work.
+[ISL-11](https://linear.app/islamkhanx/issue/ISL-11) covers a creator's path from a note to three editable scenes in Kazakh, Russian or English. The public project page shows the library-book example from CNT-DEMO-01. A signed-in creator can generate a storyboard, edit the title, visual direction and narration, preview each scene, and turn the saved storyboard into a narrated MP4. The editor estimates duration from the narration. [Iteration 2 review](iteration-2-review/README.md)
 
 | Ownership | Mount or files |
 | --- | --- |
@@ -10,7 +10,9 @@
 | Voice verification | The independent public voice checks written first for this request live in `tests/voice-interview/test_public_contract.py`. The [voice workstream](../voice-interview/README.md) owns its implementation and additional tests. |
 | Site integration | The shell owns navigation, Google-only Clerk sign-in, account identity, the common workspace, approved MCP operations and Render deployment. Import the video router and Vue component at the routes above. |
 
-The only generative provider is OpenAI. One Responses API request produces a structured storyboard. Editing and previewing a scene use the stored text and duration. The release ends at scene preview as specified in the [acceptance register](../acceptance-tests.md#video-creators). The generation request contains the note and selected language. It uses `store=false`; the application persists the note and scenes in the creator's PostgreSQL workspace. The provider key stays on the worker.
+One OpenAI Responses request sends the note and language with `store=false`. It generates three scenes grounded in the note. PostgreSQL stores the creator’s scenes and edits. Each scene’s estimated duration uses 150 words per minute. Older scenes retain their saved duration until their narration changes.
+
+**Create video** takes the saved revision and sends each scene’s narration to OpenAI for speech synthesis. The API draws a 1280 × 720 slide from the saved title, narration and visual direction, then uses FFmpeg to combine the slides, voice and captions. A scene stays on screen long enough for its spoken line. The browser offers playback and an MP4 download. The API removes its temporary render files when the request finishes. [Acceptance register](../acceptance-tests.md#video-creators)
 
 ## HTTP contract
 
@@ -20,13 +22,14 @@ The only generative provider is OpenAI. One Responses API request produces a str
 | GET / | List the current account's jobs and saved storyboards. |
 | GET /{id} | Read the current state and, once ready, the editable scenes and revision. |
 | PUT /{id}/scenes/{number} | Replace one 1-based scene with its expected board revision. Stale edits return 409. |
+| POST /{id}/video?revision=N | Render the creator’s saved revision. Returns a private MP4 and scene durations. A stale revision returns 409. A busy renderer returns 429 and a retry interval. |
 | POST /{id}/retry | Requeue a failed generation on the same job. Retrying an active or completed request returns its current state. |
 
 The browser authenticates using a current Clerk session token. Every operation filters by verified account. The service commits the submission and its Procrastinate task together. The worker calls OpenAI outside the transaction. A replacement worker claims a fresh attempt token. Only the holder of the current token can write the result. A successful job has exactly one editable scenes array.
 
 ## Run locally
 
-Use Python 3.12+ and Node 22 with npm. The standalone host and the integrated Vue/FastAPI site use the same components. Run the following from the repository root.
+Use Python 3.12+, Node 22 with npm, and FFmpeg with the H.264 and AAC encoders on the API host. The standalone host and the integrated Vue/FastAPI site use the same components. Run the following from the repository root.
 
 ```sh
 python3 -m venv backend/video_generation/.venv
@@ -44,7 +47,8 @@ Open [the English demo](http://127.0.0.1:8711/en/projects/storyboard). The same 
 | `VITE_CLERK_PUBLISHABLE_KEY` | Standalone frontend build | Publishable key for the site's Google-only Clerk application. Set it before `npm run build`. The integrated shell may pass its existing Clerk instance. |
 | `CLERK_ISSUER`, `CLERK_JWT_KEY`, `CLERK_AUTHORIZED_PARTIES` | Standalone HTTP host | The site's issuer URL, session verification public PEM and comma-separated allowed web origins. Include the exact local origin for development. The integrated router takes the shared identity dependency. |
 | `DATABASE_URL` | HTTP host, migration and worker | Same PostgreSQL database. The migration creates the feature tables and installs the initial Procrastinate schema if needed. An existing queue needs the schema matching Procrastinate 3.12. |
-| `OPENAI_API_KEY` | Worker | Read the key from the workstation environment or a secret store. |
+| `OPENAI_API_KEY` | Worker and API | The worker generates storyboards and the API synthesizes the saved narration when the creator requests a video. |
+| `STORYBOARD_TTS_MODEL` | API, optional | Defaults to `gpt-4o-mini-tts` with the Alloy voice. |
 | `STORYBOARD_MODEL` | Worker, optional | Defaults to `gpt-4.1-mini`. The model must support structured outputs through the Responses API. |
 
 After configuring PostgreSQL, run the migration once. Then start the worker in another terminal using the same virtual environment and the worker settings above.

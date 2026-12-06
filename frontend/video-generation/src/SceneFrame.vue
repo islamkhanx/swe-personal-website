@@ -5,7 +5,7 @@ defineProps({ scene: Object, index: Number, count: Number, t: Object, language: 
 <template>
   <figure class="vg-frame">
     <div class="vg-screen">
-      <div class="vg-frame-meta"><span>{{ t.scene }} {{ index + 1 }} / {{ count }}</span><span>{{ scene.seconds }} {{ t.seconds }}</span></div>
+      <div class="vg-frame-meta"><span>{{ t.scene }} {{ index + 1 }} / {{ count }}</span><span>{{ scene.seconds == null ? '—' : scene.seconds + ' ' + t.seconds }}</span></div>
       <div class="vg-screen-text" :lang="language">
         <h3>{{ scene.title }}</h3>
         <p>{{ scene.visual }}</p>

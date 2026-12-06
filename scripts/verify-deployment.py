@@ -37,6 +37,9 @@ def verify(site, expected):
     for route in ("/api/profile/en/details", "/api/video/storyboards", "/api/voice/interviews"):
         headers, _ = fetch(api + route, status=401, headers={"Origin": site})
         assert headers["Access-Control-Allow-Origin"] == site and "no-store" in headers["Cache-Control"], route
+    render_endpoint = api + "/api/video/storyboards/00000000-0000-4000-a000-000000000000/video?revision=1"
+    headers, _ = fetch(render_endpoint, method="POST", status=401, headers={"Origin": site})
+    assert headers["Access-Control-Allow-Origin"] == site and "no-store" in headers["Cache-Control"]
     headers, _ = fetch(api + "/api/voice/interviews", method="OPTIONS", headers={
         "Origin": site, "Access-Control-Request-Method": "PUT",
         "Access-Control-Request-Headers": "authorization,content-type",

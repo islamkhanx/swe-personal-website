@@ -48,6 +48,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[s.strip() for s in os.getenv("CLERK_AUTHORIZED_PARTIES", "").split(",") if s.strip()],
     allow_methods=["GET", "POST", "PUT"],
+    expose_headers=["X-Scene-Durations"],
     allow_headers=["Authorization", "Content-Type", "Cache-Control", "Pragma"],
 )
 app.include_router(profile_routes(current_owner))

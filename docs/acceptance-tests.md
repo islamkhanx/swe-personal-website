@@ -33,6 +33,7 @@ A video creator brings notes, makes editorial choices and checks how a changed s
 
 | Test | Requirement | Story and criterion | Check on the hosted site | Result |
 | --- | --- | --- | --- | --- |
+| TC-27 | FR-14, FR-17, FR-18 | US-02 / AC-20 | Edit and save a scene, create the video, then play the MP4. Check the saved edit, scene order and narration. Confirm that another account cannot render this storyboard. | [Iteration 2 verification](video-generation/traceability.md#iteration-2-verification) |
 | TC-03 | FR-14 | US-02 / AC-03 | Sign in and enter a note with a recognizable subject and detail. Generate a storyboard and open a scene preview. Confirm that the scenes reflect the note. | Planned |
 | TC-04 | FR-14, NFR-06 | US-02 / AC-04 | Edit a specific detail in a generated scene. Open its preview and compare the rendered change with the edit. | Planned |
 | TC-09 | FR-14, FR-18, NFR-08 | US-05 / AC-09 | Use an approved note in each of Kazakh, Russian and English. Pick one detail from the note and find it in a generated scene. Edit the detail and verify the preview reflects it in the selected language. | Planned |
