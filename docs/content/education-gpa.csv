@@ -1,0 +1,12 @@
+term_id,academic_year,season,semester_gpa,result_status,comparison_period,term_en,term_ru,term_kk,source_ids
+EDU-TERM-2021-AUTUMN,2021–2022,autumn,3.67,final,before-kaspi-joining-semester,Fall 2021,Осень 2021,2021 күз,SRC-EDU-01
+EDU-TERM-2022-SPRING,2021–2022,spring,4.00,final,before-kaspi-joining-semester,Spring 2022,Весна 2022,2022 көктем,SRC-EDU-01
+EDU-TERM-2022-AUTUMN,2022–2023,autumn,3.33,final,before-kaspi-joining-semester,Fall 2022,Осень 2022,2022 күз,SRC-EDU-01
+EDU-TERM-2023-SPRING,2022–2023,spring,3.49,final,before-kaspi-joining-semester,Spring 2023,Весна 2023,2023 көктем,SRC-EDU-01
+EDU-TERM-2023-AUTUMN,2023–2024,autumn,3.59,final,before-kaspi-joining-semester,Fall 2023,Осень 2023,2023 күз,SRC-EDU-01
+EDU-TERM-2024-SPRING,2023–2024,spring,2.50,final,from-kaspi-joining-semester,Spring 2024,Весна 2024,2024 көктем,SRC-EDU-01
+EDU-TERM-2024-AUTUMN,2024–2025,autumn,2.49,final,from-kaspi-joining-semester,Fall 2024,Осень 2024,2024 күз,SRC-EDU-01
+EDU-TERM-2025-SPRING,2024–2025,spring,0.56,final,from-kaspi-joining-semester,Spring 2025,Весна 2025,2025 көктем,SRC-EDU-01
+EDU-TERM-2025-AUTUMN,2025–2026,autumn,0.58,final,from-kaspi-joining-semester,Fall 2025,Осень 2025,2025 күз,SRC-EDU-01
+EDU-TERM-2026-SPRING,2025–2026,spring,0.00,final,from-kaspi-joining-semester,Spring 2026,Весна 2026,2026 көктем,SRC-EDU-01;SRC-EDU-03
+EDU-TERM-2026-AUTUMN,2026–2027,autumn,,unreported,excluded-unreported,Fall 2026,Осень 2026,2026 күз,SRC-EDU-01

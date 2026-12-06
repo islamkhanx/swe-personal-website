@@ -6,7 +6,17 @@
 
 ## Work-content handoff
 
-The [T2 content inventory](content-inventory.md) contains the owner-supplied Kaspi.kz career timeline, responsibilities and outcomes, plus the Avito training account, in all three languages. Use [the structured work content](../content/profile/work.json) for the future profile's work section and [the readable copy](content/work-experience.md) for editorial review. Preserve the work-first opening and place career background in its existing profile section. Month/year dates replace changing tenure counters; Avito is explicitly training. The senior role includes team mentorship, voice/chat automation, summarization and R&D; the Team Lead role contains the supplied process, throughput and PR-volume outcomes. Do not reuse the source screenshot or add employer logos without an asset record. Other profile topics and owner review of exact translations remain open. [Privacy and ethics](privacy-and-ethics.md) records the associated risks and unverified runtime controls.
+The [T2 content inventory](content-inventory.md) contains the owner-supplied Kaspi.kz career timeline, responsibilities and outcomes, plus the Avito training account, in all three languages. Use [the structured work content](../content/profile/work.json) for the future profile's work section and [the readable copy](content/work-experience.md) for editorial review. Preserve the work-first opening and place career background in its existing profile section. Month/year dates replace changing tenure counters; Avito is explicitly training. The senior role includes team mentorship, voice/chat automation, summarization and R&D; the Team Lead role contains the supplied process, throughput and PR-volume outcomes. Do not reuse the source screenshot or add employer logos without an asset record. Education is covered below; other profile topics and owner review of exact translations remain open. [Privacy and ethics](privacy-and-ethics.md) records the associated risks and unverified runtime controls.
+
+## Education-content handoff
+
+Use [the structured education content](../content/profile/education.json) and [the three-language copy](content/education.md) in the existing education/background section, after the selected project modules. The work-first hierarchy, one long profile and separate project/tool pages remain unchanged. Present ongoing KBTU studies from 2021, the first three years in Data Science at the International School of Economics, and Information Systems at the School of Information Technology and Engineering from autumn 2024. Do not infer graduation or a formal expulsion from the owner's informal account.
+
+Keep **completed subjects** separate from **subjects studied**. The three verified completions from spring of academic year 2021–2022 are Introductory Calculus II, Introductory Statistics II and Principles of Macroeconomics; their individual grades are omitted. The Programming Principles II joke is self-authored, with two Fs reported by the owner. The cropped source shows the course in spring and autumn 2025 but not its final-result columns.
+
+The documentation supplies GPA figures in [English](content/education-gpa.png), [Russian](content/education-gpa-ru.png) and [Kazakh](content/education-gpa-kk.png), with a [data table](content/education-gpa.csv) and [reproducible figure source](../scripts/render-education-gpa.py). When integrating them, provide equivalent live localized captions and a readable text/data alternative; important values and qualifications must remain available without relying on colour or the image alone. The ten finalized semesters end with the owner-confirmed spring 2026 **0.00**. An unreported autumn 2026 value is excluded, not drawn as zero. Keep cumulative GPA **2.60** distinct from the unweighted five-term means **3.616 / 1.226** (displayed **3.62 / 1.23**) and their **2.39-point** difference. The April 2024 Kaspi.kz start is a temporal reference; the chart does not prove a causal effect of work on grades.
+
+The owner authorized these selected grades and the anecdote. The course brief's no-grades restriction remains an unresolved assessment conflict, with no teacher waiver recorded; see [the education baseline](requirements.md#content-baseline--education-section) and D-21. This does not authorize the transcript itself, other academic details or a blanket change in publication boundaries. Figures and copy are a handoff, not an implemented website section. Previous high school, interests, extracurricular activities, future plans, contact, protected facts, final imagery and exact translation review remain open.
 
 ## Accepted direction and current status
 
@@ -38,6 +48,7 @@ The owner prefers **PostgreSQL alone if it can cover state and queues**, and acc
 | D-18 | Present the two featured projects as large visual panels with prominent imagery and minimal text. | Retained; D-19 replaces decorative illustrations with structured interface concepts |
 | D-19 | Redesign the UI using Palantir/Bloomberg product-interface cues and Linear's restraint. | User-directed replacement of the warm illustrated treatment; graphite/amber is the concrete interpretation, followed by positive owner feedback in EX-09 |
 | D-20 | Primary navigation is Profile / Projects / Contact. Each project has View project and Open app; remove the separate Tools navigation label. | Applied in the requested redo following the project-versus-tool clarification |
+| D-21 | Include only the owner-selected GPA history and self-authored Programming Principles II anecdote within the education content; exclude raw transcripts, unrelated grades and private identifiers. | Owner-authorized disclosure. The original course brief excludes grades; assessment compliance remains unresolved and no teacher waiver is recorded. |
 
 **Scope clarification Q-16 resolved.** The owner clarified: “1.st profile doesn’t need mcp, 2nd profile is single and static, it is my profile”. This selects one fixed owner profile and excludes profile read, edit, publication and visibility operations from MCP. It does not cancel the previously accepted live storyboard and interview workflows. Exact service MCP operations remain an open design choice.
 
@@ -336,7 +347,7 @@ The proposed palette calculates at 14.72–16.64:1 for primary text on the three
 | Q-07 · Editable storyboard scene fields | Exact fields remain open under the accepted editable-storyboard requirement; Q-16 clarified the fixed profile, not scene controls |
 | Q-08 · Interview preparation and interaction | Open |
 | Q-09 · Visual direction and navigation | Revised by the owner: Palantir/Bloomberg interface cues with Linear-like restraint. Graphite interface modules replace the warm illustrated draft; Profile / Projects / Contact and Open app resolve the navigation ambiguity |
-| Q-10 · Exact public/protected facts, assets and contact destination | Protected categories selected: more detailed background and future plans. Exact content and public contact/assets remain open |
+| Q-10 · Exact public/protected facts, assets and contact destination | Work and KBTU education facts supplied; selected grades are owner-authorized under D-21 with the course-brief conflict unresolved. High school, interests, activities, future plans, exact protected facts, contact/assets and translation review remain open |
 | Q-11 · Existing engine contracts and deployment readiness | Inspect before selecting adapters |
 | Q-12 · Deployment arrangement and concrete monthly cost | Open; PostgreSQL-only topology selected |
 | Q-13 · Queue/state feasibility | Resolved at design level: PostgreSQL + Procrastinate; runtime validation pending |
@@ -344,7 +355,7 @@ The proposed palette calculates at 14.72–16.64:1 for primary text on the three
 | Q-15 · How the owner updates content | Retired as a product question: fixed authored content, no runtime profile editor or CMS |
 | Q-16 · Target of “Nothing only my profile read” | Resolved: one static owner profile; no profile MCP interface |
 
-The work-first layout and large project modules remain selected. The latest redesign replaces the warm illustrated treatment with structured graphite interfaces, restrained amber and simplified navigation. Next approve the actual profile content and project imagery, and design the remaining project/tool screens. Profile ownership, static authoring, the absence of profile MCP, additional-content categories and the long-page structure are settled. Exact facts/assets still require approval for their audience; selecting a category does not approve publishing personal material from conversation history.
+The work-first layout and large project modules remain selected. The latest redesign replaces the warm illustrated treatment with structured graphite interfaces, restrained amber and simplified navigation. Work and education content now have authored handoffs. Review the remaining profile content, exact translations and project imagery, and design the remaining project/tool screens. Profile ownership, static authoring, the absence of profile MCP, additional-content categories and the long-page structure are settled. Unsupplied facts/assets still require approval for their audience; selecting a category does not approve publishing personal material from conversation history. D-21 records only the selected academic disclosure and leaves its course-assessment conflict unresolved.
 
 Then resolve storyboard/interview interaction details, side-project MCP operations, engine integration and priced deployment. No answer is inferred from silence.
 
@@ -353,6 +364,7 @@ Then resolve storyboard/interview interaction details, side-project MCP operatio
 | Area | Requirements / checks |
 | --- | --- |
 | Public site and owner content | FR-01–08, FR-10–13, FR-16; TC-01, TC-13, TC-15–16, TC-20, TC-23 |
+| Education sources, selected disclosure and accessible multilingual charts | FR-02, FR-07–08, NFR-03–04, NFR-08; TC-11, TC-20, TC-23 |
 | Identity and private-work isolation | FR-09, FR-12–13, FR-17, NFR-05; TC-02, TC-07, TC-13–14 |
 | Storyboard recovery and preview | FR-14, FR-17–18; TC-03–04, TC-07, TC-09, TC-21, TC-24 |
 | Voice recovery and assessment | FR-15, FR-17–18; TC-05–07, TC-10, TC-25 |

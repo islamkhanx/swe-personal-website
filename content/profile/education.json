@@ -1,0 +1,602 @@
+{
+  "schemaVersion": 1,
+  "sectionId": "CNT-EDU",
+  "updatedOn": "2026-12-06",
+  "supportedLocales": [
+    "kk",
+    "ru",
+    "en"
+  ],
+  "editorialStatus": "Evidence inspected and AI-assisted copy prepared; owner review of exact translations pending",
+  "publicationDecision": {
+    "classification": "public-selected-content",
+    "basis": "Owner requested education history, the PP2 anecdote and a GPA/work comparison, then confirmed the programme transition and final zero result.",
+    "selectedGradeException": [
+      "CNT-EDU-08",
+      "CNT-EDU-09",
+      "CNT-EDU-10",
+      "CNT-EDU-11",
+      "CNT-EDU-12"
+    ],
+    "courseworkStatus": "Unresolved: the course brief excludes grades. Owner authorization is not a teacher waiver.",
+    "sourceHandling": "Raw recording, frames, identifiers, full transcript, unselected individual grades and the dashboard credit total remain outside the public repository and website.",
+    "repositoryDestination": "https://github.com/islamkhanx/swe-personal-website",
+    "destinationApproval": "Owner explicitly approved the prepared education copy, ten semester GPAs, cumulative GPA, PP2 anecdote and derived charts/CSV for this public repository on 2026-12-06.",
+    "approvalSourceId": "SRC-EDU-07"
+  },
+  "labels": {
+    "education": {
+      "en": "Education",
+      "ru": "Образование",
+      "kk": "Білім"
+    },
+    "history": {
+      "en": "My academic path",
+      "ru": "Мой путь в университете",
+      "kk": "Университеттегі оқу жолым"
+    },
+    "completedSubjects": {
+      "en": "Selected completed subjects",
+      "ru": "Некоторые завершённые предметы",
+      "kk": "Аяқтаған пәндерімнің бір бөлігі"
+    },
+    "subjectsStudied": {
+      "en": "Subjects I studied",
+      "ru": "Предметы, которые я изучал",
+      "kk": "Оқыған пәндерім"
+    },
+    "anecdote": {
+      "en": "The PP2 story",
+      "ru": "История с PP2",
+      "kk": "PP2 оқиғасы"
+    },
+    "academicTrend": {
+      "en": "University alongside work",
+      "ru": "Университет и работа",
+      "kk": "Университет пен жұмыс"
+    },
+    "interpretation": {
+      "en": "How to read the comparison",
+      "ru": "Как читать сравнение",
+      "kk": "Салыстыруды қалай түсінуге болады"
+    },
+    "cumulativeGpa": {
+      "en": "Cumulative GPA",
+      "ru": "Накопленный GPA",
+      "kk": "Жалпы жинақталған GPA"
+    },
+    "semesterGpa": {
+      "en": "Semester GPA",
+      "ru": "Семестровый GPA",
+      "kk": "Семестрлік GPA"
+    },
+    "unreported": {
+      "en": "Not yet reported",
+      "ru": "Пока не указан",
+      "kk": "Әлі көрсетілмеген"
+    },
+    "present": {
+      "en": "Present",
+      "ru": "настоящее время",
+      "kk": "қазір"
+    }
+  },
+  "institution": {
+    "id": "CNT-EDU-01",
+    "classification": "public",
+    "name": {
+      "en": "Kazakh-British Technical University",
+      "ru": "Казахстанско-Британский технический университет",
+      "kk": "Қазақстан-Британ техникалық университеті"
+    },
+    "shortName": {
+      "en": "KBTU",
+      "ru": "КБТУ",
+      "kk": "ҚБТУ"
+    },
+    "startYear": 2021,
+    "endYear": null,
+    "degreeAwardedClaim": false,
+    "sourceIds": [
+      "SRC-EDU-01",
+      "SRC-EDU-02",
+      "SRC-EDU-03"
+    ],
+    "text": {
+      "en": "I spent my first three years, from 2021 to 2024, studying Data Science at the International School of Economics. Since autumn 2024, I have continued my studies in Information Systems at the School of Information Technology and Engineering.",
+      "ru": "Первые три года, с 2021 по 2024, я учился по направлению Data Science в Международной школе экономики. С осени 2024 года продолжаю обучение по направлению «Информационные системы» в Школе информационных технологий и инженерии.",
+      "kk": "Алғашқы үш жылда, 2021–2024 жылдары, Халықаралық экономика мектебінде Data Science бағыты бойынша оқыдым. 2024 жылдың күзінен бастап оқуымды Ақпараттық технологиялар және инженерия мектебінде «Ақпараттық жүйелер» бағдарламасы бойынша жалғастырып келемін."
+    }
+  },
+  "history": [
+    {
+      "id": "CNT-EDU-02",
+      "classification": "public",
+      "schoolName": {
+        "en": "International School of Economics (ISE)",
+        "ru": "Международная школа экономики (ISE)",
+        "kk": "Халықаралық экономика мектебі (ISE)"
+      },
+      "programme": {
+        "en": "Data Science",
+        "ru": "Data Science",
+        "kk": "Data Science"
+      },
+      "period": {
+        "en": "2021–2024 · first three years",
+        "ru": "2021–2024 · первые три года",
+        "kk": "2021–2024 · алғашқы үш жыл"
+      },
+      "sourceIds": [
+        "SRC-EDU-02",
+        "SRC-EDU-03",
+        "SRC-EDU-04"
+      ],
+      "evidenceNote": "The owner supplies the historical major and first-three-years account. The institutional page supports the school name, not individual enrolment or degree completion."
+    },
+    {
+      "id": "CNT-EDU-03",
+      "classification": "public",
+      "schoolName": {
+        "en": "School of Information Technology and Engineering (SITE)",
+        "ru": "Школа информационных технологий и инженерии (SITE)",
+        "kk": "Ақпараттық технологиялар және инженерия мектебі (SITE)"
+      },
+      "programme": {
+        "en": "Information Systems",
+        "ru": "Информационные системы",
+        "kk": "Ақпараттық жүйелер"
+      },
+      "period": {
+        "en": "Autumn 2024–present",
+        "ru": "Осень 2024 — настоящее время",
+        "kk": "2024 жылдың күзінен бері"
+      },
+      "sourceIds": [
+        "SRC-EDU-01",
+        "SRC-EDU-03",
+        "SRC-EDU-05"
+      ],
+      "evidenceNote": "Current programme is visible in the recording; the owner confirms autumn 2024. No administrative reason, expulsion or degree award is inferred."
+    }
+  ],
+  "selectedCompletedSubjects": [
+    {
+      "id": "CNT-EDU-04",
+      "classification": "public",
+      "officialName": "Introductory Calculus II",
+      "name": {
+        "en": "Introductory Calculus II",
+        "ru": "Введение в математический анализ II",
+        "kk": "Математикалық талдауға кіріспе II"
+      },
+      "description": {
+        "en": "The second course in my introductory calculus sequence.",
+        "ru": "Второй курс вводной последовательности по математическому анализу.",
+        "kk": "Математикалық талдау бойынша кіріспе пәндер тізбегінің екінші курсы."
+      },
+      "termId": "EDU-TERM-2022-SPRING",
+      "completionStatus": "passed",
+      "sourceIds": [
+        "SRC-EDU-01"
+      ]
+    },
+    {
+      "id": "CNT-EDU-05",
+      "classification": "public",
+      "officialName": "Introductory Statistics II",
+      "name": {
+        "en": "Introductory Statistics II",
+        "ru": "Введение в статистику II",
+        "kk": "Статистикаға кіріспе II"
+      },
+      "description": {
+        "en": "The second course in my introductory statistics sequence.",
+        "ru": "Второй курс вводной последовательности по статистике.",
+        "kk": "Статистика бойынша кіріспе пәндер тізбегінің екінші курсы."
+      },
+      "termId": "EDU-TERM-2022-SPRING",
+      "completionStatus": "passed",
+      "sourceIds": [
+        "SRC-EDU-01"
+      ]
+    },
+    {
+      "id": "CNT-EDU-06",
+      "classification": "public",
+      "officialName": "Principles of Macroeconomics",
+      "name": {
+        "en": "Principles of Macroeconomics",
+        "ru": "Принципы макроэкономики",
+        "kk": "Макроэкономика қағидаттары"
+      },
+      "description": {
+        "en": "An introductory course in macroeconomics, the study of the economy as a whole.",
+        "ru": "Вводный курс по макроэкономике — изучению экономики в целом.",
+        "kk": "Экономиканы тұтас қарастыратын макроэкономикаға кіріспе курс."
+      },
+      "termId": "EDU-TERM-2022-SPRING",
+      "completionStatus": "passed",
+      "sourceIds": [
+        "SRC-EDU-01"
+      ]
+    }
+  ],
+  "broaderCoursework": {
+    "id": "CNT-EDU-07",
+    "classification": "public",
+    "text": {
+      "en": "My wider coursework includes calculus, algebra, statistics, econometrics and applied modelling.",
+      "ru": "Среди предметов, которые я изучал, — математический анализ, алгебра, статистика, эконометрика и прикладное моделирование.",
+      "kk": "Оқыған пәндерімнің арасында математикалық талдау, алгебра, статистика, эконометрика және қолданбалы модельдеу бар."
+    },
+    "sourceIds": [
+      "SRC-EDU-01"
+    ],
+    "completionClaim": "Course listings only; no blanket claim that every course was passed."
+  },
+  "pp2Anecdote": {
+    "id": "CNT-EDU-08",
+    "classification": "public",
+    "text": {
+      "en": "Rumour has it I got two Fs in Programming Principles II while already working as an ML engineer. The source of the rumour is, unfortunately, me.",
+      "ru": "Ходят слухи, что я дважды получил F по Programming Principles II, уже работая ML-инженером. Источник слухов, к сожалению, я сам.",
+      "kk": "ML-инженер болып жұмыс істеп жүргенде Programming Principles II пәнінен екі рет F алғанмын деген әңгіме бар. Өкінішке қарай, әңгіменің көзі — өзім."
+    },
+    "sourceIds": [
+      "SRC-EDU-01",
+      "SRC-EDU-02",
+      "SRC-WORK-01"
+    ],
+    "attempts": [
+      {
+        "termId": "EDU-TERM-2025-SPRING",
+        "courseListingVisible": true,
+        "reportedGrade": "F",
+        "gradeEvidence": "owner-reported"
+      },
+      {
+        "termId": "EDU-TERM-2025-AUTUMN",
+        "courseListingVisible": true,
+        "reportedGrade": "F",
+        "gradeEvidence": "owner-reported"
+      }
+    ],
+    "editorialNote": "A self-authored joke, not external gossip. Two course listings are visible; the final-grade columns for those rows are off-screen. The two Fs come from the owner."
+  },
+  "semesterGpas": {
+    "id": "CNT-EDU-09",
+    "classification": "public",
+    "sourceIds": [
+      "SRC-EDU-01",
+      "SRC-EDU-03"
+    ],
+    "terms": [
+      {
+        "termId": "EDU-TERM-2021-AUTUMN",
+        "year": 2021,
+        "season": "autumn",
+        "academicYear": "2021–2022",
+        "label": {
+          "en": "Fall 2021",
+          "ru": "Осень 2021",
+          "kk": "2021 күз"
+        },
+        "semesterGpa": 3.67,
+        "resultStatus": "final",
+        "comparisonPeriod": "before-kaspi-joining-semester",
+        "sourceIds": [
+          "SRC-EDU-01"
+        ]
+      },
+      {
+        "termId": "EDU-TERM-2022-SPRING",
+        "year": 2022,
+        "season": "spring",
+        "academicYear": "2021–2022",
+        "label": {
+          "en": "Spring 2022",
+          "ru": "Весна 2022",
+          "kk": "2022 көктем"
+        },
+        "semesterGpa": 4.0,
+        "resultStatus": "final",
+        "comparisonPeriod": "before-kaspi-joining-semester",
+        "sourceIds": [
+          "SRC-EDU-01"
+        ]
+      },
+      {
+        "termId": "EDU-TERM-2022-AUTUMN",
+        "year": 2022,
+        "season": "autumn",
+        "academicYear": "2022–2023",
+        "label": {
+          "en": "Fall 2022",
+          "ru": "Осень 2022",
+          "kk": "2022 күз"
+        },
+        "semesterGpa": 3.33,
+        "resultStatus": "final",
+        "comparisonPeriod": "before-kaspi-joining-semester",
+        "sourceIds": [
+          "SRC-EDU-01"
+        ]
+      },
+      {
+        "termId": "EDU-TERM-2023-SPRING",
+        "year": 2023,
+        "season": "spring",
+        "academicYear": "2022–2023",
+        "label": {
+          "en": "Spring 2023",
+          "ru": "Весна 2023",
+          "kk": "2023 көктем"
+        },
+        "semesterGpa": 3.49,
+        "resultStatus": "final",
+        "comparisonPeriod": "before-kaspi-joining-semester",
+        "sourceIds": [
+          "SRC-EDU-01"
+        ]
+      },
+      {
+        "termId": "EDU-TERM-2023-AUTUMN",
+        "year": 2023,
+        "season": "autumn",
+        "academicYear": "2023–2024",
+        "label": {
+          "en": "Fall 2023",
+          "ru": "Осень 2023",
+          "kk": "2023 күз"
+        },
+        "semesterGpa": 3.59,
+        "resultStatus": "final",
+        "comparisonPeriod": "before-kaspi-joining-semester",
+        "sourceIds": [
+          "SRC-EDU-01"
+        ]
+      },
+      {
+        "termId": "EDU-TERM-2024-SPRING",
+        "year": 2024,
+        "season": "spring",
+        "academicYear": "2023–2024",
+        "label": {
+          "en": "Spring 2024",
+          "ru": "Весна 2024",
+          "kk": "2024 көктем"
+        },
+        "semesterGpa": 2.5,
+        "resultStatus": "final",
+        "comparisonPeriod": "from-kaspi-joining-semester",
+        "sourceIds": [
+          "SRC-EDU-01"
+        ]
+      },
+      {
+        "termId": "EDU-TERM-2024-AUTUMN",
+        "year": 2024,
+        "season": "autumn",
+        "academicYear": "2024–2025",
+        "label": {
+          "en": "Fall 2024",
+          "ru": "Осень 2024",
+          "kk": "2024 күз"
+        },
+        "semesterGpa": 2.49,
+        "resultStatus": "final",
+        "comparisonPeriod": "from-kaspi-joining-semester",
+        "sourceIds": [
+          "SRC-EDU-01"
+        ]
+      },
+      {
+        "termId": "EDU-TERM-2025-SPRING",
+        "year": 2025,
+        "season": "spring",
+        "academicYear": "2024–2025",
+        "label": {
+          "en": "Spring 2025",
+          "ru": "Весна 2025",
+          "kk": "2025 көктем"
+        },
+        "semesterGpa": 0.56,
+        "resultStatus": "final",
+        "comparisonPeriod": "from-kaspi-joining-semester",
+        "sourceIds": [
+          "SRC-EDU-01"
+        ]
+      },
+      {
+        "termId": "EDU-TERM-2025-AUTUMN",
+        "year": 2025,
+        "season": "autumn",
+        "academicYear": "2025–2026",
+        "label": {
+          "en": "Fall 2025",
+          "ru": "Осень 2025",
+          "kk": "2025 күз"
+        },
+        "semesterGpa": 0.58,
+        "resultStatus": "final",
+        "comparisonPeriod": "from-kaspi-joining-semester",
+        "sourceIds": [
+          "SRC-EDU-01"
+        ]
+      },
+      {
+        "termId": "EDU-TERM-2026-SPRING",
+        "year": 2026,
+        "season": "spring",
+        "academicYear": "2025–2026",
+        "label": {
+          "en": "Spring 2026",
+          "ru": "Весна 2026",
+          "kk": "2026 көктем"
+        },
+        "semesterGpa": 0.0,
+        "resultStatus": "final",
+        "comparisonPeriod": "from-kaspi-joining-semester",
+        "sourceIds": [
+          "SRC-EDU-01",
+          "SRC-EDU-03"
+        ],
+        "evidenceNote": "The recording displays 0.00; the owner explicitly confirmed that this is a final semester result."
+      },
+      {
+        "termId": "EDU-TERM-2026-AUTUMN",
+        "year": 2026,
+        "season": "autumn",
+        "academicYear": "2026–2027",
+        "label": {
+          "en": "Fall 2026",
+          "ru": "Осень 2026",
+          "kk": "2026 күз"
+        },
+        "semesterGpa": null,
+        "resultStatus": "unreported",
+        "comparisonPeriod": "excluded-unreported",
+        "sourceIds": [
+          "SRC-EDU-01"
+        ],
+        "evidenceNote": "The recording displays a dash. Preserve null; exclude this term from all GPA calculations."
+      }
+    ]
+  },
+  "gpaWorkComparison": {
+    "id": "CNT-EDU-10",
+    "classification": "public",
+    "joiningDate": "2024-04",
+    "joiningTermId": "EDU-TERM-2024-SPRING",
+    "method": "Simple unweighted mean of final semester GPAs; split before versus from the semester of joining Kaspi.kz. The joining term includes months before April 2024.",
+    "before": {
+      "count": 5,
+      "mean": 3.616
+    },
+    "fromJoiningTerm": {
+      "count": 5,
+      "mean": 1.226
+    },
+    "differenceAfterMinusBefore": -2.39,
+    "causalEstimate": false,
+    "sourceIds": [
+      "SRC-EDU-01",
+      "SRC-EDU-03",
+      "SRC-EDU-06",
+      "SRC-WORK-01",
+      "SRC-WORK-03"
+    ],
+    "text": {
+      "en": "My semester grades declined while I was combining university with a growing ML career. Semester GPA fell from 3.59 in autumn 2023 to 2.50 in spring 2024—the semester I joined Kaspi.kz.",
+      "ru": "Пока я совмещал университет с растущей карьерой в ML, оценки снижались. Семестровый GPA упал с 3,59 осенью 2023 года до 2,50 весной 2024-го — в том семестре, когда я начал работать в Kaspi.kz.",
+      "kk": "Университетті ML саласындағы өсіп келе жатқан мансабыммен қатар алып жүргенде, бағаларым төмендеді. Семестрлік GPA 2023 жылдың күзіндегі 3,59-дан 2024 жылдың көктемінде 2,50-ге түсті. Kaspi.kz-те жұмыс істей бастағаным да сол семестр еді."
+    },
+    "interpretation": {
+      "en": "The figures 3.62 and 1.23 are simple, unweighted averages of five semester GPAs each: five semesters before the semester I joined Kaspi.kz, and five beginning with that semester. The difference is 2.39 GPA points. These averages describe a change over time; they do not establish that work caused it.",
+      "ru": "Значения 3,62 и 1,23 — простые средние семестровых GPA без взвешивания по кредитам: за пять семестров до семестра начала работы в Kaspi.kz и за пять семестров начиная с него. Разница составляет 2,39 балла GPA. Это сравнение показывает изменение во времени, но не доказывает, что его причиной стала работа.",
+      "kk": "3,62 және 1,23 — әрқайсысы бес семестрлік GPA-дан есептелген, кредит саны бойынша салмақталмаған қарапайым орташа мәндер. Біріншісі Kaspi.kz-ке жұмысқа кіріскен семестрге дейінгі бес семестрді, екіншісі сол семестрден басталатын бес семестрді қамтиды. Айырмасы — 2,39 GPA баллы. Бұл салыстыру уақыт ішіндегі өзгерісті көрсетеді, бірақ оған жұмыс себеп болғанын дәлелдемейді."
+    },
+    "context": {
+      "en": "Avito training began in August 2023, when the next semester GPA was still 3.59. My change of school in autumn 2024 overlaps this period too. The record contains no workload or study-hours data, so it cannot isolate the effect of work.",
+      "ru": "Обучение в Avito началось в августе 2023 года; GPA следующего семестра всё ещё составлял 3,59. На этот период также пришёлся переход в другую школу осенью 2024 года. В записи нет данных о рабочей нагрузке или времени на учёбу, поэтому отделить влияние работы невозможно.",
+      "kk": "Avito-дағы оқу 2023 жылдың тамызында басталды, ал келесі семестрдің GPA көрсеткіші әлі де 3,59 болды. 2024 жылдың күзінде басқа мектепке ауысуым да осы кезеңге сәйкес келеді. Жазбада жұмыс жүктемесі немесе оқуға бөлінген уақыт туралы дерек жоқ, сондықтан жұмыстың жеке әсерін анықтау мүмкін емес."
+    },
+    "workMilestones": [
+      {
+        "date": "2023-08",
+        "kind": "training",
+        "title": "Avito — Data Science Engineer Trainee",
+        "sourceContentId": "CNT-WORK-08"
+      },
+      {
+        "date": "2024-04",
+        "kind": "employment",
+        "title": "Kaspi.kz — Junior Data Miner",
+        "sourceContentId": "CNT-WORK-05"
+      },
+      {
+        "date": "2024-12",
+        "kind": "employment",
+        "title": "Kaspi.kz — Junior ML Engineer",
+        "sourceContentId": "CNT-WORK-04"
+      },
+      {
+        "date": "2025-04",
+        "kind": "employment",
+        "title": "Kaspi.kz — Middle ML Engineer",
+        "sourceContentId": "CNT-WORK-03"
+      },
+      {
+        "date": "2025-11",
+        "kind": "employment",
+        "title": "Kaspi.kz — Senior ML Engineer",
+        "sourceContentId": "CNT-WORK-02"
+      },
+      {
+        "date": "2026-12",
+        "kind": "employment-after-final-gpa-series",
+        "title": "Kaspi.kz — Team Lead",
+        "sourceContentId": "CNT-WORK-01"
+      }
+    ]
+  },
+  "cumulativeGpa": {
+    "id": "CNT-EDU-11",
+    "classification": "public",
+    "value": 2.6,
+    "sourceIds": [
+      "SRC-EDU-01"
+    ],
+    "note": {
+      "en": "My cumulative GPA is a separate figure: 2.60. Spring 2026 is included as a confirmed final 0.00. Autumn 2026 has no reported GPA and is excluded.",
+      "ru": "Накопленный GPA — отдельный показатель: 2,60. Подтверждённый итоговый GPA за весну 2026 года, равный 0,00, включён в расчёт. За осень 2026 года GPA ещё не указан, поэтому этот семестр исключён.",
+      "kk": "Жалпы жинақталған GPA — бөлек көрсеткіш: 2,60. 2026 жылдың көктеміндегі расталған қорытынды 0,00 GPA есепке енгізілді. 2026 жылдың күзіндегі GPA әлі көрсетілмегендіктен, ол семестр есепке алынбады."
+    }
+  },
+  "chart": {
+    "id": "CNT-EDU-12",
+    "classification": "public",
+    "sourceIds": [
+      "SRC-EDU-01",
+      "SRC-EDU-03",
+      "SRC-EDU-06",
+      "SRC-WORK-01",
+      "SRC-WORK-03"
+    ],
+    "png": {
+      "en": "docs/content/education-gpa.png",
+      "ru": "docs/content/education-gpa-ru.png",
+      "kk": "docs/content/education-gpa-kk.png"
+    },
+    "svg": {
+      "en": "docs/content/education-gpa.svg",
+      "ru": "docs/content/education-gpa-ru.svg",
+      "kk": "docs/content/education-gpa-kk.svg"
+    },
+    "alt": {
+      "en": "Semester GPA by term from Fall 2021 to Spring 2026: 3.67, 4.00, 3.33, 3.49, 3.59, 2.50, 2.49, 0.56, 0.58 and 0.00. Kaspi.kz employment started in April 2024, during Spring 2024. The five-term mean before that semester is 3.62; the five-term mean beginning with it is 1.23. This is temporal overlap, not a causal estimate. Unreported Fall 2026 is excluded.",
+      "ru": "Семестровый GPA с осени 2021 по весну 2026: 3,67; 4,00; 3,33; 3,49; 3,59; 2,50; 2,49; 0,56; 0,58; 0,00. Работа в Kaspi.kz началась в апреле 2024 года, в весеннем семестре. Средний GPA за пять семестров до него — 3,62; за пять начиная с него — 1,23. Это совпадение во времени, а не оценка причинного эффекта. Осень 2026 без указанного GPA исключена.",
+      "kk": "2021 жылдың күзінен 2026 жылдың көктеміне дейінгі семестрлік GPA: 3,67; 4,00; 3,33; 3,49; 3,59; 2,50; 2,49; 0,56; 0,58; 0,00. Kaspi.kz-тегі жұмыс 2024 жылдың сәуірінде, көктемгі семестрде басталды. Оған дейінгі бес семестрдің орташа GPA көрсеткіші — 3,62; сол семестрден басталатын бес семестрдікі — 1,23. Бұл уақыт бойынша сәйкестік, себептік әсердің бағасы емес. GPA көрсетілмеген 2026 жылдың күзі есепке алынбаған."
+    },
+    "dataPath": "docs/content/education-gpa.csv",
+    "generatorPath": "scripts/render-education-gpa.py",
+    "renderingNote": "Original figure generated from the selected data. No source screenshot, university artwork or employer logo is used. SVG references font families as text; no font files are distributed."
+  },
+  "sourceIds": [
+    "SRC-EDU-01",
+    "SRC-EDU-02",
+    "SRC-EDU-03",
+    "SRC-EDU-04",
+    "SRC-EDU-05",
+    "SRC-EDU-06",
+    "SRC-EDU-07"
+  ],
+  "evidenceLimits": [
+    "Programme history and PP2 final grades are partly owner-reported; the source register identifies the boundaries.",
+    "Do not turn the colloquial description of the school move into a verified expulsion claim.",
+    "Do not infer graduation, earned ECTS or first overall university year from dashboard fields.",
+    "Three selected completed subjects have visible passing results in the same horizontally panned table. Wider course listings are not evidence of completion.",
+    "Term means are unweighted descriptive summaries, not cumulative GPA, a measure of workload or a causal analysis."
+  ]
+}
