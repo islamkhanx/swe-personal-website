@@ -150,14 +150,15 @@
         "kk": "Құпиялық туралы сұрақтар"
       },
       "text": {
-        "en": "The contact route for privacy questions and the process for requests to remove saved work are still being defined. They must be added before account features go live.",
-        "ru": "Канал для вопросов о конфиденциальности и порядок обработки запросов на удаление сохранённых данных ещё определяются. Они должны быть добавлены до запуска функций аккаунта.",
-        "kk": "Құпиялық туралы сұрақтарға арналған байланыс арнасы және сақталған деректерді жою туралы сұрауларды қарау тәртібі әлі анықталып жатыр. Олар аккаунт мүмкіндіктері іске қосылғанға дейін қосылуы тиіс."
+        "en": "Use the GitHub profile on the contact page for general privacy questions. Keep personal details out of public GitHub discussions. The process for requests about saved work is still being defined.",
+        "ru": "По общим вопросам о конфиденциальности используйте профиль GitHub на странице контактов. Не публикуйте личные сведения в открытых обсуждениях GitHub. Порядок обработки запросов о сохранённых работах ещё определяется.",
+        "kk": "Құпиялық туралы жалпы сұрақтар үшін байланыс бетіндегі GitHub профилін пайдаланыңыз. GitHub-тағы ашық талқылауларға жеке мәлімет жазбаңыз. Сақталған жұмыстар туралы сұрауларды қарау тәртібі әлі анықталып жатыр."
       },
       "classification": "public",
       "sourceIds": [
         "SRC-SITE-02",
-        "SRC-SITE-03"
+        "SRC-SITE-03",
+        "SRC-SITE-07"
       ]
     }
   ],

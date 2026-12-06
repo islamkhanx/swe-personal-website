@@ -17,6 +17,6 @@
 
 ## Decisions and first run
 
-The owner selected the public GitHub profile for contact, running and swimming for interests, and publication of the selected education chart, table and anecdote. Render deployment and hosted execution were explicitly deferred in favour of local testing.
+The owner selected the public GitHub profile for contact, running and swimming for interests, and publication of the selected education chart, table and anecdote. The owner chose to leave both signed-in sections empty. Render deployment and hosted execution were explicitly deferred in favour of local testing.
 
 Executable browser and API cases and the site-wide AC mapping preceded the implementation. Python discovery initially failed to import `backend.personal_info_contact.app`; Playwright could not start the absent feature host. Neither run is counted as a completed case.

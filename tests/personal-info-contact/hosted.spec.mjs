@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test'
 test('PC-22 · HTTPS deployed revision, contact and privacy in all three locales', async ({ page, request, baseURL }) => {
   const revision = process.env.PROFILE_EXPECT_REVISION
   expect(process.env.PROFILE_DEPLOY_URL, 'provide the actual release URL').toMatch(/^https:\/\//)
+  expect(['localhost', '127.0.0.1', '[::1]']).not.toContain(new URL(baseURL).hostname)
   expect(revision, 'provide the full tested Git commit').toMatch(/^[a-f\d]{40}$/)
   const release = await request.get('/api/profile/revision')
   expect(release.status()).toBe(200)

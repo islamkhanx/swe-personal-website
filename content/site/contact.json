@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "supportedLocales": [
+    "kk",
+    "ru",
+    "en"
+  ],
+  "id": "CNT-SITE-09",
+  "classification": "public",
+  "sourceIds": [
+    "SRC-SITE-07"
+  ],
+  "url": "https://github.com/islamkhanx",
+  "heading": {
+    "en": "Contact",
+    "ru": "Контакты",
+    "kk": "Байланыс"
+  },
+  "label": {
+    "en": "Open GitHub profile",
+    "ru": "Открыть профиль GitHub",
+    "kk": "GitHub профилін ашу"
+  },
+  "description": {
+    "en": "GitHub is my public contact point for questions about my work or this website.",
+    "ru": "Если у вас есть вопрос о моей работе или об этом сайте, мой публичный контакт — профиль на GitHub.",
+    "kk": "Жұмысым немесе осы сайт туралы сұрақтарыңыз болса, GitHub профилім арқылы хабарласа аласыз."
+  }
+}

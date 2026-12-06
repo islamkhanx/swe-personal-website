@@ -16,7 +16,7 @@ Keep **completed subjects** separate from **subjects studied**. The three verifi
 
 The documentation supplies GPA figures in [English](content/education-gpa.png), [Russian](content/education-gpa-ru.png) and [Kazakh](content/education-gpa-kk.png), with a [data table](content/education-gpa.csv) and [reproducible figure source](../scripts/render-education-gpa.py). When integrating them, provide equivalent live localized captions and a readable text/data alternative; important values and qualifications must remain available without relying on colour or the image alone. The ten finalized semesters end with the owner-confirmed spring 2026 **0.00**. An unreported autumn 2026 value is excluded, not drawn as zero. Keep cumulative GPA **2.60** distinct from the unweighted five-term means **3.616 / 1.226** (displayed **3.62 / 1.23**) and their **2.39-point** difference. The April 2024 Kaspi.kz start is a temporal reference; the chart does not prove a causal effect of work on grades.
 
-The owner authorized these selected grades and the anecdote. The course brief's no-grades restriction remains an unresolved assessment conflict, with no teacher waiver recorded; see [the education baseline](requirements.md#content-baseline--education-section) and D-21. This does not authorize the transcript itself, other academic details or a blanket change in publication boundaries. Figures and copy are a handoff, not an implemented website section. A school summary, training-camp activity and public aspirations are supplied below. Exact school identity, additional interests, contact, protected facts, final imagery and exact translation review remain open.
+The owner authorized these selected grades and the anecdote. The course brief's no-grades restriction remains an unresolved assessment conflict, with no teacher waiver recorded; see [the education baseline](requirements.md#content-baseline--education-section) and D-21. This does not authorize the transcript itself, other academic details or a blanket change in publication boundaries. The profile now renders the approved localized figures and accessible table. A school summary, training-camp activity and public aspirations are supplied below. Exact school identity, final imagery and owner translation review remain open. The owner chose running, swimming and GitHub contact. Both protected sections are intentionally empty.
 
 ## Profile and T2 handoff
 
@@ -266,6 +266,10 @@ Prefer bounded in-memory audio processing. Ensure the selected browser-upload an
 
 If an engine requires written audio, preserve the accepted rule: encrypt before writing, delete after transcription or abandoned processing, and independently clean crash leftovers within 15 minutes. Do not store raw audio in PostgreSQL queue arguments, backups or logs. Verify speech-provider retention separately. TC-08 needs an actual controlled-crash check.
 
+## Profile implementation boundary
+
+[ISL-13](personal-info-contact/README.md) owns the public Vue build for the localized profile, project directory, contact and privacy pages, plus an authenticated read-only HTTP endpoint for fixed additional background and plans. Service teams own their project-detail/app routes. The standalone profile host can pass those links to independently running peers using their configured origins. The common site can instead mount the feature router and pre-rendered pages alongside the other workstreams.
+
 ## Sitemap and wireframe brief
 
 Use equivalent `kk`, `ru` and `en` routes. Changing UI language preserves the current page/work item; it does not regenerate saved content.
@@ -354,7 +358,7 @@ The proposed palette calculates at 14.72–16.64:1 for primary text on the three
 | Q-07 · Editable storyboard scene fields | Exact fields remain open under the accepted editable-storyboard requirement; Q-16 clarified the fixed profile, not scene controls |
 | Q-08 · Interview preparation and interaction | Open |
 | Q-09 · Visual direction and navigation | Revised by the owner: Palantir/Bloomberg interface cues with Linear-like restraint. Graphite interface modules replace the warm illustrated draft; Profile / Projects / Contact and Open app resolve the navigation ambiguity |
-| Q-10 · Exact public/protected facts, assets and contact destination | Work and KBTU education facts supplied; selected grades are owner-authorized under D-21 with the course-brief conflict unresolved. School summary, training camps and public goals supplied under D-22. Exact school identity/unclear scores, additional interests, protected facts, contact/assets and translation review remain open |
+| Q-10 · Exact public/protected facts, assets and contact destination | Work and KBTU education facts supplied; selected grades are owner-authorized under D-21 with the course-brief conflict unresolved. School summary, training camps and public goals supplied under D-22. Running, swimming and GitHub contact were selected during ISL-13. Both protected fields stay empty. Exact school identity, unclear scores, remaining assets and owner translation review are open |
 | Q-11 · Existing engine contracts and deployment readiness | Inspect before selecting adapters |
 | Q-12 · Deployment arrangement and concrete monthly cost | Open; PostgreSQL-only topology selected |
 | Q-13 · Queue/state feasibility | Resolved at design level: PostgreSQL + Procrastinate; runtime validation pending |

@@ -74,8 +74,7 @@ test('PC-05 · public contact destination and privacy are reachable in all local
   for (const locale of locales) {
     await page.goto('/' + locale + '/contact')
     await expect(page.locator('main h1')).toHaveText(route.heading[locale])
-    if (route.url) await expect(page.locator('main a').filter({ hasText: route.label[locale] })).toHaveAttribute('href', route.url)
-    else await expect(page.locator('main')).toContainText(route.unavailable[locale])
+    await expect(page.locator('main a').filter({ hasText: route.label[locale] })).toHaveAttribute('href', route.url)
     await expect(page.locator('form, main input, main textarea')).toHaveCount(0)
     await page.locator('main a[href="/' + locale + '/privacy"]').click()
     await expect(page.locator('main')).toContainText(source('site/privacy.json').sections[1].text[locale])
@@ -174,7 +173,7 @@ test('PC-20 · published education chart, data and source qualifications match',
     await details.locator('summary').click()
     const chart = details.getByRole('img', { name: education.chart.alt[locale] })
     await expect(chart).toBeVisible()
-    expect(await chart.evaluate(img => img.complete && img.naturalWidth > 0)).toBeTruthy()
+    await expect.poll(() => chart.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true)
     await expect(details.locator('tbody tr')).toHaveCount(education.semesterGpas.terms.length)
     await expect(details.locator('tbody tr').last()).toContainText(education.labels.unreported[locale])
     await expect(details).toContainText(education.gpaWorkComparison.interpretation[locale])

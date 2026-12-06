@@ -1,0 +1,16 @@
+{
+  "name": "swe-personal-info-contact",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build && vite build --ssr src/render.js --outDir .ssr && node scripts/prerender.mjs"
+  },
+  "dependencies": {
+    "vue": "3.5.47",
+    "@vue/server-renderer": "3.5.47"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "5.2.4",
+    "vite": "6.4.6"
+  }
+}

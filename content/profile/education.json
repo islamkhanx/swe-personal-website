@@ -22,7 +22,11 @@
     "sourceHandling": "Raw recording, frames, identifiers, full transcript, unselected individual grades and the dashboard credit total remain outside the public repository and website.",
     "repositoryDestination": "https://github.com/islamkhanx/swe-personal-website",
     "destinationApproval": "Owner explicitly approved the prepared education copy, ten semester GPAs, cumulative GPA, PP2 anecdote and derived charts/CSV for this public repository on 2026-12-06.",
-    "approvalSourceId": "SRC-EDU-07"
+    "approvalSourceId": "SRC-EDU-07",
+    "websiteApproval": {
+      "sourceId": "SRC-SITE-07",
+      "scope": "Owner selected the previously approved GPA chart, table and PP2 anecdote for the website. The course-brief conflict remains unresolved."
+    }
   },
   "labels": {
     "education": {

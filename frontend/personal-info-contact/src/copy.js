@@ -1,0 +1,65 @@
+// Shared UI labels. Long-form facts live in content/profile and content/site.
+export const languages = { kk: 'Қазақша', ru: 'Русский', en: 'English' }
+
+const rows = {
+  profile: ['Profile', 'Профиль', 'Мен туралы'],
+  projects: ['Projects', 'Проекты', 'Жобалар'],
+  contact: ['Contact', 'Контакты', 'Байланыс'],
+  privacy: ['Privacy', 'Конфиденциальность', 'Құпиялық'],
+  mainNav: ['Main navigation', 'Основная навигация', 'Негізгі навигация'],
+  language: ['Language', 'Язык', 'Тіл'],
+  skip: ['Skip to content', 'Перейти к содержанию', 'Мазмұнға өту'],
+  contents: ['On this page', 'На этой странице', 'Осы бетте'],
+  selected: ['Selected projects', 'Избранные проекты', 'Таңдаулы жобалар'],
+  background: ['Background', 'Образование', 'Білім жолы'],
+  interests: ['Interests & activities', 'Интересы и занятия', 'Қызығушылықтар мен сабақтан тыс істер'],
+  achievements: ['Work & achievements', 'Работа и достижения', 'Жұмыс және жетістіктер'],
+  plans: ['Future plans', 'Планы', 'Алдағы жоспарлар'],
+  view: ['View project', 'О проекте', 'Жобаны көру'],
+  open: ['Open app', 'Открыть приложение', 'Қолданбаны ашу'],
+  concept: ['Interface concept', 'Концепт интерфейса', 'Интерфейс үлгісі'],
+  storyboard: ['Storyboard', 'Раскадровка', 'Кадрлық жоспар'],
+  dialogue: ['Interview', 'Интервью', 'Сұхбат'],
+  scenes: ['Scenes', 'Сцены', 'Көріністер'],
+  preview: ['Scene preview', 'Просмотр сцены', 'Көріністі қарау'],
+  book: ['Find a book', 'Найти книгу', 'Кітапты табу'],
+  reserve: ['Reserve a copy', 'Забронировать', 'Брондау'],
+  collect: ['Collect the book', 'Забрать книгу', 'Кітапты алып кету'],
+  sec: ['s', 'с', 'с'],
+  question: ['Practice question', 'Вопрос для практики', 'Жаттығу сұрағы'],
+  feedback: ['Feedback', 'Обратная связь', 'Кері байланыс'],
+  wave: ['Illustrative waveform', 'Пример звуковой волны', 'Дыбыс толқынының үлгісі'],
+  detail: ['Read role details', 'Подробнее о роли', 'Лауазым туралы толығырақ'],
+  periods: ['Semester', 'Семестр', 'Семестр'],
+  gradeRecord: ['Semester results and the PP2 story', 'Результаты по семестрам и история с PP2', 'Семестр нәтижелері және PP2 оқиғасы'],
+  backgroundReader: ['More about my background', 'Подробнее о моём опыте', 'Тәжірибем туралы толығырақ'],
+  plansReader: ['More about my plans', 'Подробнее о моих планах', 'Жоспарларым туралы толығырақ'],
+  reader: ['Sign in to read additional background and plans.', 'Войдите, чтобы увидеть дополнительные сведения и планы.', 'Қосымша мәліметтер мен жоспарларды көру үшін аккаунтқа кіріңіз.'],
+  signin: ['Sign in with Google', 'Войти с Google', 'Google арқылы кіру'],
+  signout: ['Sign out', 'Выйти', 'Шығу'],
+  signUnavailable: ['Google sign-in is unavailable in this preview.', 'Вход через Google недоступен в этой версии.', 'Бұл нұсқада Google арқылы кіру қолжетімсіз.'],
+  empty: ['There are no additional details published here yet.', 'Здесь пока нет дополнительных сведений.', 'Мұнда әзірге қосымша мәлімет жарияланбаған.'],
+  loading: ['Loading details…', 'Загрузка сведений…', 'Мәліметтер жүктелуде…'],
+  readerError: ['The additional details could not be loaded.', 'Не удалось загрузить дополнительные сведения.', 'Қосымша мәліметтерді жүктеу мүмкін болмады.'],
+  tryAgain: ['Try again', 'Попробовать снова', 'Қайталап көру'],
+  serviceOffline: ['Project preview unavailable', 'Предпросмотр проекта недоступен', 'Жобаны алдын ала қарау қолжетімсіз'],
+  serviceOfflineCopy: ['This project runs in a separate app. Its preview is currently unavailable here.', 'У проекта отдельное приложение. Сейчас его предпросмотр здесь недоступен.', 'Жоба бөлек қолданбада жұмыс істейді. Қазір оны осы жерден алдын ала қарау мүмкін емес.'],
+  returnProfile: ['Back to profile', 'Вернуться к профилю', 'Профильге оралу'],
+  missing: ['Page not found', 'Страница не найдена', 'Бет табылмады'],
+  missingCopy: ['This address does not point to a portfolio page.', 'По этому адресу нет страницы портфолио.', 'Бұл мекенжайда портфолио беті жоқ.'],
+  readPrivacy: ['Read the privacy notice', 'Прочитать о конфиденциальности', 'Құпиялық туралы оқу'],
+  contactShort: ['Find me on GitHub.', 'Мой профиль на GitHub.', 'Менің GitHub профилім.'],
+  publicDesc: ['Profile, education and projects of Islamkhan Serikbayev.', 'Образование, опыт и проекты Исламхана Серикбаева.', 'Исламхан Серікбаевтың білімі, тәжірибесі және жобалары.'],
+  projectsDesc: ['Explore the storyboard editor and the voice interview platform.', 'Раскадровка и тренажёр голосовых интервью.', 'Кадрлық жоспар редакторы және дауыстық сұхбат платформасы.'],
+  noticeDesc: ['How information is handled in the portfolio and its tools.', 'Как обрабатывается информация в портфолио и его инструментах.', 'Портфолио мен оның құралдарында ақпарат қалай өңделеді.'],
+  contactPrivacy: ['You can browse this profile without an account. The contact link opens GitHub. This website does not collect or send a contact message.', 'Профиль можно читать без аккаунта. Ссылка для связи ведёт на GitHub. Этот сайт не собирает и не отправляет сообщения для связи.', 'Профильді аккаунтсыз оқи аласыз. Байланыс сілтемесі GitHub-қа апарады. Бұл сайт байланыс хабарламаларын жинамайды және жібермейді.'],
+  termHistory: ['Academic history', 'Академическая история', 'Академиялық тарих'],
+  footerNav: ['Footer navigation', 'Навигация внизу страницы', 'Төменгі навигация'],
+  readerPage: ['Reader access', 'Доступ для читателей', 'Оқырманға арналған бөлім']
+}
+
+export function copyFor(locale) {
+  const index = ['en', 'ru', 'kk'].indexOf(locale)
+  if (index < 0) throw new Error('Unsupported portfolio language')
+  return Object.fromEntries(Object.entries(rows).map(([key, values]) => [key, values[index]]))
+}

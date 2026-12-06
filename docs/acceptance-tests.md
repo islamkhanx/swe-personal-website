@@ -6,7 +6,11 @@ The [design draft](design.md) maps the PostgreSQL-only application storage/queue
 
 The profile is one static, authored page belonging to the owner. Q-16 is resolved: the profile has no MCP interface or runtime editor. TC-13 covers the fixed public/protected content boundary; TC-26 covers side-project MCP permissions and the absence of profile tools/resources. The accepted live-tool tests remain planned. No test is marked passed by this revision.
 
-The [work](content/work-experience.md) and [education](content/education.md) content handoffs provide source material for the existing checks. The education chart is a documentation artifact awaiting website integration. The owner-authorized selected grade disclosure is distinct from the original course brief's no-grades restriction; no teacher waiver is recorded. TC-11 records that unresolved assessment condition. All 26 runtime acceptance checks remain **Planned**.
+The [work](content/work-experience.md) and [education](content/education.md) content handoffs provide source material for the existing checks. The local profile includes the localized education chart and data table. The owner-authorized selected grade disclosure is distinct from the original course brief's no-grades restriction; no teacher waiver is recorded. TC-11 records that unresolved assessment condition. All 26 runtime acceptance checks remain **Planned**.
+
+## Personal profile and contact results
+
+The [profile matrix](personal-info-contact/traceability.md) maps every site criterion to its test, owner and scoped result. The [run record](personal-info-contact/evidence.md) includes the three-engine browser observations, backend cases and production-build screenshots. Hosted TC results stay pending under the owner’s decision to test locally.
 
 ## Portfolio visitors
 

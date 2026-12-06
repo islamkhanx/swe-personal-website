@@ -1,4 +1,5 @@
 """Exercise the real HTTP reader with disposable signed session tokens and authored fixtures."""
+from html.parser import HTMLParser
 import json
 import os
 import tempfile
@@ -122,6 +123,72 @@ class ProfileAccessTests(unittest.TestCase):
             contents = f.read_text(encoding="utf-8")
             for marker in ("PRIVATE_FIXTURE_", "PRIVATE_PLANS_", "SRC-EDU-01", "classification", "evidenceNote"):
                 self.assertNotIn(marker, contents, str(f))
+
+
+class ExtractText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.pieces = []
+
+    def handle_data(self, data):
+        self.pieces.append(data)
+
+
+class PublicProfileTests(unittest.TestCase):
+    def test_pc25_public_html_preserves_all_localized_approved_facts(self):
+        root = Path(__file__).resolve().parents[2] / "content"
+        overview = json.loads((root / "profile/overview.json").read_text())
+        education = json.loads((root / "profile/education.json").read_text())
+        work = json.loads((root / "profile/work.json").read_text())
+        privacy = json.loads((root / "site/privacy.json").read_text())
+        with TestClient(create_app()) as client:
+            for lang in LOCALES:
+                with self.subTest(lang=lang):
+                    document = ExtractText()
+                    document.feed(client.get(f"/{lang}/").text)
+                    content = " ".join(document.pieces)
+                    for item in overview["items"]:
+                        if item["kind"] == "future_plans":
+                            for goal in item["goals"]:
+                                self.assertIn(goal["text"][lang], content)
+                        else:
+                            self.assertIn(item["text"][lang], content)
+                    for role in work["employment"][0]["roles"]:
+                        for fact in role["highlights"]:
+                            self.assertIn(fact["text"][lang], content)
+                    for subject in education["selectedCompletedSubjects"]:
+                        self.assertIn(subject["name"][lang], content)
+                        self.assertIn(subject["description"][lang], content)
+                    for field in ("context", "interpretation", "text"):
+                        self.assertIn(education["gpaWorkComparison"][field][lang], content)
+                    self.assertIn(education["cumulativeGpa"]["note"][lang], content)
+                    self.assertIn(education["pp2Anecdote"]["text"][lang], content)
+                    self.assertIn(work["training"][0]["evaluationNote"]["text"][lang], content)
+                    notice = ExtractText()
+                    notice.feed(client.get(f"/{lang}/privacy").text)
+                    for section in privacy["sections"]:
+                        self.assertIn(section["text"][lang], " ".join(notice.pieces))
+
+    def test_pc26_service_handoff_serves_only_its_configured_origin(self):
+        for peer, demo, app_route in (("INTERVIEW", "interview", "interviews"), ("STORYBOARD", "storyboard", "storyboards")):
+            name = f"PROFILE_{peer}_ORIGIN"
+            with patch.dict(os.environ, {name: "https://peer.example"}), TestClient(create_app()) as client:
+                for lang in LOCALES:
+                    for route in (f"/{lang}/projects/{demo}", f"/{lang}/app/{app_route}"):
+                        response = client.get(route, follow_redirects=False)
+                        self.assertEqual(response.status_code, 307)
+                        self.assertEqual(response.headers["location"], "https://peer.example" + route)
+            with patch.dict(os.environ, {name: ""}), TestClient(create_app()) as client:
+                response = client.get(f"/ru/projects/{demo}")
+                self.assertEqual(response.status_code, 503)
+                self.assertIn("Предпросмотр проекта недоступен", response.text)
+            with patch.dict(os.environ, {name: "http://invalid.example"}), self.assertRaises(ValueError):
+                create_app()
+
+    def test_pc27_public_directory_rejected_for_private_reader_file(self):
+        path = Path(__file__).resolve().parents[2] / "frontend/personal-info-contact/dist/_profile/reader.json"
+        with patch.dict(os.environ, {"PROFILE_DETAILS_FILE": str(path)}), self.assertRaises(ValueError):
+            create_app()
 
 
 if __name__ == "__main__":

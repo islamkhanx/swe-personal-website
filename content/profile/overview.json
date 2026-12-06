@@ -49,6 +49,24 @@
       "editorialLimit": "Exact school name/city and IELTS/Olympiad results were unclear in the transcribed message; do not infer them."
     },
     {
+      "id": "CNT-SITE-05",
+      "classification": "public",
+      "kind": "interests",
+      "sourceIds": [
+        "SRC-SITE-07"
+      ],
+      "heading": {
+        "en": "Interests",
+        "ru": "Интересы",
+        "kk": "Қызығушылықтар"
+      },
+      "text": {
+        "en": "Outside work and university, I enjoy running and swimming.",
+        "ru": "Вне работы и учёбы я увлекаюсь бегом и плаванием.",
+        "kk": "Жұмыс пен оқудан тыс уақытта жүгірумен және жүзумен айналысамын."
+      }
+    },
+    {
       "id": "CNT-SITE-06",
       "classification": "public",
       "kind": "extracurricular_activities",
@@ -144,23 +162,11 @@
       "contentId": "CNT-SITE-03"
     },
     {
-      "classification": "public_intended",
-      "state": "public_interest_selection_not_yet_supplied",
-      "value": null,
-      "contentId": "CNT-SITE-05"
-    },
-    {
       "classification": "private",
       "audience": "all_authenticated_readers",
       "state": "facts_not_supplied_public_file_contains_metadata_only",
       "value": null,
       "contentId": "CNT-SITE-08"
-    },
-    {
-      "classification": "public_intended",
-      "state": "professional_contact_destination_not_confirmed",
-      "value": null,
-      "contentId": "CNT-SITE-09"
     }
   ],
   "publicationApproval": {

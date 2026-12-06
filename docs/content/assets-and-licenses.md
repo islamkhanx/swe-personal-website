@@ -77,3 +77,13 @@ The source inspection found **seven SVGs and seven PNGs**, grouped above into se
 The three chart SVGs and three of the four wireframe SVGs parsed as XML. The archived warm SVG's duplicate-attribute issue is recorded in MAT-SITE-03; the file was not altered by this rights audit. File presence, provenance and licensing records are separate from implementation accessibility, product functionality and runtime test results.
 
 When an asset changes, preserve its material ID if it is a new revision of the same item, update the exact paths and source/version, and recheck permission scope and metadata. Give a genuinely new material a new `MAT-SITE` ID. Add a versioned dependency/license inventory when application packages are selected; the absence of an application manifest today must not be presented as a completed dependency audit for a future release.
+
+## ISL-13 implementation materials
+
+The design-stage inventory above describes the earlier revision. The profile uses original CSS interface illustrations, a decorative book and an illustrative waveform, plus the existing authorized education PNGs. Fonts come from the device. The [two captured views](../personal-info-contact/evidence.md) show the public local implementation.
+
+| Material | Source and use | Licensing and attribution |
+| --- | --- | --- |
+| MAT-PC-01 | Project-authored interface geometry and screenshots of public pages | Created for this project. No third-party screenshot, recording or font file is included. |
+| MAT-PC-02 | Vue runtime and Vite build | MIT. The public build copies the installed distributions’ notices to `/_profile/vue-license.txt` and `/_profile/vite-license.txt`. See the feature package lock. |
+| MAT-PC-03 | Playwright and axe-core, used for local checks | Playwright is Apache-2.0; axe-core is MPL-2.0. They stay in the test installation. The standalone production host serves public build assets only. |

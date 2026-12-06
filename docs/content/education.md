@@ -216,3 +216,7 @@ The ownerâ€™s latest request changes the selected content, while the assignmentâ
 The chart uses newly drawn lines, markers, labels and a shaded joining-semester period. It copies no university interface, employer branding or third-party illustration. SVG files retain text with a font-family reference; no font file is redistributed. The CSV preserves the unreported term as an empty GPA value. Figures and the CSV can be regenerated from the structured content with `python scripts/render-education-gpa.py` (Python 3 and Matplotlib).
 
 This is authored content for FR-02 and the existing long profile, alongside the work section. A physics-focused school summary and training-camp activity are now in the [profile handoff](profile-overview.md). Exact school identity, unclear IELTS/olympiad figures and other unprovided profile facts remain pending. Owner language review, the coursework conflict and hosted acceptance checks remain open. All 26 runtime checks remain Planned.
+
+## Website publication
+
+The owner also selected the chart, table and PP2 anecdote for the website during ISL-13. The public profile includes the three localized charts, text alternatives and the missing-term explanation. The original coursework restriction remains unresolved. [Implementation evidence](../personal-info-contact/evidence.md)

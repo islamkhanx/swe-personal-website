@@ -40,7 +40,7 @@ The final data-processing details are not yet settled. Before launch, this notic
 
 ### Privacy questions
 
-The contact route for privacy questions and the process for requests to remove saved work are still being defined. They must be added before account features go live.
+Use the GitHub profile on the contact page for general privacy questions. Keep personal details out of public GitHub discussions. The process for requests about saved work is still being defined.
 
 ## Русский
 
@@ -74,7 +74,7 @@ The contact route for privacy questions and the process for requests to remove s
 
 ### Вопросы о конфиденциальности
 
-Канал для вопросов о конфиденциальности и порядок обработки запросов на удаление сохранённых данных ещё определяются. Они должны быть добавлены до запуска функций аккаунта.
+По общим вопросам о конфиденциальности используйте профиль GitHub на странице контактов. Не публикуйте личные сведения в открытых обсуждениях GitHub. Порядок обработки запросов о сохранённых работах ещё определяется.
 
 ## Қазақша
 
@@ -108,7 +108,7 @@ Google аккаунты арқылы Clerk көмегімен кіру жосп�
 
 ### Құпиялық туралы сұрақтар
 
-Құпиялық туралы сұрақтарға арналған байланыс арнасы және сақталған деректерді жою туралы сұрауларды қарау тәртібі әлі анықталып жатыр. Олар аккаунт мүмкіндіктері іске қосылғанға дейін қосылуы тиіс.
+Құпиялық туралы жалпы сұрақтар үшін байланыс бетіндегі GitHub профилін пайдаланыңыз. GitHub-тағы ашық талқылауларға жеке мәлімет жазбаңыз. Сақталған жұмыстар туралы сұрауларды қарау тәртібі әлі анықталып жатыр.
 
 ## Prelaunch completion record
 
@@ -117,7 +117,7 @@ The current content documents the planned data handling and unresolved decisions
 | ID | Unresolved item | Required evidence or decision | Status |
 | --- | --- | --- | --- |
 | PRIVACY-GATE-01 | Data recipients and purposes | Record actual hosting, Clerk/Google, AI, speech-to-text and text-to-speech services, fields sent to each, purpose, processor locations and current provider retention/training settings. Do not infer provider deletion from application deletion. | Pending |
-| PRIVACY-GATE-02 | Retention and requests | Choose and document saved-work, logs and backup retention; deletion/request workflow; account closure treatment; and a working privacy contact route. | Pending |
+| PRIVACY-GATE-02 | Retention and requests | Choose and document saved-work, logs and backup retention; deletion/request workflow; account closure treatment; and private handling of removal requests. The public GitHub contact route is available for general questions. | Partially specified |
 | PRIVACY-GATE-03 | Cookies and analytics | Inspect the implemented site and authentication flow. Describe cookies and browser storage actually used and any analytics that is enabled. | Pending |
 | PRIVACY-GATE-04 | Access and audio evidence | Run TC-08, TC-13, TC-14 and TC-26 on the release candidate, covering application audio deletion/encryption and guest, signed-in, per-account and agent access boundaries. | Pending |
 | PRIVACY-GATE-05 | Final multilingual publication | Reconcile the notice with the implemented data flow, replace the development-state text with verified wording, complete owner language review and run TC-11, TC-20 and TC-23 before marking this notice ready. | Pending |
