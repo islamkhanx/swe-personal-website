@@ -9,7 +9,11 @@ I’m building this site for **portfolio visitors** who already know me or are d
 
 Both tools will work in Kazakh, Russian and English. Running either tool requires sign-in. Creators can return to the same storyboard after a retry. Candidates can resume an interrupted interview and later reopen its text questions, completed answers and final assessment in their private history. Any temporary audio must be encrypted and deleted after transcription. Cleanup after a worker crash must finish within 15 minutes.
 
-[Requirements and scope](docs/requirements.md) · [Acceptance tests by audience](docs/acceptance-tests.md) · [Agile backlog](https://linear.app/islamkhanx/project/swe-personal-website-1be25c688f77) · [Repository instructions](AGENTS.md)
+[Requirements and scope](docs/requirements.md) · [Design draft and Q&A](docs/design.md) · [Acceptance tests by audience](docs/acceptance-tests.md) · [Agile backlog](https://linear.app/islamkhanx/project/swe-personal-website-1be25c688f77) · [Repository instructions](AGENTS.md)
+
+## Technical baseline
+
+The owner selected PostgreSQL for durable records, Redis for transient state and queues, a static Vue frontend, and FastAPI with FastMCP for agent access on 6 December 2026. Design is in progress. The architecture details, access choices and user-interface direction are recorded as proposals or open questions in the design draft. Build and run commands will be added with the implementation.
 
 ## How the project is delivered
 
@@ -24,3 +28,4 @@ The course brief is attached to the Linear project as `pasted.md`. Its requireme
 ## Review and handoff
 
 The site also serves as my KBTU software engineering submission. The assessor starts with the demo file, locates the required topics on my public profile, signs in to test private profile sharing and traces the release to its evidence. The submission includes the report, source link, AI evidence PDF and demo text file. Use the private submission channel for any dedicated test credentials required by the course. This GitHub repository is public.
+

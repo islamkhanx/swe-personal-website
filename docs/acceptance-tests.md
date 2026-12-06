@@ -2,6 +2,8 @@
 
 Use this register to follow a product goal from design to the check on the hosted release. The [requirements](requirements.md#user-stories-and-acceptance-criteria) define the stories and acceptance criteria. Each row below has a stable test ID. When a check runs, record the result, revision, language, device or browser, and a link to the observed evidence. For a failure, link the defect and its retest.
 
+The [design draft](design.md) maps the selected PostgreSQL, Redis, Vue and FastAPI/FastMCP stack to these checks. The technology selection does not change the existing acceptance IDs or record any test as passed. MCP-specific checks remain proposed until its audience and tool capabilities are decided.
+
 ## Portfolio visitors
 
 A portfolio visitor starts at home to learn about the owner, explore the work or get in touch. The design and prototype cover the paths from home to the profile, demos and contact. [Design (ISL-7)](https://linear.app/islamkhanx/issue/ISL-7/review-the-content-inventory-access-model-and-website-design) · [Public portfolio (ISL-13)](https://linear.app/islamkhanx/issue/ISL-13/build-the-public-portfolio-project-demos-and-contact-route)
@@ -83,3 +85,4 @@ Use these owner-selected times as QA references when running TC-21 on the hosted
 | Preview a scene edit | Creator applies an edit | The preview shows the changed detail | 2 seconds |
 | Continue a voice interview | Candidate finishes speaking | First audible speech of the next question | 3 seconds |
 | Finish a voice interview | Candidate finishes the interview | The saved final assessment is visible | 10 seconds |
+

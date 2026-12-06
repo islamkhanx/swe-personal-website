@@ -63,12 +63,19 @@ The owner withdrew the percentile/concurrency release benchmark. The four respon
 
 The candidate can reopen the questions, completed answers in order and final assessment together after signing back in or after redeployment. Completed turns survive interruption exactly once. A creator who retries the same note submission recovers the same job and a single saved storyboard on success. Sharing a profile grants its recipient access to that profile alone. Each turn’s temporary audio must be encrypted if written, deleted after transcription and cleared within 15 minutes of a worker crash.
 
+### 5. Design-stage stack decision
+
+At the start of the design stage, the owner said: “Ok let’s proceed to design stage of website, make qa of that I ipen questions and decisions to apply. As baseline - PG for db, redis for state and queues, static vue app for front end, fastapi for backend with fastmcp for agents to use”.
+
+PostgreSQL is now selected. Redis is selected for state and queues; the frontend is a static Vue application; the backend is FastAPI with FastMCP for agents. This later instruction supersedes the earlier open-database answer in section 4. The [design draft](design.md) records the initial architecture, proposed decisions and staged Q&A. The remaining architecture details are proposals until resolved; starting design does not record a completed teacher review.
+
 ## Handoff and open decisions
 
 The baseline contains 18 functional requirements, 10 non-functional requirements and seven stories. Each of the 18 acceptance criteria maps to a planned test. Seven additional quality checks bring the register to 25. AC-17 / TC-24 covers a lost storyboard acknowledgment and retry. AC-18 / TC-25 covers an interrupted interview and reconnect. The website tests and teacher checkpoints await execution and review.
 
-Still open are who may edit each profile, visibility granularity and defaults, the OAuth provider, how a member selects or removes a sharing recipient, the approved contact destination, publishable biographical facts and assets, and the durable storage engine. The coursework privacy and publication boundaries apply to both demos and release evidence.
+Still open are who may edit each profile, visibility granularity and defaults, the OAuth provider, how a member selects or removes a sharing recipient, the approved contact destination, and publishable biographical facts and assets. The database engine is now PostgreSQL. The design Q&A also covers agent access, service integration, page structure, visual direction and deployment details. The coursework privacy and publication boundaries apply to both demos and release evidence.
 
 The project plan has two iterations and five checkpoints covering requirements, design, prototype, quality and launch. The requirements document carries the risks, exclusions and mandatory coursework deliverables. Linear tracks scope (ISL-5), requirements (ISL-6), design (ISL-7), integration (ISL-8), QA (ISL-9), release (ISL-10), storyboard (ISL-11), interview (ISL-12) and public portfolio (ISL-13).
 
 [Requirements and risk register](https://github.com/islamkhanx/swe-personal-website/blob/main/docs/requirements.md) · [Acceptance tests](https://github.com/islamkhanx/swe-personal-website/blob/main/docs/acceptance-tests.md) · [Linear requirements task](https://linear.app/islamkhanx/issue/ISL-6)
+

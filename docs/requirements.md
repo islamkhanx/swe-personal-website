@@ -1,6 +1,6 @@
 # Requirements and release scope
 
-**Owner interview, 6 December 2026 · Requirements checkpoint**
+**Owner interview, 6 December 2026 · Requirements baseline with design-stage stack decision**
 
 My website introduces me through the things I build. Alongside my portfolio, visitors will be able to plan a video from notes or practice an interview aloud. Both tools will support Kazakh, Russian and English.
 
@@ -130,7 +130,7 @@ Each row names the features it protects and the [checks that will verify it](acc
 | NFR-06 | Service responsiveness | Return a durable job ID when the note is accepted so the creator can leave the editor while generation runs. Scene previews reflect edits as the creator works. Each spoken answer advances to the next question or the final assessment. | FR-14, FR-15, FR-17, FR-18 | Time generation, preview updates, the next spoken question and the saved assessment in a [normal session](acceptance-tests.md#service-response-times). TC-04, TC-05, TC-21, TC-24 |
 | NFR-07 | Maintainability | Keep setup, configuration, build and test commands in the README. Version the editable design sources. Separate content and translations from presentation where practical. | FR-01 through FR-18 | Build and run the documented tests from a clean checkout without manual fixes. TC-12, TC-22 |
 | NFR-08 | Language quality | Carry the selected language through the UI, storyboard generation, spoken interview and final feedback. Switching languages preserves the current topic. Use UTF-8 and the correct page language. | FR-07, FR-08, FR-14, FR-15, FR-18 | Use one approved note and one scripted interview per language. Check a source detail in the storyboard, a real answer in the feedback, and the language of both outputs. TC-09, TC-10, TC-23 |
-| NFR-09 | Durable storage and recovery | Interview sessions, text questions and completed answers, final assessments, storyboard jobs and results, profiles and sharing grants must survive a service restart or redeploy. Reconnecting restores completed turns in order. Retrying a storyboard submission reuses its job and result. The database choice is open. | FR-09, FR-11, FR-12, FR-13, FR-14, FR-15, FR-17 | Reopen the candidate’s dialogue with its assessment after a new sign-in, restart and redeploy. Interrupt both tools and check for missing or duplicate work. TC-07, TC-13, TC-24, TC-25 |
+| NFR-09 | Durable storage and recovery | Interview sessions, text questions and completed answers, final assessments, storyboard jobs and results, profiles and sharing grants must survive a service restart or redeploy. Reconnecting restores completed turns in order. Retrying a storyboard submission reuses its job and result. PostgreSQL is the selected database; Redis holds transient state and queues. Recoverable records must not depend on Redis as their only copy. | FR-09, FR-11, FR-12, FR-13, FR-14, FR-15, FR-17 | Reopen the candidate’s dialogue with its assessment after a new sign-in, restart and redeploy. Interrupt both tools and check for missing or duplicate work. TC-07, TC-13, TC-24, TC-25 |
 | NFR-10 | Raw interview audio | Encrypt any temporary audio written during processing. Delete it as soon as the turn is transcribed, or when processing stops for an abandoned or failed answer. Remove leftovers within 15 minutes of a worker crash. Keep raw audio out of logs and account history. | FR-15, FR-17 | Inspect temporary storage and logs after transcription, an interruption and a controlled crash. Record timestamps and item counts without retaining speech. TC-08 |
 
 The access-control threat model covers protected reads and writes, input validation and secret handling. [OWASP authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
@@ -153,7 +153,13 @@ The access-control threat model covers protected reads and writes, input validat
 | Same-day delivery leaves too little time for an independent tester or a teacher checkpoint. | Demonstrate the public portfolio, storyboard edit and interview feedback in iteration one. Use iteration two for independent testing, fixes, release and coursework evidence. Keep unobserved feedback and unrun tests visibly pending. |
 | The hosted demo differs from the reviewed build or is slow to open. | Exercise the public and private journeys on the candidate Render revision. Record any observed startup delay and recheck the final URL and commit. |
 
-Choose durable storage for the records in NFR-09 during design and record its Render cost before selecting a plan. [Render hosting limits](https://render.com/docs/free)
+PostgreSQL was selected at the start of design. Record the PostgreSQL, Redis, API and worker hosting cost before selecting a Render plan. [Render hosting limits](https://render.com/docs/free)
+
+## Design-stage technical baseline
+
+On 6 December 2026 the owner selected **PostgreSQL for the database, Redis for state and queues, a static Vue frontend, and FastAPI with FastMCP for agent access**. This supersedes the earlier decision to leave the database engine open. The functional scope and existing acceptance IDs remain unchanged.
+
+The [design draft and decision queue](design.md) distinguishes these accepted technologies from proposed architecture details. OAuth provider, profile policy, MCP audience and capabilities, service integration, visual direction and hosting configuration remain design decisions. Selecting FastMCP does not authorize agents to bypass account permissions or read another account’s saved work.
 
 ## Open decisions
 
@@ -162,7 +168,8 @@ Choose durable storage for the records in NFR-09 during design and record its Re
 | Who may edit each profile, visibility granularity and initial visibility | Determines the mutation permissions and what a first-time account publishes. | Scope interview |
 | Which OAuth provider and how an owner selects or removes a recipient | Determines the sign-in and sharing paths to demonstrate. | Scope interview |
 | Which public contact destination, biographical facts and assets may be used | Required subjects can be specified now. The owner supplies or approves their actual content. | Requirements and content inventory |
-| Which database or durable storage service to use | The release requires persistence across restarts and redeploys. The database engine remains open. Compare recovery behavior and hosting cost. | Design review |
+| How agents authenticate and which operations MCP exposes | FastMCP is selected. The audience, credentials and allowed tools determine the agent access boundary. | Design Q&A |
+| How the selected stack is deployed and connects to the existing services | PostgreSQL, Redis, static Vue and FastAPI/FastMCP are selected. Service adapters, worker arrangement, browser origin, hosting plans and monthly cost need a concrete design. | Design review |
 
 ## Two-iteration backlog
 
@@ -173,3 +180,4 @@ Linear holds issue status and checkpoint outcomes. The [acceptance test register
 | 1 · Scope and design | Record the [scope decisions (ISL-5)](https://linear.app/islamkhanx/issue/ISL-5/define-the-website-audience-user-goals-and-release-scope), refine [requirements and criteria (ISL-6)](https://linear.app/islamkhanx/issue/ISL-6/turn-the-agreed-scope-into-testable-requirements-and-stories) and review the [content, access model and design (ISL-7)](https://linear.app/islamkhanx/issue/ISL-7/review-the-content-inventory-access-model-and-website-design). | Requirements and design |
 | 1 · Reviewable prototype | [Integrate the personal site and member profiles (ISL-8)](https://linear.app/islamkhanx/issue/ISL-8/build-the-personal-website-with-two-live-services-and-member-profiles). Its three audience tasks cover [public discovery, demos and contact (ISL-13)](https://linear.app/islamkhanx/issue/ISL-13/build-the-public-portfolio-project-demos-and-contact-route), the [editable storyboard (ISL-11)](https://linear.app/islamkhanx/issue/ISL-11/turn-a-note-into-a-saved-editable-storyboard-with-scene-previews) and the [practice interview and assessment (ISL-12)](https://linear.app/islamkhanx/issue/ISL-12/run-a-practice-interview-and-save-the-candidates-assessment). | Prototype |
 | 2 · Verified release | [Test the three audience journeys on the Render candidate (ISL-9)](https://linear.app/islamkhanx/issue/ISL-9/test-portfolio-discovery-storyboard-creation-and-interview-practice), collect feedback and fix defects. [Recheck the public site and both tools, tag the release and submit the coursework (ISL-10)](https://linear.app/islamkhanx/issue/ISL-10/release-the-portfolio-and-both-tools-on-render). | Quality and launch |
+
