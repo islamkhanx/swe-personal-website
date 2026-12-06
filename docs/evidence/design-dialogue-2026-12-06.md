@@ -1,12 +1,12 @@
-# Design dialogue · 6 December 2026
+# Design and content dialogue · 6 December 2026
 
-**Swe Personal Website · ISL-7 · EX-01–EX-10**
+**Swe Personal Website · ISL-7 · EX-01–EX-20**
 
 [Evidence index](README.md) · [Iteration record](design-iterations-2026-12-06.md) · [Current decision register](../design.md)
 
 ## Provenance and scope
 
-This record follows the design conversation from the request to begin design through evidence publication and the later iteration-audit correction. Owner quotations reproduce the available messages, including spelling. Questions quoted back by the owner are identified as such. Assistant material is labelled either an exact excerpt or a condensed summary. Excerpts omit the rest of the response; this is not a full verbatim conversation export.
+This record follows the design conversation from the request to begin design through evidence publication, the later iteration-audit correction, and the work/education content passes. EX-01–EX-10 preserve the earlier design record; EX-11–EX-20 add this T2 content conversation. Owner quotations reproduce the available wording, including spelling; bullet indentation may be normalized for Markdown. Questions quoted back by the owner are identified as such. Assistant material is labelled either an exact excerpt or a condensed summary. Excerpts omit the rest of the response; this is not a full verbatim conversation export.
 
 The date is 6 December 2026 in the project's Asia/Almaty context. Exchange numbers establish sequence; no exact message timestamps are asserted. The earlier requirements interview remains in its [own record](../requirements-interview.md).
 
@@ -273,9 +273,292 @@ Replace the blanket Pending iteration status with **two iterations completed and
 
 **Evidence:** [two completed project iterations](design-iterations-2026-12-06.md#two-completed-project-iterations), [early requirements baseline](https://github.com/islamkhanx/swe-personal-website/blob/76de240c9e7355ab189dbf11dfddd93109cc619a/docs/requirements.md), [service-focused scope revision](https://github.com/islamkhanx/swe-personal-website/commit/07a905baa8605107f9c69ec991a3762e91e96c31) and [remaining delivery work](../requirements.md#remaining-delivery-work).
 
+
+<a id="t2-content-dialogue"></a>
+
+## T2 content dialogue · work and education
+
+EX-11–EX-20 continue the record with the work and education conversation. Exact owner quotations retain the supplied wording and spelling. Earlier clarification questions are available inside the owner's saved question-and-answer replies and are labelled accordingly. Earlier assistant completion text that is not available verbatim is represented by an artifact-backed summary. Raw screenshots, transcript video/frames, account identifiers and unrelated conversation history are excluded.
+
+<a id="ex-11"></a>
+
+## EX-11 · Begin T2 with the work account
+
+**Owner — exact message, excluding the attached image**
+
+> Let’s fill up personal content: T2. Content, privacy and ethics
+> • Prepare a content inventory covering all three supported languages.
+> • Classify personal information as public, private or omitted.
+> • Document the source, ownership, permissions and licensing of external materials.
+> • Prepare a privacy and ethical risk assessment covering oversharing, copyright, fabricated claims, bias in AI-generated content and account security.
+>
+> Let’s start from work: in photo +Kaspi.kz
+> Mar 2024 - Dec 2024(9mo)
+> • Created 2 loan return prediction models from data gathering to deployment and monitoring using uplifts
+> (CATE estimation) that decreased loan default and reduced monthly nonperforming loans
+> • Optimized 15 production models by cutting features, rewriting SQL queries which decreased their inference
+> by 3 times on average, decresing incident count and saving approximately 9 hours of compute time daily
+>
+> Data Science Engineer Trainee Aug 2023 - Jun 2025
+> Avito
+> Studying and replicating real business problems of Avito Tech as trainee, top 50 of 9000 applicants
+> • Relevant Coursework: Advanced Python, Advanced ML, ML system design, Experiments, and Algorithms.
+> • Developed a predictive model API of transaction price recommendaions for car ads that used tabular, image,
+> text data (with medAPE = 4.6%) using Catboost, Scikit-learn, Pytorch, nltk
+> • Developed model for carplate number reader (Acc = 0.95), VINtoParam classifier (Acc = 0.98) with Pytorch
+> • Models for geographic segmentation, category clustering, detection of prohibited goods (AucRog = 0.97)
+> • Planned A/B experiment for reviews feature: found metrics, MDE, duration with attention to restrictions
+
+Bullet indentation is normalized for Markdown; the source wording is retained. The attached career screenshot supplied the five Kaspi role titles and month/year periods. Its pixels were not incorporated into the public content or this evidence record.
+
+**Applied work — artifact-backed summary**
+
+Prepared the work content in Kazakh, Russian and English, with stable content/source IDs, a public/private/omitted inventory, source/rights records and an ethical risk assessment. Preserved Avito as professional training and its metrics as training-project evaluations. The original March date is historical source wording; EX-12 resolves it to April.
+
+**Evidence:** [work copy](https://github.com/islamkhanx/swe-personal-website/blob/8a7956c6cdc3d92a4c62035b8a5745694eca9e54/docs/content/work-experience.md), [structured work content](https://github.com/islamkhanx/swe-personal-website/blob/8a7956c6cdc3d92a4c62035b8a5745694eca9e54/content/profile/work.json) and [CI-01](design-iterations-2026-12-06.md#ci-01).
+
+<a id="ex-12"></a>
+
+## EX-12 · Resolve the first Kaspi start date
+
+**Assistant question — exact text preserved in the owner's reply**
+
+> When did your first Kaspi.kz role (Junior Data Miner) start? Your notes say March 2024; the screenshot says April 2024.
+
+**Owner — exact answer**
+
+> April 2024 — use the screenshot
+
+**Decision and applied correction**
+
+Use **April 2024–December 2024** for Junior Data Miner. Record the correction as SRC-WORK-03. Preserve month/year granularity and omit changing platform duration counters. The later GPA comparison uses the same April start, within Spring 2024.
+
+**Evidence:** [CNT-WORK-05 and SRC-WORK-03](https://github.com/islamkhanx/swe-personal-website/blob/8a7956c6cdc3d92a4c62035b8a5745694eca9e54/docs/content-inventory.md).
+
+<a id="ex-13"></a>
+
+## EX-13 · Supply the later Kaspi responsibilities and outcomes
+
+**Assistant question — exact text preserved in the owner's reply**
+
+> What should we say about your Junior, Middle and Senior ML Engineer roles and your current Team Lead role at Kaspi.kz? Rough notes are enough: main responsibilities and one or two achievements for each period.
+
+**Owner — exact answer**
+
+> Junior -> review auto moderation on Kaspi shop, middle -> call center nlp automations
+> Senior -> Lead and mentored team of 4 engineers in various communications directions including HR, Service Desk,
+> Client requests, Chat, BI initiatives and upheld performance monitoring and production ML standards
+> • Developed and deployed an LLM-powered chat auto-completion system, reducing response latency for client
+> queries by integrating ML workflow including RAG, Guardrails for I/O control, and client’s data injection
+> • Developed previous-dialog summarization service using extractive and abstractive methods, enabling agents to
+> preview conversation histories faster that accelerated resolution times
+> • Co Developed review auto-moderation pipelines that combined NLP models and rule based classifiers
+> • Lead R&D initiatives and collaborated across product, voice, logic, and labeling teams for chat-bot optimization,
+> enhancing efficiency through auto fine-tuning, new intent training, clustering, and pseudo-labeling workflows
+> Truly scaled voice and chat agents improving automation rates by 15-25%, hundreds of free improvements thouthand total
+> Tl -> remade ml processed to reduce hc of da in team from 2->0, made agentic sdlc to increase throughput by 40% in product major iterations without hc increase, now 80 pr a week with software factories
+
+**Applied work — artifact-backed summary**
+
+Filled the Junior, Middle, Senior and Team Lead descriptions while retaining the formal role chronology from the screenshot. Kept co-development distinct from sole authorship, and mentorship under the Senior role. The Team Lead account retains separate measures for dedicated DA allocation, major-iteration throughput and weekly PR volume.
+
+The outcomes remain owner-reported. No measurement windows, layoff/reassignment outcomes, merged-PR counts or actual customer records were inferred. EX-14 resolves the automation unit and capacity abbreviation; the ambiguous larger total is not reproduced as a current result.
+
+**Evidence:** [CNT-WORK-19–30 and SRC-WORK-05–07](https://github.com/islamkhanx/swe-personal-website/blob/8a7956c6cdc3d92a4c62035b8a5745694eca9e54/docs/content-inventory.md), [work risk/claim limits](https://github.com/islamkhanx/swe-personal-website/blob/8a7956c6cdc3d92a4c62035b8a5745694eca9e54/docs/privacy-and-ethics.md).
+
+<a id="ex-14"></a>
+
+## EX-14 · Clarify relative growth and FTE, then complete the work draft
+
+**Assistant questions and owner answers — exact text preserved in the replies**
+
+> For the voice/chat automation improvement of 15–25%, do you mean relative growth or an increase of 15–25 percentage points?
+
+Owner:
+
+> Relative growth of 15–25%
+
+Next assistant question:
+
+> What does “hundreds of free improvements, thousand total” refer to—improvements shipped, engineering hours saved, automated scenarios, or something else? A rough explanation is enough.
+
+Owner:
+
+> DFTE
+
+Follow-up question:
+
+> How do you define DFTE here, and does the scale mean hundreds of additional DFTE freed through your work, with roughly 1,000 DFTE in total?
+
+Owner:
+
+> FTE - full time equivalent
+
+**Decision and evidence limit**
+
+Express the automation gain as **relative growth**, never percentage points. Spell out FTE as full-time equivalent and describe the reported result as capacity. The definition answer does not independently confirm every quantity proposed in the question: the larger total, conversion method and timeframe remain unspecified. The authored account omits the ambiguous larger total.
+
+**Published outcome — artifact-backed summary, not a verbatim earlier assistant response**
+
+The work pass was published in [commit 8a7956c](https://github.com/islamkhanx/swe-personal-website/commit/8a7956c6cdc3d92a4c62035b8a5745694eca9e54). Its recorded editorial checks cover 28 public work items, 32 complete localized fields, five Kaspi roles with 14 highlights and six Avito training-project descriptions. The source screenshot and external employer artwork are excluded. These are content checks; no runtime test or teacher review is recorded as passed.
+
+**Evidence:** [work-pass inventory and verification](https://github.com/islamkhanx/swe-personal-website/blob/8a7956c6cdc3d92a4c62035b8a5745694eca9e54/docs/content-inventory.md), [CI-01](design-iterations-2026-12-06.md#ci-01).
+
+<a id="ex-15"></a>
+
+## EX-15 · Add education, the PP2 story and a GPA/work comparison
+
+**Owner — exact message**
+
+> Here is transcript. I was in 1,2,3 years in International School of Economics as Data Science major, then kicked out to become School of It and engineering. Add rumors that I toke PP2 2 times with F though I was ML engineer. Also correlate gpa drop to work
+
+**Input and publication boundary**
+
+The owner supplied an academic-record screen recording. It was inspected as private source evidence; the recording, frames, account identifiers, full transcript and unselected individual marks are not archived here. The quoted colloquial school-change description is owner source wording, not an independently verified institutional finding.
+
+**Applied approach — condensed summary**
+
+Prepared parallel education copy in all three languages. Used neutral school-transition wording, kept the PP2 anecdote in the owner's own humorous voice and aligned the reported semester GPAs with the existing career chronology. The next exchange resolves the transition period and whether the displayed zero is a final result.
+
+**Evidence:** [SRC-EDU-01–03 and education inventory](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/docs/content-inventory.md), [CI-02](design-iterations-2026-12-06.md#ci-02).
+
+<a id="ex-16"></a>
+
+## EX-16 · Confirm autumn 2024 and the final zero result
+
+**Assistant questions — exact text preserved in the owner's reply**
+
+> The recording lists your current programme as Information Systems. Did you move from ISE/Data Science to SITE/Information Systems at the start of the 2024–2025 academic year?
+
+**Owner — exact answer**
+
+> Yes — from autumn 2024
+
+Second assistant question:
+
+> Spring 2025–2026 shows a semester GPA of 0.00. Is that a final result, or does it reflect unfinished/ungraded courses? I need this to avoid treating a placeholder as a real GPA.
+
+**Owner — exact answer**
+
+> Final semester result
+
+**Decision and applied correction**
+
+The biography uses the first three years, 2021–2024, for the owner-reported ISE/Data Science history and **autumn 2024 onward** for SITE/Information Systems. Current Information Systems is visible in the recording. No graduation, formal-expulsion finding or administrative cause is inferred.
+
+Include **Spring 2026's 0.00** as final, supported by the displayed value and this explicit clarification. The separate **Fall 2026 dash remains unreported**, is represented as a missing value and is excluded from calculations. Do not treat these two states as equivalent.
+
+**Evidence:** [education JSON](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/content/profile/education.json), [SRC-EDU-03](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/docs/content-inventory.md).
+
+<a id="ex-17"></a>
+
+## EX-17 · Inspect the evidence and correct the education draft
+
+**Assistant — exact excerpt from the visible progress response**
+
+> The comparison shows a clear overlap: average semester GPA was **3.62 across the five terms before Kaspi**, and **1.23 across the five terms from Spring 2024 onward**. That describes the timing; the transcript cannot establish how much work caused the change.
+
+**Inspection and editing results — condensed evidence summary**
+
+| Review point | Observed result or correction | Limit retained in the published content |
+| --- | --- | --- |
+| Fall 2023 GPA | Closer inspection corrected the initially misread value to **3.59**. | This is inspection of the supplied recording, not institutional certification. |
+| Repeated PP2 | Programming Principles II appears in Spring 2025 and Fall 2025, during ML-engineering employment. | The relevant final-grade columns are off-screen. The two Fs come from the owner's account. |
+| Selected completed subjects | The same course rows and visible final-result rows align during the Spring 2021–2022 horizontal pan. Introductory Calculus II, Introductory Statistics II and Principles of Macroeconomics are supported as completed. | Individual marks are omitted; other course listings do not automatically establish completion. |
+| Semester series | Ten final values are 3.67, 4.00, 3.33, 3.49, 3.59, 2.50, 2.49, 0.56, 0.58 and 0.00. Fall 2026 remains missing. | The final zero relies on EX-16. The separate cumulative GPA is **2.60**. |
+| Comparison | Five terms before the Kaspi joining semester average **3.616**; five starting with it average **1.226**. Later minus earlier is **−2.390 GPA points**. | Unweighted semester means. April 2024 falls partway through the joining semester. No work-hours correlation or causal effect is estimated. |
+| Context | Avito training began in August 2023, before the still-high Fall 2023 result; the school/programme change also overlaps the subsequent decline. | The analysis does not isolate work from course mix, study time, repeated courses or other changes. |
+| Draft wording | “The first adjacent decline” was corrected to “The decline across the joining-semester boundary”. | An earlier 4.00 → 3.33 decline exists in the full series, so the original wording was too broad. |
+| Kazakh chart labels | Clarified that the relevant milestone is starting employment at Kaspi.kz. | Do not let a short label suggest merely entering or accessing the service. |
+| Privacy wording | Clarified that the three supported course-completion claims may be used while completion cannot be inferred from listings alone. | Preserve the distinction between inspected results and other registered subjects. |
+
+**Assistant — exact excerpt of the prepared PP2 line**
+
+> Rumour has it I got two Fs in Programming Principles II while already working as an ML engineer. The source of the rumour is, unfortunately, me.
+
+The joke identifies its own source. It does not claim that other people spread a rumour. Equivalent Russian and Kazakh text, original localized figures and a data table were prepared.
+
+**Evidence:** [education copy and exact calculation](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/docs/content/education.md), [CSV](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/docs/content/education-gpa.csv), [figure generator](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/scripts/render-education-gpa.py).
+
+<a id="ex-18"></a>
+
+## EX-18 · Resolve the publication-review block with explicit destination approval
+
+**Observed publication event — condensed summary**
+
+Automatic approval review rejected a grade-chart upload because it required explicit authorization for the selected transcript-derived material and the named public GitHub destination. One English chart upload had already succeeded; no commit or main-branch update had been created at the time of the block. The assistant stopped the blocked publication and explained the reason.
+
+**Assistant — exact visible explanation**
+
+> Automatic approval review blocked the GitHub upload because it requires explicit approval to send transcript-derived grades to this specific public repository. The draft is complete, but I can’t finish that publication without the approval requested below.
+>
+> The main branch is unchanged. One English chart upload succeeded before the later upload was blocked.
+
+**Assistant question — exact text**
+
+> May I publish the prepared education copy, ten semester GPAs, cumulative GPA, PP2 anecdote and derived charts/CSV to the public GitHub repository islamkhanx/swe-personal-website? Automatic approval review requires explicit approval of this destination for transcript-derived grades. The raw recording, full transcript and student/account identifiers are excluded.
+
+**Owner — exact answer**
+
+> Yes, publish the selected education content to that public repository
+
+**Assistant — exact acknowledgement**
+
+> I’ll publish the selected education content to **islamkhanx/swe-personal-website** now and record your explicit approval in the source register.
+
+**Decision and applied outcome**
+
+Recorded the selected payload and repository destination as **SRC-EDU-07**, then resumed publication. The later uploads and branch update succeeded. This is a specific publication authorization; it neither grants permission for the excluded raw material nor records a teacher waiver of the original course-brief instruction against publishing grades.
+
+**Evidence:** [destination approval in the inventory](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/docs/content-inventory.md), [education disclosure decision](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/docs/privacy-and-ethics.md).
+
+<a id="ex-19"></a>
+
+## EX-19 · Publish the education package and record the implementation handoff
+
+**Assistant — exact excerpt from the completion response**
+
+> Added **your education history, the PP2 story and the GPA/work comparison in English, Russian and Kazakh**, and published the selected package to the repository.
+
+**Verified publication and handoff — condensed summary**
+
+[Commit 5a0abef](https://github.com/islamkhanx/swe-personal-website/commit/5a0abef5d4de3d80e228e7d3578274cce77191c6) contains the 16-file education update. The candidate files matched the prepared Git blob hashes, no unrelated candidate-tree changes were found, and main was read back at that commit after publication.
+
+The package includes the three-language copy/JSON, original English/Russian/Kazakh PNG and SVG figures, CSV and generator, plus the updated inventory, privacy assessment, requirements, design handoff and acceptance procedures. The editorial record reports 12 public education IDs, 46 complete localized fields, ten final terms plus one unreported term, three selected completed subjects and 111 checked relative document links. These are scoped content/artifact checks, not application acceptance results.
+
+The assistant updated ISL-7 and ISL-13 with immutable artifact links and implementation guidance. At that handoff, ISL-7 remained **In Progress**, ISL-13 remained **Backlog**, and all **26 runtime checks remained Planned**. Exact owner language review, remaining personal sections, website integration, teacher review and the coursework grade-disclosure conflict were not marked complete.
+
+**Assistant — exact excerpt from the completion response**
+
+> I verified the text/data agreement, source references, chart generation and the 16 committed files. **Website integration and runtime acceptance checks remain pending.**
+
+**Evidence:** [published education package](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/docs/content/education.md), [content verification](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/docs/content-inventory.md#editorial-verification--6-december-2026), [ISL-7](https://linear.app/islamkhanx/issue/ISL-7), [ISL-13](https://linear.app/islamkhanx/issue/ISL-13).
+
+<a id="ex-20"></a>
+
+## EX-20 · Positive content feedback and instruction to archive this conversation
+
+**Owner — exact message**
+
+> Nice push also dialogue and iteration in this conversation to respective evidence docs
+
+This is the later content-conversation message responding to EX-19. The same wording also appears in the earlier design-feedback exchange EX-09; the two occurrences refer to different stages.
+
+**Assistant — exact acknowledgement**
+
+> I’ll add this conversation to the dialogue and iteration evidence, including your corrections, the privacy decisions and publication approval, then push the updates and link them in Linear.
+
+**Disposition**
+
+Positive feedback on the delivered content and an explicit instruction to publish this conversation's dialogue and iteration evidence. Extend the existing records with EX-11–EX-20 and the T2 content refinements, preserve the previous IDs and historical design evidence, and link the actual content commits. The evidence commit is identified by this file's Git history.
+
+This feedback does not establish teacher approval, certify every translation, resolve the assignment's no-grades condition or turn content checks into runtime tests. The record remains a curated dialogue with labelled excerpts and summaries, not a complete verbatim export of all assistant responses.
+
+
 ## Handoff
 
 The current baseline remains 19 functional requirements, 10 non-functional requirements, eight user stories, 19 acceptance criteria and 26 planned tests. The fixed owner profile has no MCP interface; the previously accepted storyboard and voice-interview workflows remain. This archive adds traceability without adding product features or recording tests that have not run.
 
 For the final coursework AI evidence PDF, obtain complete assistant responses from the original conversation and preserve the later first implementation prompt/output separately. [Evidence status and outstanding items](README.md#evidence-status).
+
 

@@ -1,12 +1,12 @@
-# Design iterations · 6 December 2026
+# Design iterations and content refinement · 6 December 2026
 
-**SWE Personal Website · ISL-7 · Design evidence, Almaty date**
+**SWE Personal Website · ISL-7 · Design and T2 content evidence, Almaty date**
 
 [Evidence index](README.md) · [Dialogue record](design-dialogue-2026-12-06.md) · [Current design](../design.md) · [Visual system](../visual-system.md) · [Acceptance register](../acceptance-tests.md)
 
-This record connects the conversation to two completed product, requirements and design iterations, confirmed by the owner, and to their versioned decisions and artifacts. Three visual stages document refinements within the second iteration. Application/runtime evidence and teacher checkpoint records are tracked separately.
+This record connects the conversation to two completed product, requirements and design iterations, confirmed by the owner, and to their versioned decisions and artifacts. Three visual stages and two T2 content passes document refinements within the second iteration. The content passes are recorded as CI-01 and CI-02; they do not add application-development iterations to the owner-confirmed I-01/I-02 history. Application/runtime evidence and teacher checkpoint records are tracked separately.
 
-The current direction is the graphite interface concept in VI-03. Owner feedback supports continuing with that visual direction and preserving the evidence. Personal facts, final imagery, complete service interactions, implementation and teacher review remain separate work.
+The current direction is the graphite interface concept in VI-03. Owner feedback supports continuing with that visual direction and preserving the evidence. The later conversation supplies work content and selected education facts in three languages, with the recorded publication decisions below. Remaining personal topics, final imagery, complete service interactions, implementation and teacher review remain separate work.
 
 ## Two completed project iterations
 
@@ -133,6 +133,122 @@ This ledger records design feedback. It is separate from the coursework’s requ
 | Light labels on amber or pale borders as the only control boundary | **Excluded by the design check.** The calculated contrast supports dark amber-button labels and a separate treatment for required boundaries/focus. | Contrast rows above; visual-system tokens |
 | Graphite interface compositions | **Positive owner feedback.** The owner asked to push and preserve the dialogue/iteration evidence. Content and runtime approval were not inferred. | [EX-09](design-dialogue-2026-12-06.md#ex-09), VI-03 |
 
+## T2 content refinement within I-02
+
+The conversation continued from design into the required content inventory, privacy classifications, source/rights register and ethical assessment. [EX-11–14](design-dialogue-2026-12-06.md#ex-11) cover the work pass; [EX-15–19](design-dialogue-2026-12-06.md#ex-15) cover the education pass and publication; [EX-20](design-dialogue-2026-12-06.md#ex-20) requests this evidence update. These are content refinements within the established second product iteration. Authored text, structured data and documentation figures do not establish a usable website build, a deployed feature or another completed teacher checkpoint.
+
+The stages in each pass were preparation from supplied sources, review and correction, authorized publication, and evidence capture. The two content commits below are the output evidence. Exact available dialogue and attributed summaries are retained in the sibling dialogue record; unavailable earlier assistant wording is not reconstructed as a quotation.
+
+<a id="ci-01"></a>
+
+### CI-01 · Work and professional training
+
+**Content commit:** [8a7956c6cdc3d92a4c62035b8a5745694eca9e54](https://github.com/islamkhanx/swe-personal-website/commit/8a7956c6cdc3d92a4c62035b8a5745694eca9e54)
+
+**Inputs:** [EX-11](design-dialogue-2026-12-06.md#ex-11), the owner's T2 request, Kaspi.kz career screenshot, initial achievements and Avito trainee account; [EX-12](design-dialogue-2026-12-06.md#ex-12), the start-date correction; [EX-13](design-dialogue-2026-12-06.md#ex-13), responsibilities and results for the four later Kaspi roles; and [EX-14](design-dialogue-2026-12-06.md#ex-14), metric clarification and the recorded work-content outcome.
+
+The initial written account used March 2024 for the first Kaspi role, while the screenshot used April. The owner resolved that discrepancy:
+
+> April 2024 — use the screenshot
+
+The draft then incorporated the supplied Junior review-moderation scope, Middle call-centre NLP work, Senior leadership and technical work, and Team Lead process/throughput outcomes. The formal role dates continued to follow the screenshot; Senior mentoring responsibilities did not move the formal Team Lead start earlier. Avito remained professional training, with training-project evaluations and a planned A/B experiment rather than an invented production or execution claim.
+
+The owner clarified **“Relative growth of 15–25%”** and **“FTE - full time equivalent”**. The copy therefore preserves relative automation growth and describes FTE as equivalent capacity. The abbreviation clarification alone does not confirm the ambiguous larger total, an evaluation window or a conversion method. The larger total was omitted; no layoffs or personnel outcomes were inferred from either FTE capacity or the separate dedicated-DA allocation.
+
+| Versioned artifact | Purpose |
+| --- | --- |
+| [Structured work content](https://github.com/islamkhanx/swe-personal-website/blob/8a7956c6cdc3d92a4c62035b8a5745694eca9e54/content/profile/work.json) | Stable content/source IDs and equivalent Kazakh, Russian and English fields for five Kaspi roles and Avito training. |
+| [Readable three-language work copy](https://github.com/islamkhanx/swe-personal-website/blob/8a7956c6cdc3d92a4c62035b8a5745694eca9e54/docs/content/work-experience.md) | Editorial review of the authored profile text and contextualized metrics. |
+| [Work-stage inventory and source/rights register](https://github.com/islamkhanx/swe-personal-website/blob/8a7956c6cdc3d92a4c62035b8a5745694eca9e54/docs/content-inventory.md) | Public/private/omitted classifications, first-party sources, permission limits and remaining site topics. |
+| [Work-stage privacy and ethical assessment](https://github.com/islamkhanx/swe-personal-website/blob/8a7956c6cdc3d92a4c62035b8a5745694eca9e54/docs/privacy-and-ethics.md) | Oversharing, copyright, fabricated claims, AI translation bias, account security, metric context and access boundaries. |
+
+**Recorded verification:** the work-pass evidence reports **28 public work items, 32 complete localized fields, five Kaspi roles with 14 highlights, and six Avito project descriptions**. It records agreement between structured/readable copy, the corrected timeline, metric associations, source references and document links. These are historical results preserved from that content pass; this evidence edit does not present them as newly rerun checks. The source screenshot and employer artwork were not public assets.
+
+**Disposition:** the work draft was prepared and published. The source is the owner's career account, not independent employer or performance verification. Exact translation review and the remaining personal sections stayed open; no hosted acceptance test was marked passed.
+
+<a id="ci-02"></a>
+
+### CI-02 · Education, PP2 anecdote and GPA/work comparison
+
+**Content commit:** [5a0abef5d4de3d80e228e7d3578274cce77191c6](https://github.com/islamkhanx/swe-personal-website/commit/5a0abef5d4de3d80e228e7d3578274cce77191c6)
+
+**Inputs:** [EX-15](design-dialogue-2026-12-06.md#ex-15), the owner's academic-record recording, first-three-years ISE/Data Science account, requested PP2 humour and GPA/work comparison; and [EX-16](design-dialogue-2026-12-06.md#ex-16), the explicit confirmations **“Yes — from autumn 2024”** and **“Final semester result”**. The resulting content records the move to SITE / Information Systems from autumn 2024 and includes Spring 2025–2026's displayed 0.00 as final. The current Fall 2026 result remains unreported.
+
+#### Preparation and evidence review
+
+[EX-17](design-dialogue-2026-12-06.md#ex-17) records the inspection, multilingual copy and analytical/editorial corrections:
+
+- The Fall 2023 semester value was corrected to **3.59** after checking the displayed semester total. The earlier 3.50 reading was not retained as the final value.
+- PP2 appears in Spring 2025 and Fall 2025. The final-grade columns for those two entries are outside the visible part of the recording, so the **two Fs remain owner-reported**. The “rumour” line identifies the owner as its source; it does not invent external gossip.
+- Three selected subjects have supported course-to-final-result pairing: **Introductory Calculus II, Introductory Statistics II and Principles of Macroeconomics**, all in Spring of academic year 2021–2022. The public copy reports completion without the individual marks. Broader listed coursework is described as studied, not automatically passed.
+- The school history uses a neutral transition. Neither formal expulsion, its administrative reason, a degree award nor earned-credit totals were inferred from the recording or the owner's colloquial wording.
+- Ten final semester values are included; the unreported Fall 2026 value is preserved as missing. The five-term unweighted means are **3.616** before the Kaspi joining semester and **1.226** from that semester, a difference of **−2.390 GPA points**. The separately displayed cumulative GPA is **2.60**.
+- The comparison begins its later group with Spring 2024, which includes months before the April employment start. Avito training, the school/programme transition and changing course/retake context overlap the chronology. The output describes a dated pattern and does not estimate a causal effect of employment or a relationship with unmeasured work hours.
+- Review corrected “the first adjacent decline” to **“the decline across the joining-semester boundary”**: the full series also contains the earlier 4.00 → 3.33 decline. Kazakh figure labels were clarified to explicitly mean starting work at Kaspi.kz. Privacy wording was corrected to distinguish the three supported completions from completion inferred merely from course listings.
+
+| Versioned artifact | Purpose |
+| --- | --- |
+| [Structured education content](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/content/profile/education.json) | Stable public content IDs, source mappings, all three locales, final/missing result status, method and recorded publication approval. |
+| [Readable education copy and calculations](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/docs/content/education.md) | The academic narrative, PP2 anecdote, subject descriptions, complete term tables and analytical limits. |
+| [Selected GPA CSV](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/docs/content/education-gpa.csv) | Reusable selected data, retaining the unreported term as an empty GPA value. |
+| English figure: [PNG](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/docs/content/education-gpa.png) · [SVG](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/docs/content/education-gpa.svg) | Original chart of semester values and descriptive group means, with interpretation and career context. |
+| Russian figure: [PNG](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/docs/content/education-gpa-ru.png) · [SVG](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/docs/content/education-gpa-ru.svg) | Equivalent Russian figure labels and qualifications. |
+| Kazakh figure: [PNG](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/docs/content/education-gpa-kk.png) · [SVG](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/docs/content/education-gpa-kk.svg) | Equivalent Kazakh figure labels and qualifications. |
+| [Figure/CSV generator](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/scripts/render-education-gpa.py) | Reproduces the documentation outputs from the selected structured data without reading the private recording or frames. |
+| [Expanded inventory and permissions](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/docs/content-inventory.md) · [Expanded risk assessment](https://github.com/islamkhanx/swe-personal-website/blob/5a0abef5d4de3d80e228e7d3578274cce77191c6/docs/privacy-and-ethics.md) | Work and education source/rights records, the explicit disclosure decision, private-source boundary and ethical risks. |
+
+The figures use newly drawn chart elements and translated text; they do not reproduce the university interface or employer artwork. The rights register records the rendering font and its upstream license. The recording, extracted frames, full transcript, private identifiers and unselected marks remain outside the published package.
+
+#### Publication review and explicit destination approval
+
+During [EX-18](design-dialogue-2026-12-06.md#ex-18), automatic approval review blocked a chart upload because it required explicit permission for the transcript-derived grade payload and the identified public repository. One English chart upload had already succeeded, but no content commit or main-branch update had been created. The assistant reported the blocker and asked about publishing the prepared education copy, ten semester GPAs, cumulative GPA, PP2 anecdote and derived charts/CSV to **islamkhanx/swe-personal-website**, with the raw recording, full transcript and student/account identifiers excluded.
+
+The owner answered:
+
+> Yes, publish the selected education content to that public repository
+
+That explicit destination and payload approval is **SRC-EDU-07**. Publication then proceeded to the education commit above. This sequence records an observed approval constraint and its resolution; it does not imply that the original course brief changed. The brief excludes grades from public output, and **no teacher waiver is recorded**. Owner publication consent and assessment compliance remain distinct.
+
+#### Content and publication checks actually performed
+
+| Check | Recorded result | Limit of the evidence |
+| --- | --- | --- |
+| Structured education coverage | **12 unique public education IDs and 46 complete localized fields**. Source references were reconciled with the inventory. | Locale completeness does not establish owner approval of every translation or independent verification of the biography. |
+| Academic evidence and result status | **10 final terms, one unreported term and three selected completed subjects**. The confirmed zero and missing value were kept distinct. | The recording was inspected for selected facts; this does not certify the full academic record or independently verify the two PP2 Fs. |
+| Copy, data and calculations | Targeted checks found agreement between JSON and readable copy, the CSV values, source references and exact means/difference. | The arithmetic is descriptive and unweighted. It does not recompute official cumulative GPA or establish causation. |
+| Chart generation and review | The generator executed and produced **six PNG/SVG files** across three languages. Figure layouts were visually reviewed; selected data and interpretation remained consistent with the source content. | These are documentation figures, not browser rendering, accessibility or deployed multilingual-workflow tests. |
+| Document references | **111 relative document links** were checked against local files and the known repository tree, with no unresolved targets. | This is the recorded content-pass link check; it is not a claim that every external site or future release link was tested. |
+| Commit integrity and publication | The prepared **16-file** change matched the candidate Git blob hashes; no unplanned existing-file changes were found. Main was verified at `5a0abef5d4de3d80e228e7d3578274cce77191c6` at publication. | This establishes the published revision at that time, not a deployment, current future branch head or application test result. |
+
+[EX-19](design-dialogue-2026-12-06.md#ex-19) records the assistant's completion report and the GitHub/Linear handoff. ISL-7 remained **In Progress** and ISL-13 **Backlog**. The education inputs extended existing TC-11, TC-20 and TC-23; **all 26 runtime checks remained Planned**.
+
+**Disposition:** the selected education content and supporting documentation were prepared and published under the explicit repository approval. Exact owner language review, the course-brief conflict, other personal sections and website integration remain open.
+
+### Content decision ledger
+
+This ledger records owner content choices, factual corrections and editorial omissions. It is separate from the coursework's required AI application-code review. An editorial omission is not relabelled as an owner-rejected AI recommendation, and a content check is not counted as an executed runtime test.
+
+| Decision or interpretation | Disposition and reason | Evidence |
+| --- | --- | --- |
+| First Kaspi start month | **Accepted owner correction:** April replaces March. | [EX-12](design-dialogue-2026-12-06.md#ex-12), CI-01 |
+| Later-role responsibilities and training context | **Applied owner content:** keep role chronology, collaborative contribution and Avito trainee/evaluation context. | [EX-13](design-dialogue-2026-12-06.md#ex-13), CI-01 |
+| Automation and capacity terminology | **Accepted clarification:** relative growth and FTE capacity. The larger total and unsupported personnel implications are **omitted**. | [EX-14](design-dialogue-2026-12-06.md#ex-14), work inventory |
+| School transition and final zero | **Accepted owner clarification:** autumn 2024 and the final Spring 2026 result. The current unreported semester remains missing. | [EX-16](design-dialogue-2026-12-06.md#ex-16), CI-02 |
+| Fall 2023 GPA | **Corrected from source inspection:** 3.59 replaces the initial 3.50 reading. | [EX-17](design-dialogue-2026-12-06.md#ex-17), education data |
+| PP2 rumour wording | **Applied requested humour:** first-person self-deprecation. The evidence record retains owner-reported grades and visible repeated listings. | [EX-15](design-dialogue-2026-12-06.md#ex-15), [EX-17](design-dialogue-2026-12-06.md#ex-17) |
+| Grade decline described as caused by employment | **Omitted unsupported inference:** retain the dated comparison, method and relevant overlapping context. | [EX-17](design-dialogue-2026-12-06.md#ex-17), education calculation/interpretation |
+| “First adjacent decline” and ambiguous Kazakh joining label | **Corrected by editorial review:** identify the joining-semester boundary and explicitly refer to starting employment. | [EX-17](design-dialogue-2026-12-06.md#ex-17), education copy/figure generator |
+| Formal expulsion, degree award or all listed courses treated as passed | **Omitted unsupported claims:** publish the supported chronology and the three specifically evidenced completions. | [EX-17](design-dialogue-2026-12-06.md#ex-17), education source limits |
+| Public repository destination for the selected grade package | **Explicitly approved by the owner** after the automatic-review block; approval excludes raw personal documents and identifiers. | [EX-18](design-dialogue-2026-12-06.md#ex-18), SRC-EDU-07 |
+
+### Evidence capture and latest feedback
+
+After the education completion report, the owner said in [EX-20](design-dialogue-2026-12-06.md#ex-20):
+
+> Nice push also dialogue and iteration in this conversation to respective evidence docs
+
+This is positive feedback on the delivered content package and an explicit instruction to archive this conversation and its refinements. It is not blanket sign-off of every exact translation, teacher approval, a grade-publication waiver or a runtime-test result. The evidence update preserves the existing I-01/I-02 and VI-01–03 history and adds CI-01/CI-02 with their actual content commits. The archival commit is identifiable through [this file's history](https://github.com/islamkhanx/swe-personal-website/commits/main/docs/evidence/design-iterations-2026-12-06.md); no future commit identifier is invented here.
+
 ## Pending evidence and review boundaries
 
 | Item | Current status |
@@ -142,7 +258,8 @@ This ledger records design feedback. It is separate from the coursework’s requ
 | Verified AI code review, including accepted/corrected/rejected findings | **Pending.** No design choice or static document audit is substituted for review of application code. |
 | Runtime acceptance and independent manual testing | **Pending.** The 26 tests remain Planned. No Clerk/MCP authentication, account isolation, queue recovery, audio deletion, service timing or multilingual workflow is recorded as passing here. |
 | Teacher checkpoint feedback and resulting changes | **Not yet recorded.** The two iterations are completed and owner-confirmed. Record actual teacher feedback and its resulting changes separately from owner feedback and assistant critique. |
-| Final publication content and assets | **Pending.** Placeholder biography and interface concepts do not authorize publishing private facts or imply actual product screenshots. |
+| Final publication content and assets | **Partially supplied at the CI-02 checkpoint.** CI-01 and CI-02 provide work and selected education facts in all three languages, including the recorded public-repository approval for the selected grade package. The later site-wide T2 update has its own [content-review record](t2-content-review-2026-12-06.md); consult that record and the current inventory for subsequent copy and remaining inputs. This conversation's archival record does not replace that follow-up or establish exact translation sign-off, a teacher waiver, final asset clearance or live demonstrations. |
 | Deployed release, tag/archive, launch evidence and reflection | **Pending.** Versioned design commits and this documentation push do not constitute a deployed website release. |
 
 The [evidence index](README.md) tracks the remaining submission material. The design record preserves both the chosen direction and the alternatives that explain how it changed.
+
