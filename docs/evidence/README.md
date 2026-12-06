@@ -70,3 +70,7 @@ The dialogue preserves the owner's scope, local-testing decision, publication ap
 ## Personal profile and contact implementation
 
 The dialogue records the owner’s decisions about public contact, interests, education material, empty signed-in sections and local testing. The iteration history follows the first failing run, the Firefox skip-link fix and the retests. The matrix maps all 19 site criteria and reports 26 distinct local cases across 58 passing executions. PC-22 later passed on Render. [Hosted results](design-iterations-2026-12-06.md#render-release-checks) · [Dialogue](design-dialogue-2026-12-06.md#personal-info-contact-dialogue) · [Iterations](design-iterations-2026-12-06.md#personal-info-contact-iteration) · [Original request and run record](https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/evidence.md) · [Test matrix](https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/traceability.md) · [Feature contract](https://github.com/islamkhanx/swe-personal-website/blob/4828e80a9577868e4666440d1deccbf47a5b324f/docs/personal-info-contact/README.md)
+
+## Student website review
+
+A student from another university reviewed the portfolio and project demos in a guided session. [Timestamped observations](peer-review-2026-12-06.md)
