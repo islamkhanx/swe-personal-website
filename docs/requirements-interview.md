@@ -182,3 +182,12 @@ The owner confirmed two completed product/requirements/design iterations; the re
 
 [Requirements and risk register](https://github.com/islamkhanx/swe-personal-website/blob/main/docs/requirements.md) · [Acceptance tests](https://github.com/islamkhanx/swe-personal-website/blob/main/docs/acceptance-tests.md) · [Linear requirements task](https://linear.app/islamkhanx/issue/ISL-6)
 
+
+
+## T2 content and publication follow-up — 6 December 2026
+
+The owner supplied the public future goals **“VP, Ironman, father”**. The next school account clearly describes a physics-focused school and participation in training camps. Its proper names and IELTS/olympiad numbers were ambiguous in the received transcription, so the public copy includes only those clear facts. No medal, international result, exact band or school name is inferred.
+
+The owner then said **“it is not so sensitive so push”**. This authorizes publication of the prepared T2 records to the established public project repository without another permission question. [D-22](design.md#accepted-direction-and-current-status) and SRC-SITE-01/05/06 in the [inventory](content-inventory.md) record the decision. The existing selected-education approval remains in force.
+
+The update adds the three-language introduction, school/camp account, goals, project descriptions/fictional examples and development privacy notice, plus a complete register of current visual materials and site-wide risk assessment. It does not claim unknown details, a deployed service, completed security tests or teacher approval. Additional interests, exact school details and a public contact destination are factual follow-ups; implementation and final provider/retention settings are delivery follow-ups.

@@ -44,3 +44,7 @@ Retain the introduction-first wireframe as an unselected alternative, the work-f
 | Final submission PDF | Pending. |
 
 [Linear project](https://linear.app/islamkhanx/project/swe-personal-website-1be25c688f77) · [ISL-7 design task](https://linear.app/islamkhanx/issue/ISL-7)
+
+## T2 content review
+
+[6 December 2026 content review](t2-content-review-2026-12-06.md) records the site-wide inventory, source/rights reconciliation, school/goals update, fictional project examples and privacy/ethics coverage. It distinguishes editorial checks and publication authorization from final personal inputs and runtime acceptance.

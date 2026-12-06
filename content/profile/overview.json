@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "sectionId": "CNT-SITE",
+  "updatedOn": "2026-12-06",
+  "supportedLocales": [
+    "kk",
+    "ru",
+    "en"
+  ],
+  "editorialStatus": "Owner-supplied facts and aspirations adapted into AI-assisted copy; exact translations await owner review.",
+  "items": [
+    {
+      "id": "CNT-SITE-01",
+      "classification": "public",
+      "kind": "introduction",
+      "sourceIds": [
+        "SRC-WORK-01",
+        "SRC-WORK-05",
+        "SRC-EDU-01",
+        "SRC-EDU-03",
+        "SRC-SITE-03"
+      ],
+      "text": {
+        "en": "I’m an ML team lead at Kaspi.kz in Almaty. I work on production ML systems and how teams deliver software, while studying Information Systems at KBTU.",
+        "ru": "Я руковожу ML-командой в Kaspi.kz в Алматы. Занимаюсь промышленными ML-системами и процессами разработки, параллельно учусь по направлению «Информационные системы» в КБТУ.",
+        "kk": "Алматыдағы Kaspi.kz компаниясында ML командасына жетекшілік етемін. Өндірістік ортадағы ML жүйелерімен және бағдарламалық жасақтаманы әзірлеу процестерімен жұмыс істеймін. Сонымен қатар ҚБТУ-да «Ақпараттық жүйелер» бағдарламасында оқимын."
+      }
+    },
+    {
+      "id": "CNT-SITE-03",
+      "classification": "public",
+      "kind": "school_background",
+      "sourceIds": [
+        "SRC-SITE-05",
+        "SRC-SITE-03"
+      ],
+      "heading": {
+        "en": "School background",
+        "ru": "Школа",
+        "kk": "Мектеп"
+      },
+      "text": {
+        "en": "My school had a strong focus on physics.",
+        "ru": "В моей школе был сильный уклон в физику.",
+        "kk": "Менің мектебімде физикаға ерекше көңіл бөлінді."
+      },
+      "institutionName": null,
+      "city": null,
+      "editorialLimit": "Exact school name/city and IELTS/Olympiad results were unclear in the transcribed message; do not infer them."
+    },
+    {
+      "id": "CNT-SITE-06",
+      "classification": "public",
+      "kind": "extracurricular_activities",
+      "sourceIds": [
+        "SRC-SITE-05",
+        "SRC-SITE-03"
+      ],
+      "heading": {
+        "en": "Outside the classroom",
+        "ru": "Вне уроков",
+        "kk": "Сабақтан тыс"
+      },
+      "text": {
+        "en": "During my school years, I took part in training camps.",
+        "ru": "В школьные годы участвовал в учебных сборах.",
+        "kk": "Мектеп жылдарында оқу-жаттығу жиындарына қатыстым."
+      },
+      "editorialLimit": "No camp organiser, subject, location, competition result or award is specified."
+    },
+    {
+      "id": "CNT-SITE-07",
+      "classification": "public",
+      "kind": "future_plans",
+      "claimState": "aspirations_not_achievements",
+      "sourceIds": [
+        "SRC-SITE-01",
+        "SRC-SITE-03"
+      ],
+      "heading": {
+        "en": "What’s next",
+        "ru": "Что дальше",
+        "kk": "Алдағы мақсаттар"
+      },
+      "text": {
+        "en": "Three goals: grow into a VP role, finish an Ironman and become a father.",
+        "ru": "Три цели: вырасти до роли VP, финишировать на Ironman и стать отцом.",
+        "kk": "Үш мақсатым бар: VP лауазымына дейін өсу, Ironman жарысын аяқтау және әке болу."
+      },
+      "goals": [
+        {
+          "id": "CNT-FUTURE-01",
+          "classification": "public",
+          "sourceIds": [
+            "SRC-SITE-01",
+            "SRC-SITE-03"
+          ],
+          "text": {
+            "en": "Grow into a VP role.",
+            "ru": "Вырасти до роли VP.",
+            "kk": "VP лауазымына дейін өсу."
+          }
+        },
+        {
+          "id": "CNT-FUTURE-02",
+          "classification": "public",
+          "sourceIds": [
+            "SRC-SITE-01",
+            "SRC-SITE-03"
+          ],
+          "text": {
+            "en": "Finish an Ironman.",
+            "ru": "Финишировать на Ironman.",
+            "kk": "Ironman жарысын аяқтау."
+          }
+        },
+        {
+          "id": "CNT-FUTURE-03",
+          "classification": "public",
+          "sourceIds": [
+            "SRC-SITE-01",
+            "SRC-SITE-03"
+          ],
+          "text": {
+            "en": "Become a father.",
+            "ru": "Стать отцом.",
+            "kk": "Әке болу."
+          }
+        }
+      ]
+    }
+  ],
+  "achievementContentRefs": [
+    "CNT-WORK-07",
+    "CNT-WORK-08",
+    "CNT-WORK-26",
+    "CNT-WORK-28"
+  ],
+  "pendingItems": [
+    {
+      "classification": "public_intended",
+      "state": "general_school_copy_prepared_exact_name_and_city_unclear",
+      "value": null,
+      "contentId": "CNT-SITE-03"
+    },
+    {
+      "classification": "public_intended",
+      "state": "public_interest_selection_not_yet_supplied",
+      "value": null,
+      "contentId": "CNT-SITE-05"
+    },
+    {
+      "classification": "private",
+      "audience": "all_authenticated_readers",
+      "state": "facts_not_supplied_public_file_contains_metadata_only",
+      "value": null,
+      "contentId": "CNT-SITE-08"
+    },
+    {
+      "classification": "public_intended",
+      "state": "professional_contact_destination_not_confirmed",
+      "value": null,
+      "contentId": "CNT-SITE-09"
+    }
+  ],
+  "publicationApproval": {
+    "sourceId": "SRC-SITE-06",
+    "destination": "https://github.com/islamkhanx/swe-personal-website",
+    "state": "owner_authorized_push"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "sectionId": "CNT-PROJECT",
+  "updatedOn": "2026-12-06",
+  "supportedLocales": [
+    "kk",
+    "ru",
+    "en"
+  ],
+  "editorialStatus": "Original portfolio copy and fictional illustrative examples for the accepted first-release scope. Owner language review and final demonstration selection pending.",
+  "integrationStatus": "planned_not_verified_live",
+  "labels": {
+    "example": {
+      "en": "Illustrative example",
+      "ru": "Иллюстративный пример",
+      "kk": "Көрнекі мысал"
+    },
+    "disclosure": {
+      "en": "This example was written for the portfolio. It is not a recording of the live service or a measured result.",
+      "ru": "Этот пример написан для портфолио. Это не запись работы действующего сервиса и не измеренный результат.",
+      "kk": "Бұл мысал портфолио үшін жазылған. Ол жұмыс істеп тұрған сервистің жазбасы немесе өлшенген нәтиже емес."
+    },
+    "input": {
+      "en": "Example input",
+      "ru": "Пример запроса",
+      "kk": "Сұрау мысалы"
+    },
+    "output": {
+      "en": "Example result",
+      "ru": "Пример результата",
+      "kk": "Нәтиже мысалы"
+    },
+    "planned": {
+      "en": "Website integration planned",
+      "ru": "Интеграция с сайтом запланирована",
+      "kk": "Сайтпен біріктіру жоспарланған"
+    }
+  },
+  "projects": [
+    {
+      "id": "CNT-SITE-10",
+      "classification": "public",
+      "sourceIds": [
+        "SRC-SITE-02",
+        "SRC-SITE-03"
+      ],
+      "title": {
+        "en": "Video Presentation Generator",
+        "ru": "Генератор видеопрезентаций",
+        "kk": "Бейнепрезентация генераторы"
+      },
+      "description": {
+        "en": "Turn notes into an editable storyboard. Revise individual scenes and preview the changes.",
+        "ru": "Превращайте заметки в редактируемую раскадровку. Меняйте отдельные сцены и просматривайте результат.",
+        "kk": "Жазбаларды өңдеуге болатын кадрлық жоспарға айналдырыңыз. Жеке көріністерді өзгертіп, нәтижені алдын ала көріңіз."
+      },
+      "plannedJourney": {
+        "en": "The planned website flow supports Kazakh, Russian and English. Sign in to create a storyboard and return to your saved work.",
+        "ru": "В запланированном сценарии на сайте будут поддерживаться казахский, русский и английский языки. Войдите в аккаунт, чтобы создать раскадровку и позже вернуться к сохранённой работе.",
+        "kk": "Сайтта жоспарланған жұмыс барысы қазақ, орыс және ағылшын тілдерін қолдайды. Кадрлық жоспар құрып, сақталған жұмысты кейін жалғастыру үшін аккаунтқа кіріңіз."
+      },
+      "demo": {
+        "id": "CNT-DEMO-01",
+        "classification": "public",
+        "kind": "authored_fictional_example",
+        "sourceIds": [
+          "SRC-SITE-04"
+        ],
+        "input": {
+          "en": "Make a 30-second explainer about reserving a library book: find the book, place a reservation, then collect it after a notification.",
+          "ru": "Сделай 30-секундное объяснение бронирования книги в библиотеке: найти книгу, оформить бронь и забрать её после уведомления.",
+          "kk": "Кітапханадан кітапты брондау туралы 30 секундтық түсіндірме жаса: кітапты табу, брондау және хабарлама келген соң алып кету."
+        },
+        "scenes": [
+          {
+            "id": "CNT-DEMO-01-S1",
+            "seconds": 10,
+            "text": {
+              "en": "Find a book. Show a fictional catalogue and choose a title.",
+              "ru": "Найти книгу. Показать вымышленный каталог и выбрать название.",
+              "kk": "Кітапты табу. Ойдан шығарылған каталогты көрсетіп, кітапты таңдау."
+            }
+          },
+          {
+            "id": "CNT-DEMO-01-S2",
+            "seconds": 10,
+            "text": {
+              "en": "Place a reservation. Show a simple reservation confirmation.",
+              "ru": "Оформить бронь. Показать простое подтверждение бронирования.",
+              "kk": "Брондау. Брондаудың қарапайым растауын көрсету."
+            }
+          },
+          {
+            "id": "CNT-DEMO-01-S3",
+            "seconds": 10,
+            "text": {
+              "en": "Collect the book. Show a ready-for-collection notification and a library counter.",
+              "ru": "Забрать книгу. Показать уведомление о готовности и стойку выдачи.",
+              "kk": "Кітапты алып кету. Дайын болғаны туралы хабарламаны және кітап беру орнын көрсету."
+            }
+          }
+        ],
+        "editExample": {
+          "en": "Change scene 2 to explain that a reservation joins a queue when every copy is on loan, then preview that scene again.",
+          "ru": "Изменить сцену 2: объяснить, что бронь попадает в очередь, если все экземпляры выданы, затем снова просмотреть эту сцену.",
+          "kk": "2-көріністі өзгерту: барлық дана оқырмандарға берілген болса, бронь кезекке қосылатынын түсіндіру, содан кейін осы көріністі қайта қарау."
+        }
+      }
+    },
+    {
+      "id": "CNT-SITE-11",
+      "classification": "public",
+      "sourceIds": [
+        "SRC-SITE-02",
+        "SRC-SITE-03"
+      ],
+      "title": {
+        "en": "Interview Platform",
+        "ru": "Платформа для тренировки интервью",
+        "kk": "Сұхбатқа дайындық платформасы"
+      },
+      "description": {
+        "en": "Practice answering interview questions aloud and review feedback tied to what you said.",
+        "ru": "Тренируйтесь отвечать на вопросы интервью вслух и разбирайте обратную связь по своим ответам.",
+        "kk": "Сұхбат сұрақтарына дауыстап жауап беріп жаттығыңыз және жауаптарыңызға қатысты кері байланысты талдаңыз."
+      },
+      "plannedJourney": {
+        "en": "The planned website flow supports Kazakh, Russian and English. Sign in to practice and reopen your saved text answers and final assessment.",
+        "ru": "В запланированном сценарии на сайте будут поддерживаться казахский, русский и английский языки. Войдите в аккаунт, чтобы потренироваться и позже открыть сохранённые текстовые ответы и итоговый разбор.",
+        "kk": "Сайтта жоспарланған жұмыс барысы қазақ, орыс және ағылшын тілдерін қолдайды. Жаттығу жасап, сақталған мәтіндік жауаптар мен қорытынды талдауды кейін ашу үшін аккаунтқа кіріңіз."
+      },
+      "demo": {
+        "id": "CNT-DEMO-02",
+        "classification": "public",
+        "kind": "authored_fictional_example",
+        "sourceIds": [
+          "SRC-SITE-04"
+        ],
+        "question": {
+          "en": "Tell me about a difficult technical problem you solved. What did you change, and how did you check the result?",
+          "ru": "Расскажите о сложной технической задаче, которую вы решили. Что вы изменили и как проверили результат?",
+          "kk": "Өзіңіз шешкен күрделі техникалық мәселе туралы айтыңыз. Нені өзгерттіңіз және нәтижені қалай тексердіңіз?"
+        },
+        "answer": {
+          "en": "In a practice project, requests were slow. I checked the logs, found the same data was loaded repeatedly and added caching. I compared response times before and after the change.",
+          "ru": "В учебном проекте запросы выполнялись медленно. Я проверил логи, обнаружил повторную загрузку одних и тех же данных и добавил кеширование. Затем сравнил время ответа до и после изменения.",
+          "kk": "Оқу жобасында сұраулар баяу орындалды. Логтарды тексеріп, бір деректің қайта-қайта жүктелетінін байқадым да, кэштеуді қостым. Содан кейін өзгеріске дейінгі және кейінгі жауап уақытын салыстырдым."
+        },
+        "feedback": {
+          "en": "The answer describes the problem, your investigation, a change and a before/after check. To make it stronger, explain how you kept cached data current and whether the comparison used similar traffic.",
+          "ru": "В ответе есть проблема, ход исследования, изменение и сравнение до и после. Чтобы усилить ответ, объясните, как поддерживали актуальность кеша и была ли нагрузка при сравнении сопоставимой.",
+          "kk": "Жауапта мәселе, зерттеу барысы, енгізілген өзгеріс және оған дейінгі әрі кейінгі салыстыру бар. Жауапты толықтыру үшін кэштегі деректің өзектілігін қалай сақтағаныңызды және салыстыру кезіндегі жүктеменің ұқсас болған-болмағанын түсіндіріңіз."
+        },
+        "followUp": {
+          "en": "How would you invalidate the cache when the underlying data changes?",
+          "ru": "Как вы будете инвалидировать кеш при изменении исходных данных?",
+          "kk": "Бастапқы дерек өзгергенде кэшті қалай жарамсыз етесіз?"
+        },
+        "assessmentBoundary": {
+          "en": "Practice feedback only. This example assigns no hiring score and describes no real candidate.",
+          "ru": "Только обратная связь для тренировки. В примере нет оценки для найма и описания реального кандидата.",
+          "kk": "Тек жаттығуға арналған кері байланыс. Мысалда жұмысқа қабылдау бағасы берілмейді және нақты кандидат сипатталмайды."
+        }
+      }
+    }
+  ]
+}

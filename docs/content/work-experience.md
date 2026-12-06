@@ -230,4 +230,4 @@ Avito Tech-тің нақты бизнес міндеттері негізінд�
 
 ## Next content inputs
 
-Education, interests, extracurricular activities, public future plans, contact details and final project materials are separate inventory items and remain open. Owner review of exact translations is not yet recorded. Additional measurement details can strengthen the outcome evidence later without changing the current qualitative or explicitly qualified claims.
+[Education](education.md), [school and future goals](profile-overview.md), and [project descriptions/examples](projects.md) now have separate three-language handoffs. Exact school identity and unclear IELTS/olympiad figures, additional interests, contact and final release-specific materials remain open. Owner review of exact translations is not yet recorded. Additional measurement details can strengthen the outcome evidence later without changing the current qualitative or explicitly qualified claims.
