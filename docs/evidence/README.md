@@ -8,9 +8,11 @@ The owner gave positive feedback on the latest visual direction and instructed p
 
 This records visual-direction feedback and the instruction to publish the evidence. It does not approve personal facts, establish teacher approval, or demonstrate a working application.
 
+The owner subsequently corrected the iteration audit: the general website concept and the later focused personal website are two completed iterations. [EX-10](design-dialogue-2026-12-06.md#ex-10) records this correction; the earlier blanket Pending status has been replaced.
+
 ## Evidence and baseline
 
-- [Design dialogue · 6 December 2026](design-dialogue-2026-12-06.md): nine curated exchanges, preserving exact owner prompts and identifying assistant excerpts or summaries.
+- [Design dialogue · 6 December 2026](design-dialogue-2026-12-06.md): ten curated exchanges, preserving exact owner prompts and identifying assistant excerpts or summaries.
 - [Design iterations · 6 December 2026](design-iterations-2026-12-06.md): alternatives, selected directions, superseded treatments and design QA refinements.
 - [Requirements interview](../requirements-interview.md): decisions and later corrections.
 - [Design specification](../design.md): current scope, architecture and page structure.
@@ -31,13 +33,13 @@ Retain the introduction-first wireframe as an unselected alternative, the work-f
 
 | Required record | Status |
 | --- | --- |
-| Design dialogue | Nine curated exchanges captured; exact owner prompts with explicitly identified assistant excerpts/summaries. |
+| Design dialogue | Ten curated exchanges captured, including the T1 audit correction; exact owner prompts with explicitly identified assistant excerpts/summaries. |
 | Full chat / six complete AI responses | This record is not a full chat export or the final PDF containing six complete AI responses; that submission evidence remains pending. |
 | First implementation prompt and first usable application output | Pending implementation; design mockups do not satisfy these records. |
 | Code review: three accepted, one corrected and one rejected AI suggestion | Pending actual code review. Design-choice dispositions are not substitutes. |
 | Acceptance and quality tests | All 26 tests remain **Planned**. |
 | Actual manual test results and teacher feedback | Pending; owner design feedback is recorded separately above. |
-| Agile iteration completion | Pending verified completion evidence. |
+| Iteration completion | **Two completed product/requirements/design iterations, confirmed by the owner:** general website concept → focused personal website with services/current design. [Change record](design-iterations-2026-12-06.md#two-completed-project-iterations). Teacher checkpoint evidence remains separate. |
 | Render release | Pending deployment and verification. |
 | Final submission PDF | Pending. |
 

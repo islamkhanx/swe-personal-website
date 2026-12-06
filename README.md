@@ -22,12 +22,14 @@ Use a dedicated **Clerk development application with Google-only sign-in** for t
 | Tool | What belongs there |
 | --- | --- |
 | GitHub | Version the approved scope, requirements, design sources, implementation and public-safe test and release evidence. Link each substantive change to its Linear issue. |
-| Linear | Prioritize work across two iterations. Keep issue status, dependencies, open decisions and the five teacher checkpoints here. Record actual feedback and the change it prompted. |
+| Linear | Track the two completed product/design iterations, remaining delivery work, issue status, dependencies and the five teacher checkpoints. Record actual feedback and the change it prompted. |
 | Render | Deploy the reviewed GitHub revision over HTTPS. Verify that portfolio visitors can explore the work and find contact details, video creators can preview an edit, and interview candidates can get feedback on their answers. Record the deployed commit, URL, date and limitations. |
 
 The course brief is attached to the Linear project as `pasted.md`. Its requirements apply throughout delivery. The owner decides additional features and publication boundaries through Q&A. Record each decision in the requirements document before implementing it.
 
 ## Review and handoff
+
+The owner confirmed two completed iterations: the general personal-website concept and the focused personal website with services/current design. The [iteration history](docs/evidence/design-iterations-2026-12-06.md#two-completed-project-iterations) records their changes. Remaining prototype and release work is tracked as delivery stages; teacher checkpoint evidence is recorded separately.
 
 The [design evidence index](docs/evidence/README.md) preserves this conversation's decisions, corrections and visual iterations, including the owner's positive feedback on the graphite redesign. The [dialogue](docs/evidence/design-dialogue-2026-12-06.md) distinguishes exact quotes from assistant summaries; the [iteration record](docs/evidence/design-iterations-2026-12-06.md) links each visual stage to its editable source, preview and commit. Complete response capture for the final AI evidence PDF, the first implementation output, code review, executed tests and actual teacher feedback remain outstanding.
 

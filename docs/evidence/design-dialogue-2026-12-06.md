@@ -1,12 +1,12 @@
 # Design dialogue · 6 December 2026
 
-**Swe Personal Website · ISL-7 · EX-01–EX-09**
+**Swe Personal Website · ISL-7 · EX-01–EX-10**
 
 [Evidence index](README.md) · [Iteration record](design-iterations-2026-12-06.md) · [Current decision register](../design.md)
 
 ## Provenance and scope
 
-This record follows the design conversation from the request to begin design through the owner's request to publish its evidence. Owner quotations reproduce the available messages, including spelling. Questions quoted back by the owner are identified as such. Assistant material is labelled either an exact excerpt or a condensed summary. Excerpts omit the rest of the response; this is not a full verbatim conversation export.
+This record follows the design conversation from the request to begin design through evidence publication and the later iteration-audit correction. Owner quotations reproduce the available messages, including spelling. Questions quoted back by the owner are identified as such. Assistant material is labelled either an exact excerpt or a condensed summary. Excerpts omit the rest of the response; this is not a full verbatim conversation export.
 
 The date is 6 December 2026 in the project's Asia/Almaty context. Exchange numbers establish sequence; no exact message timestamps are asserted. The earlier requirements interview remains in its [own record](../requirements-interview.md).
 
@@ -252,6 +252,26 @@ This request initiates the present dialogue archive, iteration record and links 
 “Nice” is recorded as positive owner feedback on the latest visual direction. The assistant's initial use of “approval” refers to that direction; it is not teacher checkpoint approval or permission to publish unapproved personal content. Actual biography, protected copy, final imagery and remaining service interactions still need their respective decisions. Implementation, runtime tests and release evidence remain pending.
 
 The publication commit for these evidence documents is identified by their Git history. Earlier design snapshots stay pinned to the commits linked above.
+
+<a id="ex-10"></a>
+
+## EX-10 · Correct the iteration-completion assessment
+
+**Context — condensed summary of the preceding audit**
+
+The owner supplied the T1–T3 checklist and asked for a compliance check and next step. The assistant found the requirements counts and core design artifacts present, identified missing content/rights records and remaining service wireframes, and marked the combined “two development iterations and changes following teacher checkpoints” item Pending. That blanket iteration-completion assessment was too narrow because it treated only the planned prototype/release stages as iterations.
+
+**Owner — exact correction**
+
+> actually done, first iteration was general coma like blogs, now it is else
+
+**Assistant — response and applied correction summary**
+
+Recognize two completed product, requirements and design iterations: I-01, the general personal-website concept, and I-02, the focused owner profile with services and the current interface. The earlier “like blogs” description is the owner's characterization of the initial concept, not a claim that an implemented blog existed. The earliest saved scope already records the blog's exclusion.
+
+Replace the blanket Pending iteration status with **two iterations completed and owner-confirmed**. Track actual teacher checkpoint feedback and resulting changes separately. Remaining content, service design, implementation, runtime verification and release tasks keep their actual status.
+
+**Evidence:** [two completed project iterations](design-iterations-2026-12-06.md#two-completed-project-iterations), [early requirements baseline](https://github.com/islamkhanx/swe-personal-website/blob/76de240c9e7355ab189dbf11dfddd93109cc619a/docs/requirements.md), [service-focused scope revision](https://github.com/islamkhanx/swe-personal-website/commit/07a905baa8605107f9c69ec991a3762e91e96c31) and [remaining delivery work](../requirements.md#remaining-delivery-work).
 
 ## Handoff
 

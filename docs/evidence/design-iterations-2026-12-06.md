@@ -4,9 +4,28 @@
 
 [Evidence index](README.md) · [Dialogue record](design-dialogue-2026-12-06.md) · [Current design](../design.md) · [Visual system](../visual-system.md) · [Acceptance register](../acceptance-tests.md)
 
-This record connects the design conversation to versioned decisions, alternatives and artifacts. It covers architecture and scope changes followed by three visual stages. These are design revisions within the project; they do not establish completion of the coursework’s two Agile iterations, a working website or a teacher checkpoint.
+This record connects the conversation to two completed product, requirements and design iterations, confirmed by the owner, and to their versioned decisions and artifacts. Three visual stages document refinements within the second iteration. Application/runtime evidence and teacher checkpoint records are tracked separately.
 
 The current direction is the graphite interface concept in VI-03. Owner feedback supports continuing with that visual direction and preserving the evidence. Personal facts, final imagery, complete service interactions, implementation and teacher review remain separate work.
+
+## Two completed project iterations
+
+The owner corrected the T1 audit on 6 December 2026:
+
+> actually done, first iteration was general coma like blogs, now it is else
+
+Record two completed product, requirements and design iterations. The owner's description of the first as “like blogs” characterizes the initial general website concept. The earliest saved scope already excludes a blog; no blog implementation or deployment is asserted.
+
+| Iteration | Starting direction and completed outcome | Evidence |
+| --- | --- | --- |
+| I-01 · General personal-website concept | Established the initial general website scope, required profile topics, audience assumptions and access model. The early saved baseline focused on coursework review and included member profiles/sharing. Completed, as confirmed by the owner. | [Initial requirements baseline](https://github.com/islamkhanx/swe-personal-website/blob/76de240c9e7355ab189dbf11dfddd93109cc619a/docs/requirements.md) · [Interview sections 1–2](../requirements-interview.md#1-audience-scope-and-deadline) |
+| I-02 · Focused personal website with services | Revised the general concept into the owner's portfolio with public demos and real storyboard/interview workflows. Subsequent feedback established one static owner profile, Google-only Clerk, PostgreSQL-only application state/jobs, no profile MCP, a work-first hierarchy and the graphite interface. Completed, as confirmed by the owner; remaining tasks continue in the delivery backlog. | [Service-focused scope revision](https://github.com/islamkhanx/swe-personal-website/commit/07a905baa8605107f9c69ec991a3762e91e96c31) · [Owner-profile/storage revision](https://github.com/islamkhanx/swe-personal-website/commit/521bab4fcf66bb8e0bb2fd5c65089767afcdc373) · [Static-profile clarification](https://github.com/islamkhanx/swe-personal-website/commit/19ba94a7ee6dc241a7f0bbab739d09ce3da970cb) · [Graphite design](https://github.com/islamkhanx/swe-personal-website/commit/5bf6439c780a1cbf24770cce6dca53416689df66) |
+
+The changes between I-01 and I-02 are evidenced by the versioned scope, stories, access model, architecture and visual artifacts. The A/B layout exploration, warm treatment and graphite redo below are visual revisions within I-02.
+
+The corrected T1 status separates two facts: **the two iterations are completed and owner-confirmed; the link from actual teacher checkpoint feedback to resulting changes is not yet recorded.** Owner feedback remains attributed to the owner. A completed iteration can leave content, implementation, testing and release tasks outstanding; those tasks keep their actual status.
+
+[Owner correction in the dialogue](design-dialogue-2026-12-06.md#ex-10) · [Remaining delivery backlog](../requirements.md#remaining-delivery-work)
 
 ## Architecture and scope milestones
 
@@ -122,7 +141,7 @@ This ledger records design feedback. It is separate from the coursework’s requ
 | Exact initial website implementation prompt and first usable implementation output | **Pending.** The recorded design-start prompt and SVG/PNG outputs are design evidence; they are not relabelled as the first website build. |
 | Verified AI code review, including accepted/corrected/rejected findings | **Pending.** No design choice or static document audit is substituted for review of application code. |
 | Runtime acceptance and independent manual testing | **Pending.** The 26 tests remain Planned. No Clerk/MCP authentication, account isolation, queue recovery, audio deletion, service timing or multilingual workflow is recorded as passing here. |
-| Teacher checkpoint feedback | **Pending.** Owner feedback and assistant design critique are recorded under their actual roles. |
+| Teacher checkpoint feedback and resulting changes | **Not yet recorded.** The two iterations are completed and owner-confirmed. Record actual teacher feedback and its resulting changes separately from owner feedback and assistant critique. |
 | Final publication content and assets | **Pending.** Placeholder biography and interface concepts do not authorize publishing private facts or imply actual product screenshots. |
 | Deployed release, tag/archive, launch evidence and reflection | **Pending.** Versioned design commits and this documentation push do not constitute a deployed website release. |
 

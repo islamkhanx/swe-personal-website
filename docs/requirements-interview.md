@@ -162,13 +162,23 @@ Record positive owner feedback on the visual direction and the explicit instruct
 
 This is owner feedback, not a teacher checkpoint. Personal facts, protected copy, final imagery and remaining service decisions are not approved by this message. Complete assistant responses for the final AI evidence PDF, the first implementation prompt/output, verified code-review findings and runtime test results remain to be captured. Design disposition examples do not count as application code-review findings.
 
+### 13. Two completed iterations: owner correction to the audit
+
+After the T1–T3 review marked iteration completion Pending, the owner corrected that assessment:
+
+> actually done, first iteration was general coma like blogs, now it is else
+
+Record **I-01, the general personal-website concept**, and **I-02, the focused owner profile with services and the current design**, as completed product, requirements and design iterations, confirmed by the owner. The “like blogs” description characterizes the initial concept; the earlier instruction to leave a blog out remains intact.
+
+The [iteration record](evidence/design-iterations-2026-12-06.md#two-completed-project-iterations) links the earlier baseline, service-focused revision and subsequent scope/design artifacts. [EX-10](evidence/design-dialogue-2026-12-06.md#ex-10) preserves the audit correction. The two iterations are no longer marked pending. Actual teacher checkpoint feedback and the changes it prompted remain a separate evidence item; remaining implementation, runtime tests and release tasks retain their actual statuses.
+
 ## Handoff and open decisions
 
 The current baseline contains 19 functional requirements, 10 non-functional requirements and eight stories. Each of the 19 acceptance criteria maps to a planned test. Seven additional quality checks bring the register to 26. AC-17 / TC-24 covers a lost storyboard acknowledgment and retry, including recovery of stalled PostgreSQL-backed jobs. AC-18 / TC-25 covers an interrupted interview and reconnect. AC-19 / TC-26 covers Clerk/Google connection of an external MCP client, service API/MCP permission equivalence and the absence of profile tools/resources. The website tests and teacher checkpoints await execution and review.
 
 The protected categories are more detailed background and future plans; the structure is one longer profile page with separate project and tool pages. The owner confirmed that the profile is single, static and outside MCP; Q-16 is resolved and no profile-editor decision remains. The owner selected B, the work-first wireframe, with a brief introduction and projects higher on the page. The later redesign request supersedes the warm background with Palantir/Bloomberg-inspired interfaces and Linear-like restraint. The current graphite/amber mockup retains prominent project modules and simplifies navigation to Profile / Projects / Contact with View project and Open app actions. Final imagery and content remain to be approved. Still open are the exact additional owner-profile content, approved contact destination, facts, assets and demo samples; the side-project MCP tool catalogue and write capabilities; service integration; storyboard and interview controls; refinement of the styled draft and deployment details. The provider is Clerk with Google only. Reader-profile and sharing decisions are superseded rather than pending. The application storage and queue baseline is PostgreSQL alone, with Valkey only an accepted fallback if required. The coursework privacy and publication boundaries apply to both demos and release evidence.
 
-The project plan has two iterations and five checkpoints covering requirements, design, prototype, quality and launch. The requirements document carries the risks, exclusions and mandatory coursework deliverables. Linear tracks scope (ISL-5), requirements (ISL-6), design (ISL-7), integration (ISL-8), QA (ISL-9), release (ISL-10), storyboard (ISL-11), interview (ISL-12) and public portfolio (ISL-13).
+The owner confirmed two completed product/requirements/design iterations; the remaining prototype and release work is tracked as delivery stages. Five teacher checkpoints cover requirements, design, prototype, quality and launch, with actual feedback still to be recorded. The requirements document carries the risks, exclusions and mandatory coursework deliverables. Linear tracks scope (ISL-5), requirements (ISL-6), design (ISL-7), integration (ISL-8), QA (ISL-9), release (ISL-10), storyboard (ISL-11), interview (ISL-12) and public portfolio (ISL-13).
 
 [Requirements and risk register](https://github.com/islamkhanx/swe-personal-website/blob/main/docs/requirements.md) · [Acceptance tests](https://github.com/islamkhanx/swe-personal-website/blob/main/docs/acceptance-tests.md) · [Linear requirements task](https://linear.app/islamkhanx/issue/ISL-6)
 

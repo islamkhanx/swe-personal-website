@@ -39,7 +39,7 @@ The owner prefers **PostgreSQL alone if it can cover state and queues**, and acc
 
 The owner responded “Nice” to the latest design and asked to publish this conversation's dialogue and iterations. The [dialogue archive](evidence/design-dialogue-2026-12-06.md) preserves exact owner wording and attributed assistant excerpts/summaries; the [iteration record](evidence/design-iterations-2026-12-06.md) links the alternatives, warm concept and graphite redo to immutable commits. This is positive owner feedback on the visual direction. Exact personal content, final assets and actual teacher feedback still require their own records.
 
-This is the design stage. Clerk provisioning, MCP endpoint registration, implementation, live testing and teacher design approval have not occurred.
+The owner has confirmed two completed product/requirements/design iterations; the [iteration history](evidence/design-iterations-2026-12-06.md#two-completed-project-iterations) records the general concept and its focused revision. The recorded website artifacts cover requirements and design. Clerk provisioning, MCP endpoint registration, application implementation, runtime results and actual teacher design feedback remain separate evidence items that are not yet recorded here.
 
 ## Architecture
 
