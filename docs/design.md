@@ -4,6 +4,10 @@
 
 [Requirements](requirements.md) · [Acceptance tests](acceptance-tests.md) · [Decision history](requirements-interview.md) · [Dialogue and iteration evidence](evidence/README.md) · [Design task](https://linear.app/islamkhanx/issue/ISL-7)
 
+## Work-content handoff
+
+The [T2 content inventory](content-inventory.md) contains the owner-supplied Kaspi.kz career timeline, responsibilities and outcomes, plus the Avito training account, in all three languages. Use [the structured work content](../content/profile/work.json) for the future profile's work section and [the readable copy](content/work-experience.md) for editorial review. Preserve the work-first opening and place career background in its existing profile section. Month/year dates replace changing tenure counters; Avito is explicitly training. The senior role includes team mentorship, voice/chat automation, summarization and R&D; the Team Lead role contains the supplied process, throughput and PR-volume outcomes. Do not reuse the source screenshot or add employer logos without an asset record. Other profile topics and owner review of exact translations remain open. [Privacy and ethics](privacy-and-ethics.md) records the associated risks and unverified runtime controls.
+
 ## Accepted direction and current status
 
 The site presents **one fixed, authored profile belonging to the owner**, organised as **one longer profile page with separate project and tool pages**. Its approved public portion is readable by anyone; **more detailed background and future plans** are the selected categories available after sign-in. Exact facts and copy still need approval. Accounts exist for authentication and private saved work. The profile has no runtime editor, CMS or MCP interface. Member profiles, a directory and named-recipient profile sharing are superseded.
@@ -378,4 +382,5 @@ Checked on 6 December 2026. Library capabilities support the design; performance
 - [FastMCP: remote OAuth](https://gofastmcp.com/docs/servers/auth/remote-oauth)
 - [FastMCP: FastAPI integration](https://gofastmcp.com/docs/integrations/fastapi) and [HTTP deployment](https://gofastmcp.com/docs/deployment/http)
 - [Vue: static site generation](https://vuejs.org/guide/scaling-up/ssr.html)
+
 

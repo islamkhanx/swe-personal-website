@@ -22,6 +22,12 @@ The owner selected **more detailed background and future plans** as the addition
 
 The owner clarified: “1.st profile doesn’t need mcp, 2nd profile is single and static, it is my profile”. The profile is fixed authored content, with no runtime editor, CMS or profile MCP tools/resources. Fixed protected sections are served through authenticated HTTP after sign-in. The accepted live storyboard and interview workflows remain in scope; MCP is for side-project services only. [Design Q-16](design.md#qa-record-and-next-decisions) is resolved.
 
+## Content baseline — work section
+
+The owner supplied work-history content for T2 on 6 December 2026 and confirmed April 2024 for the first Kaspi.kz role. The [content inventory](content-inventory.md) records all five Kaspi roles with the supplied responsibilities/results and Avito training/projects, with Kazakh, Russian and English drafts, stable content/source IDs and public/private/omitted classifications. [Readable copy](content/work-experience.md) · [Structured content](../content/profile/work.json) · [Privacy and ethical risk assessment](privacy-and-ethics.md).
+
+This fills existing profile and skills requirements without changing their IDs or the access model. The owner confirmed that the 15–25% automation improvement is relative growth and identified the capacity measure as FTE. Outcome claims remain owner-reported; exact measurement windows were not supplied. Owner review of translations, other personal sections, protected facts, contact and final assets remain open. The raw screenshot is source evidence, not a public asset. Site-wide T2 and hosted acceptance checks are not complete.
+
 ## First-release boundaries
 
 | Area | Included in the release | Boundary |
@@ -205,4 +211,5 @@ Linear holds issue status and checkpoint outcomes. The [acceptance test register
 | Content and design completion | Finish the actual content/rights inventory and remaining service flows in [design (ISL-7)](https://linear.app/islamkhanx/issue/ISL-7); keep [scope (ISL-5)](https://linear.app/islamkhanx/issue/ISL-5) and [requirements (ISL-6)](https://linear.app/islamkhanx/issue/ISL-6) aligned. Record the teacher's actual feedback and resulting changes. | Requirements and design |
 | Reviewable prototype | [Integrate the owner profile, private workspaces and authenticated agents (ISL-8)](https://linear.app/islamkhanx/issue/ISL-8). Its audience tasks cover [public discovery, demos and contact (ISL-13)](https://linear.app/islamkhanx/issue/ISL-13), the [editable storyboard (ISL-11)](https://linear.app/islamkhanx/issue/ISL-11) and [practice interview and assessment (ISL-12)](https://linear.app/islamkhanx/issue/ISL-12). | Prototype |
 | Verified release | [Test the three audience journeys on the Render candidate (ISL-9)](https://linear.app/islamkhanx/issue/ISL-9), collect feedback and fix defects. [Recheck the public site and both tools, tag the release and submit the coursework (ISL-10)](https://linear.app/islamkhanx/issue/ISL-10). | Quality and launch |
+
 
