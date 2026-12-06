@@ -2,7 +2,7 @@
 
 Use this register to follow a product goal from design to the check on the hosted release. The [requirements](requirements.md#user-stories-and-acceptance-criteria) define the stories and acceptance criteria. Each row below has a stable test ID. When a check runs, record the result, revision, language, device or browser, and a link to the observed evidence. For a failure, link the defect and its retest.
 
-The [design draft](design.md) maps the selected PostgreSQL, Redis, Vue and FastAPI/FastMCP stack to these checks. The technology selection does not change the existing acceptance IDs or record any test as passed. MCP-specific checks remain proposed until its audience and tool capabilities are decided.
+The [design draft](design.md) maps the PostgreSQL-only application storage/queue baseline, static Vue, FastAPI/FastMCP and dedicated PWS Clerk development application to these checks. Google is the only sign-in provider. TC-13 and TC-14 retain their IDs with the owner’s revised profile-access meaning; TC-26 adds the authenticated MCP connection and permission check. No change records a test as passed. The exact write-tool catalogue remains open.
 
 ## Portfolio visitors
 
@@ -13,7 +13,7 @@ A portfolio visitor starts at home to learn about the owner, explore the work or
 | TC-15 | FR-01, FR-02, FR-03, FR-04, FR-05, FR-10 | US-01 / AC-15 | Start at home in a fresh browser. Find the owner’s background, interests and future plans. Choose a project and identify the skill it demonstrates. These paths open without an account. | Planned |
 | TC-01 | FR-01, FR-16, NFR-03 | US-01 / AC-01 | Open both project demos from home without signing in. Each shows a sample input and the corresponding result. A recording has captions or a text walkthrough. | Planned |
 | TC-16 | FR-06, FR-07, FR-08, NFR-04 | US-01 / AC-16 | In each language, follow the public contact route and read the privacy statement. Verify the owner-approved destination. If a form is selected, use controlled test data. | Planned |
-| TC-02 | FR-09, FR-16, NFR-05 | US-01 / AC-02 | From each public demo, try the live action while signed out. The site offers sign-in and starts no job or interview. A direct service request without a session also leaves the operation unstarted. | Planned |
+| TC-02 | FR-09, FR-16, NFR-05 | US-01 / AC-02 | From each public demo, try the live action while signed out. The site offers Google-only sign-in through the PWS Clerk application and starts no job or interview. A direct service request without valid authentication also leaves the operation unstarted. | Planned |
 
 ## Video creators
 
@@ -24,7 +24,7 @@ A video creator brings notes, makes editorial choices and checks how a changed s
 | TC-03 | FR-14 | US-02 / AC-03 | Sign in and enter a note with a recognizable subject and detail. Generate a storyboard and open a scene preview. Confirm that the scenes reflect the note. | Planned |
 | TC-04 | FR-14, NFR-06 | US-02 / AC-04 | Edit a specific detail in a generated scene. Open its preview and compare the rendered change with the edit. | Planned |
 | TC-09 | FR-14, FR-18, NFR-08 | US-05 / AC-09 | Use an approved note in each of Kazakh, Russian and English. Pick one detail from the note and find it in a generated scene. Edit the detail and verify the preview reflects it in the selected language. | Planned |
-| TC-24 | FR-14, FR-17, NFR-06, NFR-09 | US-02 / AC-17 | Submit a note. Drop the first response after acceptance, then retry with the same submission identifier while the job is running. Reconnect after a service restart and retry again after completion. Every retry must return the same job ID. The creator must be able to open exactly one saved storyboard for the completed job. | Planned |
+| TC-24 | FR-14, FR-17, NFR-06, NFR-09 | US-02 / AC-17 | Submit a note. Drop the first response after acceptance, then retry with the same submission identifier while the job is running. Reconnect after a service restart and retry again after completion. Stop a worker after it claims a PostgreSQL-backed job; verify that stale-attempt recovery makes the accepted job runnable and that an expired attempt cannot commit over its replacement. Every retry must return the same job ID. The creator must be able to open exactly one saved storyboard for the completed job. | Planned |
 
 ## Interview candidates
 
@@ -38,15 +38,23 @@ An interview candidate wants speaking practice and feedback they can use. Design
 | TC-08 | FR-15, FR-17, NFR-04, NFR-10 | US-04 / AC-08 | Use approved test speech. Verify that any temporary audio is encrypted and gone as soon as the turn is transcribed. Interrupt an answer and simulate a failed transcription. Check deletion when processing stops. In a separate run, stop a worker while it is handling audio. Any crash leftovers must be gone within 15 minutes of the crash. Inspect storage and logs. Record timestamps and item counts without retaining recordings. | Planned |
 | TC-25 | FR-15, FR-17, NFR-09 | US-03 / AC-18 | Complete a turn, then disconnect during the next answer. Restart the service, reconnect and repeat only the interrupted answer. Also disconnect after a turn is saved but before the browser receives confirmation. Finish and reopen the interview. Each completed question and answer must appear once, in order, with the final assessment. | Planned |
 
-## Shared profiles and saved work
+## Owner profile access and private saved work
 
-Ownership, sign-in state and named-recipient sharing determine access. Exercise these conditions across the portfolio and both tools. [Prototype (ISL-8)](https://linear.app/islamkhanx/issue/ISL-8/build-the-personal-website-with-two-live-services-and-member-profiles)
+Only the website owner has a visible profile. Its designated additional information is available to every reader authenticated through PWS Clerk and Google. Saved work remains private to its creator. Reader profiles, directories and named-recipient grants are outside the current scope. [Prototype (ISL-8)](https://linear.app/islamkhanx/issue/ISL-8)
 
 | Test | Requirement | Story and criterion | Check on the hosted site | Result |
 | --- | --- | --- | --- | --- |
 | TC-07 | FR-09, FR-17, NFR-09 | US-04 / AC-07 | Save an edited storyboard and finish a test interview. Sign out and back in, then repeat the check after a service restart and after redeployment. The creator can reopen and edit the saved scene. The candidate can open the text of every question and completed answer in order, together with the same final assessment. | Planned |
-| TC-13 | FR-10, FR-11, FR-12, FR-13, NFR-05, NFR-09 | US-07 / AC-13 | Share a private test profile with one account. Only the owner and named recipient may read the profile and its private assets. Check the unrelated account, guest, and former recipient session after sign-out for zero private data. A denied write must change zero visibility or grant records. Compare owner, profile, visibility and grant before and after a candidate restart and redeploy. | Planned |
-| TC-14 | FR-12, FR-17, NFR-04, NFR-05 | US-07 / AC-14 | Open the shared profile as its recipient. Check the recipient’s history and directly request the owner’s storyboard, text dialogue and final assessment. No item may be listed or returned. Repeat as an unrelated account and a signed-out visitor. | Planned |
+| TC-13 | FR-09, FR-10, FR-11, FR-12, FR-13, NFR-04, NFR-05, NFR-09 | US-07 / AC-13 | Use approved public and signed-in-only owner-profile fixtures, including a protected asset. A fresh guest sees the public content only. Two independent Google accounts in the PWS Clerk application can both find and read the additional information. Neither reader acquires a visible profile. After browser sign-out, direct protected page/API/asset requests are denied. Inspect public HTML, bundles, repository content and evidence for zero protected payloads. Verify the owner-content classification after restart and redeploy. | Planned |
+| TC-14 | FR-12, FR-13, FR-17, NFR-04, NFR-05 | US-07 / AC-14 | Create independent storyboards and completed interviews under accounts A and B. Each can reopen its own work and read the owner’s additional profile information. From each account, check lists and direct requests for the other’s storyboard, text dialogue and final assessment: none may be listed or returned. Repeat unauthenticated. Site ownership must not grant automatic access to another account’s saved work. Pair with TC-26 for MCP access. | Planned |
+
+## Connected agents
+
+An external agent connects through Clerk OAuth with Google sign-in and acts on the connected person’s application account. The approved API and MCP operations share authorization rules. The exact write-tool catalogue is still a design decision; record the tested catalogue and credentials lifecycle without exposing secrets.
+
+| Test | Requirement | Story and criterion | Check on the hosted site | Result |
+| --- | --- | --- | --- | --- |
+| TC-26 | FR-09, FR-12, FR-17, FR-19, NFR-05, NFR-09 | US-08 / AC-19 | Connect a supported MCP client through the dedicated PWS Clerk development application using Google sign-in. Verify that the connected identity maps to the same application account used by the website. With the approved tool catalogue, compare API/MCP access to the owner’s signed-in-only content, own saved work and the other account’s saved work. Both transports must enforce the same permissions; an account ID supplied as an argument cannot grant access. Reject missing, invalid or expired credentials. Exercise the documented agent-authorization revocation path separately from browser sign-out, and record its observed enforcement. Verify that the account mapping survives a service restart. | Planned |
 
 ## Coursework review
 
@@ -59,7 +67,7 @@ The course submission has its own verification story. [Coursework criteria](requ
 
 ## Conditions for the quality and launch reviews
 
-Run the checks against the identified Render candidate. For launch, recheck portfolio discovery, both live tools, language coverage and access rules at the final public URL and attach evidence for that deployed commit. Use approved sample material and redact credentials and private outputs. [Quality review (ISL-9)](https://linear.app/islamkhanx/issue/ISL-9/test-portfolio-discovery-storyboard-creation-and-interview-practice) · [Render release (ISL-10)](https://linear.app/islamkhanx/issue/ISL-10/release-the-portfolio-and-both-tools-on-render)
+Run the checks against the identified Render candidate. For launch, recheck portfolio discovery, both live tools, language coverage, Google sign-in, the authenticated MCP connection and access rules at the final public URL and attach evidence for that deployed commit. Use approved sample material and redact credentials and private outputs. [Quality review (ISL-9)](https://linear.app/islamkhanx/issue/ISL-9/test-portfolio-discovery-storyboard-creation-and-interview-practice) · [Render release (ISL-10)](https://linear.app/islamkhanx/issue/ISL-10/release-the-portfolio-and-both-tools-on-render)
 
 ## Quality checks
 
@@ -67,8 +75,8 @@ The [non-functional requirements](requirements.md#non-functional-requirements) s
 
 | Test | Requirement | Procedure and evidence | Result |
 | --- | --- | --- | --- |
-| TC-17 | NFR-01 | Record the browser, viewport in CSS pixels and locale. On mobile and desktop, follow home → demo/contact, note → edit → preview, interview → feedback and the shared-profile path. Inspect the longest translated labels. Identify any clipped control, unintended page-wide horizontal scroll or step that cannot be completed. | Planned |
-| TC-18 | NFR-02 | Give at least one other person a goal from each audience and an account with a shared test profile. Ask them to find a public demo and contact route, preview their scene edit, locate interview feedback and open the share. Observe without coaching. Record each task as independent, assisted or incomplete, with the defect and retest where needed. | Planned |
+| TC-17 | NFR-01 | Record the browser, viewport in CSS pixels and locale. On mobile and desktop, follow home → demo/contact, note → edit → preview, interview → feedback and public profile → Google sign-in → additional owner information. Inspect the longest translated labels. Identify any clipped control, unintended page-wide horizontal scroll or step that cannot be completed. | Planned |
+| TC-18 | NFR-02 | Give at least one other person a goal from each audience and access through their own Google sign-in. Ask them to find a public demo and contact route, preview their scene edit, locate their interview feedback and find the owner’s additional information after signing in. Observe without coaching. Record each task as independent, assisted or incomplete, with the defect and retest where needed. | Planned |
 | TC-19 | NFR-03 | Use the keyboard for navigation, language switching, editing, interview start/stop and opening saved results. Record unreachable controls, missing visible focus, unnamed controls or errors that cannot be identified. Check titles, headings, informative images and a captioned or equivalent text version of each recorded demo. | Planned |
 | TC-20 | NFR-04 | Reconcile every published personal fact, image, demo and evidence capture with its inventory entry, approval and any required rights or consent. Inspect the public build, public repository and release evidence for excluded personal data, credentials and private service results. Record counts and disposition without copying sensitive material. | Planned |
 | TC-21 | NFR-06 | Time the four actions listed under [Service response times](#service-response-times) during the ordinary storyboard and interview checks. Record the observed waits and any missing result. | Planned |

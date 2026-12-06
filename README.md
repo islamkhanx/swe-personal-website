@@ -13,7 +13,9 @@ Both tools will work in Kazakh, Russian and English. Running either tool require
 
 ## Technical baseline
 
-The owner selected PostgreSQL for durable records, Redis for transient state and queues, a static Vue frontend, and FastAPI with FastMCP for agent access on 6 December 2026. Design is in progress. The architecture details, access choices and user-interface direction are recorded as proposals or open questions in the design draft. Build and run commands will be added with the implementation.
+The selected design uses **PostgreSQL for data, application state and durable jobs**, a **static Vue frontend**, and **FastAPI with FastMCP**. Procrastinate is the recommended PostgreSQL worker library. Redis/Valkey is not required for the first release; this follows the owner's preference for PostgreSQL alone where feasible.
+
+Use a dedicated **Clerk development application with Google-only sign-in** for the website and authenticated agent connections. Only the owner's profile is presented: approved public sections plus additional information after sign-in. Visitors have accounts for their own private saved work; there are no public member profiles or named-recipient profile shares. The exact content, screens and MCP tool catalogue remain in design Q&A. Build and run commands will be added with implementation.
 
 ## How the project is delivered
 
@@ -27,5 +29,5 @@ The course brief is attached to the Linear project as `pasted.md`. Its requireme
 
 ## Review and handoff
 
-The site also serves as my KBTU software engineering submission. The assessor starts with the demo file, locates the required topics on my public profile, signs in to test private profile sharing and traces the release to its evidence. The submission includes the report, source link, AI evidence PDF and demo text file. Use the private submission channel for any dedicated test credentials required by the course. This GitHub repository is public.
+The site also serves as my KBTU software engineering submission. The assessor starts with the demo file, locates the required topics on my public profile, signs in through Clerk/Google to inspect the additional owner information and private workspace, and traces the release to its evidence. The submission includes the report, source link, AI evidence PDF and demo text file. Use the private submission channel for any dedicated test credentials required by the course. This GitHub repository is public.
 

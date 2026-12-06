@@ -1,141 +1,196 @@
 # Website design and decision Q&A
 
-**6 December 2026 · ISL-7 · Draft for owner Q&A**
+**6 December 2026 · ISL-7 · Revised after owner answers**
 
 [Requirements](requirements.md) · [Acceptance tests](acceptance-tests.md) · [Decision history](requirements-interview.md) · [Design task](https://linear.app/islamkhanx/issue/ISL-7)
 
-## Decision status
+## Accepted direction and current status
 
-The owner has authorized the design stage and selected the technologies below. The architecture, screen arrangements and defaults in this document are proposals unless explicitly marked **accepted**. No teacher design approval, implementation, runtime verification or hosting purchase is recorded here.
+The site presents **only the owner's profile**. Its approved public portion is readable by anyone; additional designated information is available to any signed-in visitor. Accounts exist for authentication and private saved work. Member profiles, a directory and named-recipient profile sharing are superseded.
+
+The owner selected a dedicated **Clerk development application with Google as the only sign-in method**, for both the website and connected agents. The frontend remains static Vue; the backend remains FastAPI with FastMCP.
+
+The owner prefers **PostgreSQL alone if it can cover state and queues**, and accepts Valkey as an alternative. The design review finds PostgreSQL suitable for this first-release workload, so the selected architecture has **one application datastore: PostgreSQL**. This is a reasoned design choice supported by the queue and database documentation, not a measured throughput claim.
 
 | ID | Decision | Status |
 | --- | --- | --- |
-| D-01 | PostgreSQL is the database. | Accepted by owner |
-| D-02 | Redis is used for state and queues. | Accepted by owner |
-| D-03 | The frontend is a statically deployed Vue application. | Accepted by owner |
-| D-04 | The backend uses FastAPI and exposes FastMCP for agents. | Accepted by owner |
-| D-05 | Durable product records live in PostgreSQL; Redis state is transient and recoverable. | Design interpretation of D-01/D-02 and NFR-09 |
-| D-06 | Browser API and MCP share application services and authorization. | Proposed |
-| D-07 | Use a modular backend and a separately supervised worker; retain private adapters to the existing project engines. | Proposed; inspect engine contracts before finalizing runtime boundaries |
-| D-08 | Pre-render approved owner portfolio and demo pages at build time; load account data through protected APIs. | Proposed |
-| D-09 | Use stateless Streamable HTTP for MCP and explicit durable workflow IDs. | Proposed |
-| D-10 | New member profiles start private, owners edit their own profiles, and recipients receive read access. | Proposed; requires owner answer |
-| D-11 | Use Google sign-in initially. | Proposed; provider question remains open |
-| D-12 | Initially allow only the owner's external agents, with account-scoped access. | Proposed; MCP audience question remains open |
+| D-01 | PostgreSQL is the durable database. | Accepted |
+| D-02 | Use PostgreSQL for application state and durable queues; omit Redis/Valkey from the first deployment. | Selected under the owner's explicit conditional authorization; supersedes initial Redis choice |
+| D-03 | Statically deployed Vue frontend. | Accepted |
+| D-04 | FastAPI backend with FastMCP agent access. | Accepted |
+| D-05 | Clerk development application dedicated to PWS; Google-only sign-in. | Accepted |
+| D-06 | Agents authenticate through Clerk/Google and act with the same account boundaries as website users. | Accepted |
+| D-07 | Only the owner's profile, with public and signed-in sections. | Accepted; replaces member-profile/sharing subsystem |
+| D-08 | Shared application services behind browser API and MCP. | Engineering recommendation |
+| D-09 | Procrastinate with psycopg for PostgreSQL jobs, in a separately supervised worker. | Engineering recommendation |
+| D-10 | Pre-render approved public pages; fetch protected content through APIs. | Engineering recommendation |
+| D-11 | Stateless Streamable HTTP MCP with explicit workflow IDs. | Engineering recommendation |
+| D-12 | Owner content editing workflow and exact MCP write tools. | Open; no CMS or publication tool implied |
 
-D-01 supersedes the earlier open-database decision. The selected technologies do not change the three audiences, language support, owner-only saved work, profile-sharing boundary or existing FR/AC/TC identifiers.
+This is the design stage. Clerk provisioning, MCP endpoint registration, implementation, live testing and teacher design approval have not occurred.
 
-## Architecture proposal
-
-Use one application layer with modules for identity, profiles/shares, storyboards, interviews and job recovery. FastAPI and FastMCP are entry points into that layer. A worker handles slow operations. Separate process roles do not require independently designed microservices.
+## Architecture
 
 ```mermaid
 flowchart TD
     Browser["Static Vue frontend"] --> API["FastAPI"]
-    Agent["Authorized agent"] --> MCP["FastMCP"]
+    Agent["Connected agent"] --> MCP["FastMCP"]
+    Browser -. "Google sign-in" .-> Clerk["Clerk"]
+    Agent -. "OAuth consent" .-> Clerk
     API --> App["Application services and permissions"]
     MCP --> App
-    App --> PG[("PostgreSQL")]
-    App --> Redis[("Redis state and queues")]
-    Redis --> Worker["Background worker"]
-    Worker --> PG
+    App --> PG[("PostgreSQL data, state and jobs")]
+    Worker["Procrastinate worker"] --> PG
     Worker --> Engines["Private project adapters"]
 ```
 
-The browser receives approved public assets and application code. It obtains private profiles and saved work from the API after authorization. Neither browser nor agent connects directly to PostgreSQL or Redis. The agent's authenticated identity determines whose work it can access.
+Clerk establishes identity. FastAPI and FastMCP validate the appropriate credentials and pass a verified actor into the same application services. Those services enforce public/signed-in content access, private-work ownership and operation-specific permissions.
 
-The website provides orchestration, identity, permissions and account history. Before implementing adapters, inspect the existing video and interview engines for their request schemas, authentication, idempotency, streaming, cancellation, storage ownership and deployment readiness. Their source stays in the designated private repositories.
+A modular backend contains identity integration, owner content, storyboards, interviews and job/recovery modules. Process roles can be supervised separately without turning them into separate product microservices. Existing video/interview source remains private; inspect those engines before finalizing adapters, storage ownership and runtime placement.
 
-### PostgreSQL and Redis responsibilities
+### Where state lives
 
-| PostgreSQL: authoritative records | Redis: transient state and delivery |
+| Need | Design |
 | --- | --- |
-| Account identity and provider/subject mapping | Expiring browser sessions and OAuth handshake state |
-| Profiles, visibility policies and named-recipient grants | Short-lived activity/connection state |
-| Storyboard jobs, original requests, submission IDs and results | Queue messages carrying job IDs |
-| Saved scenes and edit revisions | Progress notifications |
-| Interview sessions, questions, committed text answers and assessments | Coordination leases and rate-limit counters |
-| Dispatch/outbox records and attempt/version metadata needed for recovery | Bounded caches where invalidation is safe |
+| Authentication sessions, Google login and agent OAuth grants | Clerk |
+| Stable application account identity | PostgreSQL mapping to Clerk user ID |
+| Owner content classification and protected text | PostgreSQL; only an approved public projection may enter static assets |
+| Storyboard requests, scenes, revisions and jobs | PostgreSQL |
+| Interview sessions, ordered completed text turns and assessments | PostgreSQL |
+| Background queue, retry schedule and worker recovery metadata | Procrastinate's PostgreSQL schema |
+| Small expiring application records | Typed PostgreSQL tables with `expires_at`; a small JSONB KV table only where useful |
+| Modest usage counters | Atomic PostgreSQL updates |
+| Current microphone/audio stream and connection-local buffers | Bounded process memory |
+| Progress seen by the browser | Read durable job state through HTTP polling; back off when idle |
 
-Losing Redis may interrupt an active request or require sign-in again. It must not erase saved work, completed interview turns or accepted storyboard jobs. Reconstruct queue work from PostgreSQL, and fail closed when authentication state cannot be verified. A Redis lease alone never authorizes a write or makes duplicate processing safe.
+Do not duplicate Clerk's login-session system in PostgreSQL. Do not persist every audio frame, generated token or VAD event. Use meaningful checkpoints and coarse progress changes.
 
-Use bounded TTLs for transient keys. If state and queues share one Redis instance, its memory policy must protect queued work; key prefixes do not create independent eviction policies. Select a maintained Python queue implementation after inspecting the existing engines, rather than inventing a queue protocol during implementation.
+An expired application record is invalid at read time, even before the cleanup job removes it. Index expiry/due-job lookups and delete old rows in bounded batches. Bound API and worker connection pools separately; keep worker concurrency configurable.
 
-### Design decisions and trade-offs
+`LISTEN/NOTIFY` may wake a worker, but the durable table and periodic polling determine pending work. Notifications carry opaque IDs or hints, never private text. If transaction pooling is later introduced, use an appropriate dedicated listening connection or disable notifications.
 
-| Proposal | Alternative considered | Reason and cost |
+### Why PostgreSQL alone is sufficient here
+
+PostgreSQL documents `SKIP LOCKED` as suitable for competing queue consumers. Procrastinate supplies the surrounding Python worker, retry and scheduling behavior. Its external-connection support allows queue insertion and application writes in one transaction.
+
+Removing the separate broker reduces service count and avoids the previous PostgreSQL-to-Redis dispatch gap. The cost is that queue traffic and business queries share database capacity. Monitor queue age, connection use, database load and table growth. Add Valkey only if measured workload or a concrete feature justifies independent transient storage.
+
+### Trade-offs
+
+| Decision | Alternative | Consequence |
 | --- | --- | --- |
-| Shared services behind API and MCP | Duplicate endpoint/tool business logic | One permission and idempotency model is easier to verify. Both transports must carry an explicit authenticated actor. |
-| PostgreSQL job and outbox transaction | Write the job and publish to Redis independently | Prevents a committed job from being stranded by a queue outage between writes. Adds a dispatcher and reconciliation process. |
-| Separate worker process | Perform generation inside API request handlers | Keeps slow tasks independent from interactive requests. Adds supervision and potentially another hosting service. |
-| Static Vue with public pre-rendering | Runtime server rendering or only an empty SPA shell | Keeps static deployment while making approved public pages available as HTML. Public content updates require rebuilding. |
-| Stateless remote MCP transport | Process-local MCP transport sessions | Fits durable explicit job IDs and multiple backend processes. Stateful server-initiated MCP interactions would need a separate justification. |
+| PostgreSQL + Procrastinate | PostgreSQL + Redis/Valkey queue | Fewer services and atomic enqueue; queue traffic shares database resources. |
+| Shared services for REST and MCP | Separate business logic for each interface | One permission and recovery model; each adapter must provide a verified actor. |
+| Separate worker role | Slow model calls inside web requests | Better process isolation and restart handling; adds worker supervision and possibly hosting cost. |
+| Static public pre-rendering | Runtime frontend rendering | Static hosting and readable initial HTML; public content changes need a rebuild. |
+| Clerk as OAuth authorization server | Website-operated OAuth proxy/server | Clerk owns login, consent and grants; Python token verification and MCP discovery still need integration testing. |
 
-These are proposed engineering choices, not additional owner-approved product features.
+## Identity and access
 
-## Recovery and persistence design
+### Website
 
-### Storyboard submission
+Use the Vue Clerk integration for Google sign-in. Configure Google as the only enabled authentication strategy. The FastAPI backend verifies Clerk credentials before returning protected profile sections or accepting live-tool work. The application maps a validated Clerk user ID to account-owned records; it never trusts a client-provided owner ID.
 
-The browser creates a stable submission ID before sending the note. The backend derives the owner from authentication and atomically creates a job and its outbox entry. Enforce a unique key on owner, operation and submission ID; store an input hash. An identical retry returns the existing job. Reusing the ID for different input returns a conflict.
+The owner chose the development instance for this PWS release. Clerk provides shared Google development credentials. Keep the selected environment visible in setup and release notes. Its documented development limitations are not evidence of production authentication validation; this choice does not waive HTTPS, token checks or data isolation.
 
-A dispatcher publishes the job ID to Redis. A worker claims the job using a guarded database transition, calls the project adapter and commits one saved storyboard. A unique job-to-storyboard relationship prevents duplicate saved results. A reconciler examines nonterminal or stale jobs and republishes recoverable work after queue loss or worker failure.
+### Remote MCP
 
-This yields one durable application result for a successful submission. It does not promise that an external AI provider is called only once after an ambiguous network failure. Reuse provider idempotency where supported and record attempt/cost information.
+Use Clerk's OAuth authorization server, with the deployed full MCP endpoint registered as the protected resource. A compatible agent discovers authentication, opens Clerk's Google sign-in and consent flow, then calls the server with an OAuth access token.
 
-### Draft UML sequence: accepted submission and recovery
+Browser session credentials and agent OAuth tokens are different credential types. They resolve to the same Clerk account and application permissions. Do not accept a Google token directly as website/MCP authorization or assume a browser session token is an MCP access token.
 
-The API participant also represents its supervised outbox-dispatch process role. The diagram describes application behavior; it is not a deployed topology.
+FastMCP's remote-auth mechanism can publish discovery metadata and delegate token validation. The implementation must validate the actual Clerk token format, issuer/active status, expiry, resource audience and granted scopes. Opaque OAuth tokens need supported Clerk verification/introspection; they cannot be validated merely by attempting JWT decoding. Use the verified token subject for account lookup.
+
+Public OAuth discovery routes remain reachable so an unauthenticated client can start sign-in. Protected operations require authentication. Configure the exact resource URL consistently in Clerk, metadata and token validation. Test against actual intended clients; an HTTP discovery check alone does not prove a completed OAuth connection.
+
+Keep FastMCP stateless at the transport layer and use explicit application job/session IDs. Combine MCP and application lifespans, keep mount paths consistent, and apply API/MCP middleware at the correct sub-application boundary.
+
+### Access matrix
+
+| Resource or action | Guest | Any signed-in visitor | Website owner |
+| --- | --- | --- | --- |
+| Approved public owner profile and demos | Read | Read | Read |
+| Designated additional owner information | Denied | Read | Read |
+| Start either live tool | Sign-in required | Allowed within chosen usage limits | Same |
+| Saved storyboard or interview | Denied | Own records only | Own records only |
+| Edit/publish owner profile content | Denied | Denied | Owner workflow to be selected |
+
+Authenticated agents follow the corresponding account column and their granted tool scopes. Website ownership does not grant implicit access to other people's private work.
+
+Mandatory coursework topics remain discoverable in the public portion. The owner still needs to choose the extra information to place behind sign-in. Keep protected data and assets out of the public repository, build and demonstrations; hiding a frontend element is not access control. Protected responses require a private/no-store cache policy and server-side checks on asset downloads.
+
+No new public member profile, member directory, recipient grant or sharing UI is required. Clerk's account controls are authentication settings, not a public website profile.
+
+### Candidate MCP tools
+
+The exact catalogue is an open product choice:
+
+| Tool family | Proposed behavior |
+| --- | --- |
+| Read owner information | Return public and signed-in content permitted to the caller |
+| Create storyboard | Note + language + stable submission ID → durable job ID |
+| Read job / saved storyboard | Only caller-owned work |
+| Edit scene | Only caller-owned scene, with expected revision |
+| Read interview history | Only caller-owned committed dialogue and assessment |
+
+Profile publication, deletion and interview control through MCP require explicit capability decisions. Do not expose all REST routes automatically.
+
+## Durable workflows
+
+### Storyboard
+
+Create a stable client submission ID before the first request. In one PostgreSQL transaction, create or retrieve the application job and enqueue its Procrastinate task using the same supported database connection.
+
+Enforce uniqueness on account, operation and submission ID. Store the input hash: an identical retry returns the existing job; reusing an ID with different input returns a conflict. The worker uses a guarded attempt transition and commits at most one saved storyboard per job. Keep database transactions short and release locks while calling external services.
+
+Retries can repeat external provider calls after ambiguous failures. Application constraints guarantee one saved successful result, not exactly-once remote execution.
+
+### Draft UML sequence
 
 ```mermaid
 sequenceDiagram
-    participant C as Client
-    participant A as API and dispatcher
+    participant C as Browser or agent
+    participant A as API or MCP service
     participant P as PostgreSQL
-    participant Q as Redis queue
     participant W as Worker
-    C->>A: Submit note and submission ID
-    A->>P: Transaction: get or create job and outbox
-    P-->>A: Committed job ID
+    C->>A: Submit note and stable ID
+    A->>P: One transaction: application job and queued task
+    P-->>A: Commit job ID
     A-->>C: Return durable job ID
-    loop Dispatch pending durable work
-        A->>P: Read eligible outbox records
-        A->>Q: Publish job ID
-    end
-    W->>Q: Claim delivery
-    W->>P: Claim current job attempt
+    W->>P: Claim eligible task and current attempt
+    P-->>W: Committed claim
     W->>W: Generate through private adapter
-    W->>P: Commit one result if attempt is current
-    W->>Q: Acknowledge delivery
-    C->>A: Retry submission or query job
-    A->>P: Read owner-authorized job and result
+    W->>P: Commit unique result if attempt is current
+    W->>P: Complete queue task
+    C->>A: Retry or query status
+    A->>P: Read caller-owned job and result
     P-->>A: Same job and saved result
-    A-->>C: Restore current state
+    A-->>C: Restore state
 ```
 
-The implementation must mark successfully dispatched outbox entries, reclaim abandoned deliveries, bound retries and reconcile durable jobs. Duplicate deliveries must be harmless. It must also distinguish retryable failures from failures requiring a new user action.
+Configure bounded retries/backoff and periodic stalled-worker recovery. Procrastinate documents that abrupt worker termination can leave jobs stalled unless recovery is configured. Heartbeats and attempt versions distinguish a lost worker from a slow active operation. A recovered task whose application result already exists returns that result safely.
 
-### Interview turns
+### Interview
 
-Persist the session, language, question identity and ordered completed answers in PostgreSQL. Give each answer attempt a stable identifier and enforce uniqueness for committed turns. A conditional update or attempt version prevents a stale worker from overwriting a later attempt.
+Persist session language, stable question/turn IDs, committed text answers and the current dialogue revision. A turn is complete only after its answer text commits; the browser receives its “saved” acknowledgment afterwards. Unique turn constraints and conditional attempt updates prevent duplicate answers or stale-worker overwrites.
 
-A turn becomes complete only when its text answer has committed. The UI displays “saved” after that acknowledgment. After reconnect, the server returns the committed question/answer sequence and the current incomplete question. A lost acknowledgment cannot create a second committed answer. Only the interrupted, uncommitted answer is repeated.
+On reconnect, read the completed sequence from PostgreSQL and repeat only the interrupted, uncommitted answer. Commit the final assessment against the dialogue revision and return the dialogue and assessment together on later visits.
 
-Generate and save the final assessment against the committed dialogue revision. Reopening an interview returns that dialogue and its assessment together.
+Prefer a turn-taking voice session with automatic end-of-speech detection. Exact preparation controls and interruption behavior remain open; adding a “finish answer” control would supplement automatic detection.
 
-### Draft UML class model: private work
+### Draft UML class model
 
-This is a logical model for recoverable work, not a final SQL schema. Identity, profile and grant details remain subject to Q&A.
+This is a logical model, not the final SQL schema.
 
 ```mermaid
 classDiagram
     direction TB
     class Account {
         UUID id
+        string clerk_user_id
     }
     class StoryboardJob {
         UUID id
-        UUID owner_id
         string submission_id
         string request_hash
         string status
@@ -143,12 +198,10 @@ classDiagram
     }
     class Storyboard {
         UUID id
-        UUID job_id
         int revision
     }
     class InterviewSession {
         UUID id
-        UUID owner_id
         string language
         string status
         int revision
@@ -172,138 +225,98 @@ classDiagram
     InterviewSession "1" --> "0..1" Assessment : retains
 ```
 
-### Audio lifecycle
+Owner content is a separate section model with locale, approved content and audience classification `public` or `signed_in`. It is not a profile attached to every account. The queue library owns its queue tables; application history remains independent of completed-job pruning.
 
-Prefer bounded in-memory streaming where the existing engine supports it. If audio must be written, encrypt it before storage and register its expiry. Delete each turn's raw audio after transcription, and clean up abandoned or failed attempts when processing stops.
+### Audio deletion
 
-A cleanup task inside the transcription worker is insufficient for a worker crash. Use an independently supervised sweeper with timing and storage access that can meet the existing 15-minute maximum. Document the worst-case cleanup delay, including a stuck worker and abandoned upload. Do not retain raw audio in Redis persistence, database backups, request logs or account history.
+Prefer bounded in-memory audio processing. Ensure the selected browser-upload and server path does not silently spool plaintext audio to disk. Commit completed text and release audio buffers; after a lost connection/process, the candidate repeats only the uncommitted answer.
 
-Speech-provider retention and deletion behavior must be verified before selecting a provider. The website's local cleanup alone cannot establish deletion by a third party. TC-08 remains planned until an actual controlled-crash check passes.
+If an engine requires written audio, preserve the accepted rule: encrypt before writing, delete after transcription or abandoned processing, and independently clean crash leftovers within 15 minutes. Do not store raw audio in PostgreSQL queue arguments, backups or logs. Verify speech-provider retention separately. TC-08 needs an actual controlled-crash check.
 
-## API and MCP boundary
+## Sitemap and wireframe brief
 
-Browser HTTP endpoints and MCP tools call the same application services with a server-derived actor. An agent-supplied account ID is a resource selector at most, never proof of access. Site ownership does not automatically authorize reading other members' private outputs.
-
-Candidate MCP capabilities, all subject to audience and scope decisions:
-
-| Capability | Proposed contract |
-| --- | --- |
-| Read profile | Return only content the authenticated actor may read |
-| Submit storyboard | Accept note, language and stable submission ID; return durable job ID |
-| Read job / saved storyboard | Require ownership and return the current durable state |
-| Edit owned scene | Require ownership and expected revision to detect conflicting edits |
-| Read own interview history | Return only the actor's committed dialogue and assessment if this tool is approved |
-
-Changing visibility, sharing, deleting content and publishing are separate capability decisions. Do not auto-expose every REST endpoint. Voice-session control through MCP is also uncommitted; selecting FastMCP does not require an agent voice interface.
-
-Use Streamable HTTP, explicit workflow IDs and a curated tool schema. Proposed stateless transport keeps MCP protocol sessions separate from durable application sessions. Mount FastMCP with its lifespan combined with database/Redis startup and shutdown. Verify the actual mount URL, authentication, discovery routes and HTTP behavior. Where separate CORS configuration is needed, isolate the API and MCP middleware according to the FastMCP integration documentation.
-
-Browser session credentials and agent credentials need separate issuance flows but a common account/permission model. Choose the provider and MCP audience before committing to delegated OAuth or another supported agent credential flow. Keep secrets out of the static bundle.
-
-## Access policy proposal
-
-Existing read boundaries remain binding. Editing and initial visibility defaults below remain proposed.
-
-| Resource | Owner | Named profile recipient | Other account / guest |
-| --- | --- | --- | --- |
-| Approved public profile | Read | Read | Read |
-| Private profile | Read | Read content granted to that recipient | Denied |
-| Storyboard, interview dialogue, assessment | Read; applicable owner edits | Denied | Denied |
-| Profile editing and grant changes | Owner only, proposed | No edit, proposed | Denied |
-| New profile visibility | Private until owner publishes, proposed | No automatic grant | No automatic publication |
-
-Sharing identifies a real account, not an unverified email string. The recipient-selection UI, invitation support and revocation behavior need answers. Do not add a public member directory by assumption.
-
-Apply permission checks to lists, direct URLs, downloads, stream connections and MCP calls. Protected responses use an appropriate private/no-store cache policy. Revocation must deny subsequent protected reads; material already received cannot be made unseen. Do not bake dynamic member profiles into the static build, because private-state changes must not leave previously generated public artifacts accessible.
-
-## Sitemap proposal
-
-Use explicit locale routes with equivalent paths in `kk`, `ru` and `en`. The UI language and a saved work item's language are separate: changing navigation language must not silently translate or regenerate a saved item.
+Use equivalent `kk`, `ru` and `en` routes. Changing UI language preserves the current page/work item; it does not regenerate saved content.
 
 | Route family | Purpose | Access |
 | --- | --- | --- |
-| `/:locale/` | Introduce the owner, show selected work, offer demos and contact | Public |
-| `/:locale/about` | Education, subjects, interests, achievements, activities and future plans | Approved public content |
-| `/:locale/projects` | Explain projects and the skills they demonstrate | Public |
-| `/:locale/projects/storyboard`, `/:locale/projects/interview` | Approved sample input/result, explanation and live-tool entry | Public demos; sign-in to execute |
-| `/:locale/contact`, `/:locale/privacy` | Approved contact route and privacy information | Public |
-| `/:locale/app` | Return to own saved work and profiles shared with the account | Authenticated |
-| `/:locale/app/storyboards/:id` | Note, generation status, editable scenes and preview | Owner only |
-| `/:locale/app/interviews/:id` | Voice practice, recovery, completed dialogue and assessment | Candidate only |
-| `/:locale/app/profile` | Edit own profile, visibility and recipients | Owner; editing scope proposed |
-| `/:locale/profiles/:id` | Public or explicitly shared member profile | Server checks profile policy |
+| `/:locale/` | Introduction, selected work, demos and contact | Public |
+| `/:locale/about` | Owner profile and coursework topics; designated additional sections unlock after sign-in | Mixed, enforced by API/content projection |
+| `/:locale/projects` | Projects and evidence of skills | Public |
+| `/:locale/projects/storyboard`, `/:locale/projects/interview` | Approved example input/result and live-tool entry | Public demo; protected execution |
+| `/:locale/contact`, `/:locale/privacy` | Approved contact and privacy information | Public |
+| `/:locale/app` | Own saved storyboards and interviews | Authenticated |
+| `/:locale/app/storyboards/:id` | Note, job state, editable scenes and preview | Creator only |
+| `/:locale/app/interviews/:id` | Voice practice, recovery, dialogue and assessment | Candidate only |
+| `/:locale/connect` | Agent connection instructions and available capabilities | Instructions may be public; tool execution authenticated |
 
-Page count, labels, root-language choice and final route names remain design proposals. A navigation guard improves the experience; the backend still enforces access.
+A short home plus detailed About page is proposed; a longer single profile page is an alternative. Page labels, exact navigation and the content editing workflow are still open.
 
-### Layout brief for the wireframe round
-
-| Surface | Desktop proposal | Mobile proposal |
+| Surface | Desktop direction | Mobile direction |
 | --- | --- | --- |
-| Portfolio | Short introduction, selected projects, clear background/contact links | Same priorities in a single column; reachable language control |
-| Storyboard | Scene list, editable content and adjacent preview | Scene selection followed by editor/preview tabs |
-| Interview | Current question, microphone state, answer progress and completion action | One primary turn action; clear listening/processing/speaking state |
-| History | Storyboard list and interview dialogue/assessment entry points | Compact cards with explicit resume/open actions |
-| Profile sharing | Visibility control and named-recipient list with revoke action | Same controls in a linear form |
+| Portfolio | Concise introduction, selected projects and a clear path to more about the owner | Same priorities in one column |
+| Storyboard | Scene list, editor and adjacent preview | Scene list with editor/preview tabs |
+| Interview | Current question and explicit microphone/processing state | One primary turn action and legible status |
+| Saved work | Separate storyboard and interview entries | Compact resume/open cards |
+| Protected owner information | Unlock additional sections after Clerk sign-in | Return to the same section after sign-in |
 
-This table is a layout brief, not a completed wireframe deliverable. Produce actual editable desktop/mobile wireframes after the first access questions and visual-direction round.
+This is a layout brief. Actual editable desktop/mobile wireframes remain to be produced after the next product/UI choices. Include empty, loading, invalid-input, denied-access, microphone-waiting/denied, listening, transcribing, speaking, disconnect/resume and failed-generation states.
 
-Required UI states include loading, empty history, invalid input, access denied, microphone permission waiting/denied, listening, transcribing, next-question playback, disconnected, resumed, generation failure and unsaved scene changes. Preserve the public-demo path when a live service is unavailable.
+## Q&A record and next decisions
 
-## Open decision queue
-
-Ask no more than three concrete questions at a time. Record answers under their IDs and propagate accepted changes to requirements, affected tests and Linear tasks.
-
-| ID | Decision to resolve | Proposed starting point | Why it affects design |
-| --- | --- | --- | --- |
-| Q-01 | Whole-profile visibility or separate visibility per section? | Whole profile for the first release | Policy schema, edit screen and shared-profile preview |
-| Q-02 | Which sign-in accounts are accepted? | Google initially | OAuth configuration, identity model and onboarding |
-| Q-03 | Who can connect agents to FastMCP? | Owner's external agents initially | Delegated access, credential flow, consent and scopes |
-| Q-04 | Who can edit a profile and what is its initial visibility? | Owner edits; new profiles private | Mutation policy and first-account experience |
-| Q-05 | How are recipients selected and removed? Are invitations required? | Exact identifier of an existing account; explicit revoke | Grant model, account lookup and share-management screens |
-| Q-06 | Which operations may an agent perform? | Owned private work plus authorized reads; publication/sharing separate | Tool schema and consequential actions |
-| Q-07 | Which scene details can a creator edit and see in the preview? | Text, order and a bounded visual layout | Scene schema and what the 2-second preview check measures |
-| Q-08 | What choices precede an interview, and is interruption/barge-in needed? | Short turn-taking practice with automatic end-of-speech | Voice state machine, controls and transport |
-| Q-09 | Which visual direction and navigation best represent the owner? | Compare two concrete portfolio-first directions | Desktop/mobile wireframes, typography and composition |
-| Q-10 | Which facts, assets, samples and contact destination may be published? | Owner-approved inventory | Actual public content and three-language review |
-| Q-11 | How do the existing private engines integrate? | Inspect contracts before asking for a runtime choice | Adapter boundary, data ownership and service availability |
-| Q-12 | Which deployment arrangement and monthly cost are acceptable? | Present a priced Render configuration after inspection | Worker count, origins, database/queue plans and domain setup |
-
-Q-01, Q-02 and Q-03 form the first round. No answer is inferred from silence or from a preselected option.
-
-### Deployment details to resolve
-
-The known platform is Render. No hosting plan has been selected or provisioned. Review PostgreSQL backups/recovery, queue capacity, worker cost and the browser/API domain arrangement together.
-
-Render currently provisions new Key Value instances using **Valkey 8**, which is Redis-compatible. The owner's selected baseline remains **Redis**. Do not substitute the managed product without an explicit decision. Render's queue guidance uses `noeviction`; its free Key Value offering has no persistence. PostgreSQL recovery remains necessary even with queue persistence.
-
-A static frontend may be hosted separately from FastAPI. Verify cookies, OAuth callbacks, CORS, WebSockets/streaming and route behavior on the actual chosen origin arrangement. Do not assume a static-site rewrite supports every API transport.
-
-## Traceability and design review
-
-| Design area | Existing requirements / tests |
+| Question ID | Outcome |
 | --- | --- |
-| Public sitemap, content and demos | FR-01–08, FR-10, FR-16; TC-01, TC-15, TC-16, TC-20, TC-23 |
-| Identity, profile policy and grants | FR-09–13, NFR-05; TC-02, TC-13, TC-14 |
-| Storyboard state and preview | FR-14, FR-17–18, NFR-06, NFR-09; TC-03, TC-04, TC-07, TC-09, TC-21, TC-24 |
-| Voice dialogue, recovery and assessment | FR-15, FR-17–18, NFR-09; TC-05, TC-06, TC-07, TC-10, TC-25 |
+| Q-01 · Profile visibility granularity | Resolved by scope change: only owner profile, public plus signed-in information |
+| Q-02 · Sign-in providers | Resolved: Clerk development app, Google only |
+| Q-03 · Agent audience/authentication | Resolved: Clerk/Google-authenticated connections acting under the same account/access model |
+| Q-04 · Member-profile editing/defaults | Retired: member profiles removed; owner editing workflow becomes Q-15 |
+| Q-05 · Named-recipient sharing | Retired: signed-in owner sections replace recipient grants |
+| Q-06 · Exact MCP operations | Open |
+| Q-07 · Editable storyboard scene fields | Open |
+| Q-08 · Interview preparation and interaction | Open |
+| Q-09 · Visual direction and navigation | Open |
+| Q-10 · Exact public/protected facts, assets and contact destination | Open |
+| Q-11 · Existing engine contracts and deployment readiness | Inspect before selecting adapters |
+| Q-12 · Deployment arrangement and concrete monthly cost | Open; PostgreSQL-only topology selected |
+| Q-13 · Queue/state feasibility | Resolved at design level: PostgreSQL + Procrastinate; runtime validation pending |
+| Q-14 · Public profile page structure | Open |
+| Q-15 · How the owner updates content | Open; no CMS implied |
+
+Next questions should identify which extra information sign-in unlocks, choose the public page structure, and specify editable storyboard fields. Ask at most three per round. Exact facts/assets still require publication approval; selecting a category does not approve publishing personal material from conversation history.
+
+Then resolve visual direction, interview setup, MCP writes, engine integration and priced deployment. No answer is inferred from silence.
+
+## Traceability and review
+
+| Area | Requirements / checks |
+| --- | --- |
+| Public site and owner content | FR-01–08, FR-10–13, FR-16; TC-01, TC-13, TC-15–16, TC-20, TC-23 |
+| Identity and private-work isolation | FR-09, FR-12–13, FR-17, NFR-05; TC-02, TC-07, TC-13–14 |
+| Storyboard recovery and preview | FR-14, FR-17–18; TC-03–04, TC-07, TC-09, TC-21, TC-24 |
+| Voice recovery and assessment | FR-15, FR-17–18; TC-05–07, TC-10, TC-25 |
 | Audio deletion | NFR-10; TC-08 |
-| Desktop/mobile, keyboard and translations | NFR-01–03, NFR-08; TC-17, TC-18, TC-19, TC-23 |
-| Design sources and clean setup | NFR-07; TC-12, TC-22 |
+| Clerk-authenticated MCP | FR-19 / US-08 / AC-19; TC-26 |
+| Desktop/mobile, keyboard and languages | NFR-01–03, NFR-08; TC-17–19, TC-23 |
+| Editable sources and documented build | NFR-07; TC-12, TC-22 |
 
-The ordinary QA reference times remain 20 seconds for a storyboard, 2 seconds for a preview edit, 3 seconds to the next spoken question and 10 seconds to a saved assessment. The withdrawn percentile/concurrency benchmark is not reinstated.
+The existing IDs remain stable; the owner-profile access criteria replace named-sharing criteria in this revision. The MCP interface adds FR-19, US-08, AC-19 and TC-26. All runtime results remain planned.
 
-MCP checks to add after Q-03/Q-06: reject missing/invalid credentials, enforce ownership through tools, deny profile-recipient access to saved work, apply the same submission-id retry behavior, verify revoked credentials, and exercise mounted HTTP startup/routing. These are proposed checks, not completed tests.
+Ordinary QA references remain 20 seconds for a storyboard, 2 seconds for a preview edit, 3 seconds to the next spoken question and 10 seconds for a saved assessment. No percentile/concurrency release benchmark is reinstated.
 
-Design checkpoint completion still needs the answered decision record, approved content inventory, actual desktop/mobile wireframes, reviewed UML sequence and class diagrams, at least two reviewed trade-off decisions, service feasibility checks in all three languages and actual teacher feedback. ISL-7 specifies one use-case or sequence diagram and one component or class diagram; the editable drafts above cover the sequence/class choices but remain unreviewed.
+Finish design with the answered decision record, approved content inventory, actual desktop/mobile wireframes, reviewed UML sequence and class diagrams, reviewed trade-offs, service feasibility checks in all three languages and actual teacher feedback. The selected Clerk development instance and actual hosting cost belong in the release notes.
 
-## Technical sources checked on 6 December 2026
+## Primary technical references
 
-These sources support library and platform behavior. The architecture and product defaults are recommendations derived from the requirements.
+Checked on 6 December 2026. Library capabilities support the design; performance and deployment behavior still need measurement.
 
-- [Vue: server rendering and static site generation](https://vuejs.org/guide/scaling-up/ssr.html) — pre-rendering produces static HTML; content updates require a new build.
-- [FastMCP: FastAPI integration](https://gofastmcp.com/docs/integrations/fastapi) — mount lifecycle, combined lifespans, middleware boundaries and focused tools.
-- [FastMCP: HTTP deployment](https://gofastmcp.com/docs/deployment/http) — process-local transport sessions and stateless deployment.
-- [Redis Streams](https://redis.io/docs/latest/develop/data-types/streams/) — acknowledgments, recovery and repeated processing after failures.
-- [Render Key Value](https://render.com/docs/key-value) — current Valkey implementation, queue memory policy and persistence.
-- [Render static sites](https://render.com/docs/static-sites) and [rewrites](https://render.com/docs/redirects-rewrites) — static delivery and client-side routing configuration.
+- [Procrastinate: transactional enqueue](https://procrastinate.readthedocs.io/en/stable/howto/production/external_connection.html)
+- [Procrastinate: stalled-job recovery](https://procrastinate.readthedocs.io/en/stable/howto/production/retry_stalled_jobs.html)
+- [Procrastinate: worker and retry API](https://procrastinate.readthedocs.io/en/stable/reference.html)
+- [PostgreSQL: SELECT and SKIP LOCKED](https://www.postgresql.org/docs/current/sql-select.html)
+- [PostgreSQL: LISTEN/NOTIFY behavior](https://www.postgresql.org/docs/current/sql-notify.html)
+- [Clerk: Google development sign-in](https://clerk.com/docs/guides/configure/auth-strategies/social-connections/google)
+- [Clerk: MCP OAuth resource registration and verification](https://clerk.com/docs/expressjs/guides/ai/mcp/build-mcp-server) — protocol/configuration reference; the website remains Python/FastAPI.
+- [Clerk: development environments](https://clerk.com/docs/guides/development/managing-environments)
+- [FastMCP: remote OAuth](https://gofastmcp.com/docs/servers/auth/remote-oauth)
+- [FastMCP: FastAPI integration](https://gofastmcp.com/docs/integrations/fastapi) and [HTTP deployment](https://gofastmcp.com/docs/deployment/http)
+- [Vue: static site generation](https://vuejs.org/guide/scaling-up/ssr.html)
 
