@@ -1,0 +1,14 @@
+{
+  "en": [
+    {"text": "I added a filter for blue tickets.", "detail": "blue"},
+    {"text": "I compared twenty tickets before and after the change.", "detail": "ticket"}
+  ],
+  "ru": [
+    {"text": "Я добавил фильтр для синих заявок.", "detail": "фильтр"},
+    {"text": "Я сравнил двадцать заявок до и после изменения.", "detail": "заяв"}
+  ],
+  "kk": [
+    {"text": "Алматы қаласында жаңа жоба жасадым.", "detail": "алматы"},
+    {"text": "Нәтижені үш апта бойы тексердім.", "detail": "апта"}
+  ]
+}
