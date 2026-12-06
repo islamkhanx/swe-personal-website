@@ -1,73 +1,69 @@
-services:
-  - type: web
-    name: swe-personal-api
-    runtime: python
-    region: frankfurt
-    plan: free
-    branch: main
-    buildCommand: pip install -r backend/requirements.txt
-    startCommand: python -m uvicorn backend.app:app --host 0.0.0.0 --port $PORT --workers 1
-    healthCheckPath: /healthz
-    buildFilter: &release_files
-      paths:
-        - backend/**
-        - frontend/**
-        - content/**
-        - docs/content/*.png
-        - scripts/build-site.sh
-        - scripts/assemble-site.mjs
-        - render.yaml
-    envVars:
-      - key: PYTHON_VERSION
-        value: "3.13.12"
-      - key: DATABASE_URL
-        fromDatabase:
-          name: swe-personal-db
-          property: connectionString
-      - key: OPENAI_API_KEY
-        sync: false
-      - key: STORYBOARD_MODEL
-        value: gpt-4.1-mini
-      - key: TRANSCRIPTION_MODEL
-        value: gpt-4o-mini-transcribe
-      - key: CLERK_PUBLISHABLE_KEY
-        sync: false
-      - key: CLERK_ISSUER
-        sync: false
-      - key: CLERK_AUTHORIZED_PARTIES
-        sync: false
+projects:
+  - name: swe-personal-website
+    environments:
+      - name: Production
+        services:
+          - type: web
+            name: swe-personal-api
+            runtime: python
+            region: frankfurt
+            plan: free
+            branch: main
+            autoDeployTrigger: commit
+            buildCommand: pip install -r backend/requirements.txt
+            startCommand: python -m uvicorn backend.app:app --host 0.0.0.0 --port $PORT --workers 1
+            healthCheckPath: /healthz
+            envVars:
+              - key: PYTHON_VERSION
+                value: "3.13.12"
+              - key: DATABASE_URL
+                fromDatabase:
+                  name: swe-personal-db
+                  property: connectionString
+              - key: OPENAI_API_KEY
+                sync: false
+              - key: STORYBOARD_MODEL
+                value: gpt-4.1-mini
+              - key: TRANSCRIPTION_MODEL
+                value: gpt-4o-mini-transcribe
+              - key: CLERK_PUBLISHABLE_KEY
+                sync: false
+              - key: CLERK_ISSUER
+                sync: false
+              - key: CLERK_AUTHORIZED_PARTIES
+                sync: false
 
-  - type: web
-    name: swe-personal-website
-    runtime: static
-    branch: main
-    buildCommand: bash scripts/build-site.sh
-    staticPublishPath: ./dist/site
-    buildFilter: *release_files
-    envVars:
-      - key: NODE_VERSION
-        value: "22.16.0"
-      - key: API_HOST
-        fromService:
-          type: web
-          name: swe-personal-api
-          envVarKey: RENDER_EXTERNAL_HOSTNAME
-      - key: VITE_CLERK_PUBLISHABLE_KEY
-        fromService:
-          type: web
-          name: swe-personal-api
-          envVarKey: CLERK_PUBLISHABLE_KEY
-    routes:
-      - {type: rewrite, source: '/en/app/storyboards/:id', destination: /en/app/storyboards/index.html}
-      - {type: rewrite, source: '/kk/app/storyboards/:id', destination: /kk/app/storyboards/index.html}
-      - {type: rewrite, source: '/ru/app/storyboards/:id', destination: /ru/app/storyboards/index.html}
-      - {type: rewrite, source: '/en/app/interviews/:id', destination: /en/app/interviews/index.html}
-      - {type: rewrite, source: '/kk/app/interviews/:id', destination: /kk/app/interviews/index.html}
-      - {type: rewrite, source: '/ru/app/interviews/:id', destination: /ru/app/interviews/index.html}
+          - type: web
+            name: swe-personal-website
+            runtime: static
+            branch: main
+            autoDeployTrigger: commit
+            buildCommand: bash scripts/build-site.sh
+            staticPublishPath: ./dist/site
+            envVars:
+              - key: NODE_VERSION
+                value: "22.16.0"
+              - key: API_HOST
+                fromService:
+                  type: web
+                  name: swe-personal-api
+                  envVarKey: RENDER_EXTERNAL_HOSTNAME
+              - key: VITE_CLERK_PUBLISHABLE_KEY
+                fromService:
+                  type: web
+                  name: swe-personal-api
+                  envVarKey: CLERK_PUBLISHABLE_KEY
+            routes:
+              - {type: rewrite, source: '/en/app/storyboards/:id', destination: /en/app/storyboards/index.html}
+              - {type: rewrite, source: '/kk/app/storyboards/:id', destination: /kk/app/storyboards/index.html}
+              - {type: rewrite, source: '/ru/app/storyboards/:id', destination: /ru/app/storyboards/index.html}
+              - {type: rewrite, source: '/en/app/interviews/:id', destination: /en/app/interviews/index.html}
+              - {type: rewrite, source: '/kk/app/interviews/:id', destination: /kk/app/interviews/index.html}
+              - {type: rewrite, source: '/ru/app/interviews/:id', destination: /ru/app/interviews/index.html}
 
-databases:
-  - name: swe-personal-db
-    region: frankfurt
-    plan: free
-    postgresMajorVersion: "17"
-    ipAllowList: []
+        databases:
+          - name: swe-personal-db
+            region: frankfurt
+            plan: free
+            postgresMajorVersion: "17"
+            ipAllowList: []

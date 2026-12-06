@@ -1,6 +1,6 @@
 # Render course deployment
 
-The [Blueprint](../render.yaml) provisions one static site, one Python web service and one PostgreSQL 17 database. The two compute resources use the free tiers selected by the owner. PostgreSQL and the backend share Render's Frankfurt private network. The static site is served through Render's CDN.
+The [swe-personal-website project](https://dashboard.render.com/project/prj-dcajap67bikc73cmmfhg) holds the release in its Production environment. The [Blueprint](../render.yaml) provisions one static site, one Python web service and one PostgreSQL 17 database. The API and database use the owner's selected free plans. PostgreSQL and the backend share Render's Frankfurt private network. The static site is served through Render's CDN.
 
 | Resource | Runs | Connection |
 | --- | --- | --- |
@@ -15,6 +15,12 @@ The [Blueprint](../render.yaml) provisions one static site, one Python web servi
 3. Apply the plan. The backend installs [its requirements](../backend/requirements.txt), connects to PostgreSQL, applies the schemas and starts the worker. Render checks `/healthz`, which performs a database query and checks that the worker task is running. The static build installs all three lockfiles, renders the public pages and assembles the browser apps into `dist/site`. Scoped rewrites preserve links to individual interviews and storyboards.
 4. Compare the assigned static URL with `CLERK_AUTHORIZED_PARTIES`. If Render assigned a suffix, enter the exact HTTPS origin in the API's Environment tab and deploy the change. Use `/release.json` on the site to see the compiled API origin and revision. A new public API hostname or Clerk publishable key requires rebuilding the static site.
 5. Run the checks below against the exact commit. Building locally, applying the Blueprint and receiving a live deployment each establish different parts of the release.
+
+## Deploy from GitHub
+
+Push or merge a commit to `islamkhanx/swe-personal-website` on `main`. Both the static site and API use Render's **On Commit** trigger. The Blueprint also syncs infrastructure changes from `render.yaml`. PostgreSQL retains its resource identity across application pushes. The new API runs the repeatable schema migrations before becoming ready.
+
+On the two service Deploys pages, check that each latest deploy shows the pushed commit and reaches **Live**. Then run the release check below with that SHA.
 
 ## Environment
 
