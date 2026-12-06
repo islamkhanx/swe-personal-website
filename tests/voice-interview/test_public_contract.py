@@ -1,7 +1,7 @@
 """Black-box tests for the voice workstream's public routes and signed-out boundary.
 
 Set VOICE_BASE_URL to the running site. The optional deployed test additionally
-requires VOICE_RELEASE_URL (HTTPS) and the deployed commit as VOICE_RELEASE_SHA.
+requires VOICE_RELEASE_URL (HTTPS). Record the deployed revision in the release matrix.
 """
 import json
 import os
@@ -32,9 +32,14 @@ def engines():
         yield playwright
 
 
+def chromium(engines, executable=None):
+    return engines.chromium.launch(executable_path=executable,
+            args=["--single-process", "--in-process-gpu", "--disable-gpu", "--disable-breakpad"])
+
+
 @pytest.fixture
 def page(engines):
-    browser = engines.chromium.launch()
+    browser = chromium(engines)
     try:
         yield browser.new_page()
     finally:
@@ -152,13 +157,28 @@ def test_vc11_invalid_practice_language(base):
     assert result.status_code in (400, 422)
 
 
+def test_vc13_second_chromium_build(engines, base):
+    path = os.getenv("VOICE_SECOND_CHROMIUM")
+    if not path:
+        pytest.skip("Set VOICE_SECOND_CHROMIUM to the second browser executable")
+    browser = chromium(engines, path)
+    try:
+        tab = browser.new_page()
+        open_demo(tab, base, "ru")
+        expect(tab.get_by_text(PROJECT["demo"]["answer"]["ru"], exact=False).first).to_be_visible()
+        tab.locator('a[href$="/ru/app/interviews"]').first.click()
+        expect(tab).to_have_url(re.compile(r"/ru/app/interviews"))
+    finally:
+        browser.close()
+
+
 def test_vc12_deployed_https_demo_and_private_boundary(engines):
     url = os.getenv("VOICE_RELEASE_URL", "").rstrip("/")
     if not url:
         pytest.skip("Requires the deployed public HTTPS URL")
     origin = urlparse(url)
     assert origin.scheme == "https" and origin.hostname not in ("localhost", "127.0.0.1", "::1")
-    browser = engines.chromium.launch()
+    browser = chromium(engines)
     try:
         tab = browser.new_page()
         open_demo(tab, url)
