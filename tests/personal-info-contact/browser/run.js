@@ -8,6 +8,7 @@ const check = (ok, message) => { if (!ok) throw new Error(message) }
 const locales = ['en', 'ru', 'kk']
 const pages = ['', 'projects', 'contact', 'privacy']
 const results = []
+const viewportMeasurements = {}
 const browser = navigator.userAgent
 const nextFrame = () => new Promise(resolve => setTimeout(resolve, 20))
 
@@ -91,9 +92,19 @@ await test('PC-06', async () => {
     for (const lang of locales) for (const page of pages) {
       await go('/' + lang + '/' + page)
       doc().documentElement.style.fontSize = '120%'
-      await nextFrame()
-      check(frame.contentWindow.innerWidth === width, 'Expected viewport width ' + width)
-      check(doc().documentElement.scrollWidth <= width + 1, 'Overflow at ' + [width,lang,page].join('/'))
+      // Desktop engines may reserve a scrollbar gutter inside a sized iframe.
+      const viewport = doc().documentElement
+      const probe = doc().createElement('div')
+      probe.style.cssText = 'position:absolute;visibility:hidden;width:100px;height:100px;overflow:scroll'
+      doc().body.append(probe)
+      const gutter = probe.offsetWidth - probe.clientWidth
+      probe.remove()
+      await until(() => Math.abs(frame.clientWidth - width) < 1 &&
+        viewport.clientWidth >= width - gutter - 1 && viewport.clientWidth <= width + 1,
+        'Viewport ' + [width, frame.clientWidth, viewport.clientWidth, gutter, lang, page].join('/'))
+      viewportMeasurements[width] ??= []
+      if (!viewportMeasurements[width].includes(viewport.clientWidth)) viewportMeasurements[width].push(viewport.clientWidth)
+      check(viewport.scrollWidth <= viewport.clientWidth + 1, 'Overflow at ' + [width, lang, page].join('/'))
     }
   }
   frame.style.width = '960px'
@@ -200,6 +211,6 @@ await test('PC-24', async () => {
   await nextFrame(); await nextFrame()
   check(find('#background-details').textContent.includes('Sign in') && !find('#profile-reader').textContent.includes('PRIVATE_FIXTURE'), 'Late private text after sign-out')
 })
-const summary = { browser, completed: new Date().toISOString(), results }
+const summary = { browser, completed: new Date().toISOString(), viewportMeasurements, results }
 await fetch('/_checks/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(summary) })
 output.textContent += '\nComplete · ' + results.filter(r => r.result === 'Pass').length + '/' + results.length
