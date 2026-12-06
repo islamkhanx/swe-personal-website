@@ -41,23 +41,26 @@ def speech_model():
                         device="cpu", compute_type="int8", cpu_threads=int(os.getenv("VOICE_CPU_THREADS", "4")))
 
 
-@lru_cache(maxsize=1)
-def kazakh_model():
+LOCAL_MODELS = {"en": "vosk-model-small-en-us-0.15", "kk": "vosk-model-small-kz-0.42"}
+
+
+@lru_cache(maxsize=2)
+def local_model(language):
     from vosk import Model
 
-    path = os.getenv("VOICE_KK_MODEL")
+    path = os.getenv(f"VOICE_{language.upper()}_MODEL")
     try:
-        return Model(model_path=path) if path else Model(model_name="vosk-model-small-kz-0.42")
+        return Model(model_path=path) if path else Model(model_name=LOCAL_MODELS[language])
     except SystemExit as exc:
         # Vosk exits when its catalogue cannot resolve a requested model.
-        raise RuntimeError("Kazakh speech model is unavailable") from exc
+        raise RuntimeError("Speech model is unavailable") from exc
 
 
 def transcribe(samples, language):
-    if language == "kk":
+    if language in LOCAL_MODELS:
         from vosk import KaldiRecognizer
 
-        recognizer = KaldiRecognizer(kazakh_model(), RATE)
+        recognizer = KaldiRecognizer(local_model(language), RATE)
         pcm = (samples * 32768).astype("<i2")
         passages = []
         for start in range(0, len(pcm), 4000):

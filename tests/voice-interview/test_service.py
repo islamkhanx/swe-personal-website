@@ -145,6 +145,7 @@ def test_vi08_real_recognition_and_coaching(site, audio_dir, language):
         assert prompt.status_code == 200 and prompt.headers["content-type"].startswith("audio/mpeg")
     assert all(item["excerpt"] in result["answers"][j] and item["advice"] for j,item in enumerate(result["assessment"]))
     assert site.http("GET", "/" + session).json() == result
+    assert not list(site.temp.rglob("*"))
 
 
 def test_vi15_second_russian_speaker(site, audio_dir):

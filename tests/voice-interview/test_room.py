@@ -1,6 +1,7 @@
 """Browser-to-HTTP exercises. Only the Clerk identity UI and microphone device are fixtures."""
 import base64
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -130,12 +131,14 @@ def test_vi11_switch_ui_preserves_session_and_language(chromium, fast_site):
         page.close()
 
 
-def test_vi12_record_two_turns_without_finish_button(chromium, site, audio_dir, record_property):
+@pytest.mark.parametrize("language", ["en", "kk", "ru"])
+def test_vi12_record_two_turns_without_finish_button(chromium, site, audio_dir, record_property, language):
     page = chromium.new_page(viewport={"width": 390, "height": 844})
     try:
         identity(page, site)
-        fake_device(page, [audio_dir / "en-1.wav", audio_dir / "en-2.wav"])
+        fake_device(page, [audio_dir / f"{language}-1.wav", audio_dir / f"{language}-2.wav"])
         page.goto(site.url + "/en/app/interviews")
+        page.get_by_label("Interview language").select_option(language)
         page.get_by_role("button", name="Start interview").click()
         expect(page.get_by_role("heading", name="Question 1")).to_be_visible()
         page.get_by_role("button", name="Record answer").click()
@@ -144,8 +147,10 @@ def test_vi12_record_two_turns_without_finish_button(chromium, site, audio_dir, 
         assert page.evaluate("qaTracks.every(t => t.readyState === 'ended')")
         page.get_by_role("button", name="Record answer").click()
         expect(page.get_by_role("heading", name="Interview complete")).to_be_visible(timeout=90000)
-        expect(page.locator("blockquote").first).to_contain_text("blue")
-        expect(page.locator("blockquote").nth(1)).to_contain_text("tickets")
+        scripts = json.loads(Path(__file__).with_name("speech-scripts.json").read_text())[language]
+        for i, script in enumerate(scripts):
+            expect(page.locator("blockquote").nth(i)).to_contain_text(re.compile(re.escape(script["detail"]), re.I))
+            expect(page.locator("blockquote").nth(i)).to_have_attribute("lang", language)
         assert page.evaluate("qaTracks.every(t => t.readyState === 'ended')")
         timing = page.evaluate("qaTiming")
         assert len(timing["ends"]) == 2 and timing["saved"] and timing["next"]
