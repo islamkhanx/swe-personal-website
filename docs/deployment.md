@@ -8,6 +8,12 @@ The [swe-personal-website project](https://dashboard.render.com/project/prj-dcaj
 | swe-personal-api | FastAPI, account verification, OpenAI voice transcription and the storyboard queue consumer in one Uvicorn process | The backend uses the internal PostgreSQL URL. The same frontend origin is allowed by CORS and Clerk token verification. |
 | swe-personal-db | Interview sessions and transcribed turns, storyboards and durable Procrastinate jobs | The Blueprint disables external database connections. The backend creates the schemas at startup. |
 
+## Live endpoints
+
+[Portfolio](https://swe-personal-website.onrender.com/en/) · [API readiness](https://swe-personal-api.onrender.com/healthz) · [Build manifest](https://swe-personal-website.onrender.com/release.json) · [Project dashboard](https://dashboard.render.com/project/prj-dcajap67bikc73cmmfhg)
+
+The project is `prj-dcajap67bikc73cmmfhg`. All three resource records report environment `evm-dcajap67bikc73cmmfi0`. The static site is `srv-dcap7mqvcj2c73aoovqg`, the API is `srv-dcap72qvcj2c73aomgk0`, and PostgreSQL is `dpg-dcap6c2vcj2c73aojrvg-a`. Render reports that this database expires **5 January 2027 at 21:54 Almaty time**.
+
 ## Provision and connect
 
 1. Push the deployment files to GitHub `main`. In the chosen Render workspace, create a Blueprint for `islamkhanx/swe-personal-website` with `render.yaml` at the repository root. Check the plan for one static site, one free web service and one free PostgreSQL instance.
@@ -46,6 +52,10 @@ python3 scripts/verify-deployment.py https://YOUR-STATIC-SITE.onrender.com FULL_
 ```
 
 The smoke check reads the static build manifest, API readiness and public Clerk configuration, then checks the localized routes, MP3s, browser origin and signed-out API responses. The three feature suites accept `RELEASE_API_ORIGIN` when their frontend and API run on different origins. Use the normal Google sign-in for a browser test of saving and reopening work.
+
+To verify the real provider from Render, save the intended full commit SHA as `VERIFY_OPENAI_BUILD` on the API before its build. The build runs [the provider check](../scripts/check_openai.py) only when the SHA matches. It requests one fictional storyboard and transcribes three short, already-public question recordings. The check logs success and language, and returns an error status if any call fails. Clear the selector after verification. Regular deploys make no test calls.
+
+The 6 December hosted checks on [e88a497](https://github.com/islamkhanx/swe-personal-website/commit/e88a49718103702758095d4da0ea272cc5524b5f) passed 30 localized page and deep-link requests, prompt MP3s, the database-backed readiness check, Clerk configuration, CORS preflight and signed-out protection. Chromium passed PC-22 (profile, contact and privacy), SB-23 (storyboard demo and workspace entry) and VC-12 (three voice demos and their workspace entries). The live profile loaded the dedicated Clerk instance and displayed its Google provider. The [integrated regression check](../tests/deployment/test_runtime.py) exercised a signed-in storyboard save, account isolation and interview assessment with synthetic local credentials and provider fixtures.
 
 A cold free API can take about a minute to start after 15 idle minutes. A queued storyboard resumes when the API wakes. The free database expires 30 days after creation and has no managed backups. Upgrade or export it before expiry if saved work must survive the course demo. OpenAI usage is billed separately. [Render free-tier lifecycle](https://render.com/docs/free) · [OpenAI data handling](https://developers.openai.com/api/docs/guides/your-data)
 

@@ -10,7 +10,12 @@ projects:
             plan: free
             branch: main
             autoDeployTrigger: commit
-            buildCommand: pip install -r backend/requirements.txt
+            buildCommand: |
+              set -e
+              pip install -r backend/requirements.txt
+              if [ -n "${VERIFY_OPENAI_BUILD:-}" ] && [ "$VERIFY_OPENAI_BUILD" = "$RENDER_GIT_COMMIT" ]; then
+                python -m scripts.check_openai
+              fi
             startCommand: python -m uvicorn backend.app:app --host 0.0.0.0 --port $PORT --workers 1
             healthCheckPath: /healthz
             envVars:
