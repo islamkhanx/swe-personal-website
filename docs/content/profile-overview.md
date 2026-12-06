@@ -1,73 +1,74 @@
-# Introduction, school and future plans — website copy
+# Public profile, school and interests
 
-**T2 · 6 December 2026 · English, Russian and Kazakh**
+[Structured profile content](../../content/profile/overview.json) · [Source and publication decisions](../personal-info-contact/about-me-implementation.md#owner-decisions) · [Authenticated reader configuration](../personal-info-contact/README.md#authenticated-reader)
 
-[Structured content](../../content/profile/overview.json) · [Inventory and sources](../content-inventory.md) · [Work](work-experience.md) · [Education](education.md)
-
-The introduction summarizes the supplied work and education facts. The owner supplied the public goals “VP, Ironman, father”, a short school account and explicit permission to push this content. Goals remain aspirations; no employer, target date, race result or current family status is inferred. School copy uses only the clear parts of the transcribed account. Exact translations have received AI-assisted editorial review; owner language review is not recorded. Publication is authorized and does not wait on another permission request.
+This public copy follows SRC-SITE-08. CNT-SITE-07 and CNT-FUTURE-01 through CNT-FUTURE-03 identify the signed-in goals. Their wording is supplied through the backend-only reader configuration.
 
 ## English
 
 I’m an ML team lead at Kaspi.kz in Almaty. I work on production ML systems and how teams deliver software, while studying Information Systems at KBTU.
 
-### Interests
-
-Outside work and university, I enjoy running and swimming.
-
-### School background
+### Kazakh-Turkish Lyceum, Kyzylorda
 
 My school had a strong focus on physics.
+
+- **Grade 9** · I won the national physics olympiad.
+- **Grade 10** · I made the national physics team. I won bronze at the International Junior Science Olympiad (IJSO) and the Zhautykov Olympiad, and silver at Tuymaada. I missed selection for the International Physics Olympiad (IPhO). I also earned a perfect score on an SAT Subject Test and a 7 on IELTS.
+- **Grade 11** · After three SAT sittings, my superscore was 1510. I scored 140 on the Duolingo English Test.
 
 ### Outside the classroom
 
 During my school years, I took part in training camps.
 
-### What’s next
+### Interests
 
-Three goals: grow into a VP role, finish an Ironman and become a father.
+Outside work and university, I enjoy running and swimming.
+
+- **Running** · 10 km in 47 minutes
+- **Swimming** · 600 m in one swim session
 
 ## Русский
 
 Я руковожу ML-командой в Kaspi.kz в Алматы. Занимаюсь промышленными ML-системами и процессами разработки, параллельно учусь по направлению «Информационные системы» в КБТУ.
 
-### Интересы
-
-Вне работы и учёбы я увлекаюсь бегом и плаванием.
-
-### Школа
+### Казахско-турецкий лицей, Кызылорда
 
 В моей школе был сильный уклон в физику.
+
+- **9 класс** · Я выиграл республиканскую олимпиаду по физике.
+- **10 класс** · Я вошёл в сборную страны по физике. Получил бронзу на Международной естественно-научной олимпиаде юниоров (IJSO) и Жаутыковской олимпиаде, серебро — на олимпиаде «Туймаада». На Международную физическую олимпиаду (IPhO) я не прошёл. Ещё в том же году набрал максимальный балл на предметном тесте SAT и 7 баллов на IELTS.
+- **11 класс** · Я трижды сдавал SAT. Мой результат по лучшим баллам за отдельные секции (superscore) составил 1510. На Duolingo English Test я набрал 140 баллов.
 
 ### Вне уроков
 
 В школьные годы участвовал в учебных сборах.
 
-### Что дальше
+### Интересы
 
-Три цели: вырасти до роли VP, финишировать на Ironman и стать отцом.
+Вне работы и учёбы я увлекаюсь бегом и плаванием.
+
+- **Бег** · 10 км за 47 минут
+- **Плавание** · 600 м за одну тренировку
 
 ## Қазақша
 
 Алматыдағы Kaspi.kz компаниясында ML командасына жетекшілік етемін. Өндірістік ортадағы ML жүйелерімен және бағдарламалық жасақтаманы әзірлеу процестерімен жұмыс істеймін. Сонымен қатар ҚБТУ-да «Ақпараттық жүйелер» бағдарламасында оқимын.
 
-### Қызығушылықтар
-
-Жұмыс пен оқудан тыс уақытта жүгірумен және жүзумен айналысамын.
-
-### Мектеп
+### Қазақ-түрік лицейі, Қызылорда
 
 Менің мектебімде физикаға ерекше көңіл бөлінді.
+
+- **9-сынып** · Физикадан республикалық олимпиадада жеңіске жеттім.
+- **10-сынып** · Физикадан ұлттық құрамаға кірдім. Жасөспірімдердің халықаралық жаратылыстану олимпиадасында (IJSO) және Жәутіков олимпиадасында қола, «Туймаада» олимпиадасында күміс медаль алдым. Халықаралық физика олимпиадасына (IPhO) іріктеуден өтпедім. Сол жылы SAT пәндік тестінен ең жоғары балл, IELTS-тен 7 балл жинадым.
+- **11-сынып** · SAT-ты үш рет тапсырдым. Әр бөлім бойынша ең жоғары нәтижелерімді қосқанда 1510 балл шықты (superscore). Duolingo English Test-тен 140 балл жинадым.
 
 ### Сабақтан тыс
 
 Мектеп жылдарында оқу-жаттығу жиындарына қатыстым.
 
-### Алдағы мақсаттар
+### Қызығушылықтар
 
-Үш мақсатым бар: VP лауазымына дейін өсу, Ironman жарысын аяқтау және әке болу.
+Жұмыс пен оқудан тыс уақытта жүгірумен және жүзумен айналысамын.
 
-## Remaining factual inputs
-
-The school has a public description and training-camp participation has an extracurricular entry. The exact school name/city and the IELTS band, olympiad names and results are unclear in the transcribed message. Those details are left unspecified rather than guessed. The owner selected running and swimming as public interests and the [GitHub profile](https://github.com/islamkhanx) for professional contact. Existing work achievements retain their original content IDs.
-
-The owner chose to leave both additional signed-in sections empty for this iteration; this public file contains no protected facts. The three goals above are the concise public future-plans section. The owner’s instruction “it is not so sensitive so push” authorizes publishing the prepared content; it does not resolve an ambiguous number or create a missing fact.
+- **Жүгіру** · 10 км — 47 минутта
+- **Жүзу** · Бір жаттығуда 600 м

@@ -49,3 +49,9 @@ All **12 backend profile tests passed**. Two independently signed fixture identi
 An independent AI inspection of the [Projects screenshot](evidence/about-me-after/projects-desktop.jpg) identified both cards, correctly associated each title with its own preview, and found both **View project** and **Open app** on each card. It observed that the smallest preview captions looked faint. This was a screenshot review, with no external participant involved.
 
 The PC IDs above identify coverage for this revision. The [earlier feature matrix](traceability.md) and [release evidence](../deployment.md) retain their original results. The source recording documents the owner's walkthrough of an unverified Git revision.
+
+### Hosted verification
+
+All 69 checks passed on the hosted English, Kazakh and Russian pages for [the implementation release](https://github.com/islamkhanx/swe-personal-website/commit/4401992ea9f01e81377caf1bc82ef5b95b792122). Each language passed 16 Profile checks and seven Projects checks. They covered the school name and results, both sports figures, semester data, guest visibility, section order and both project cards with their action links. The verifier read the deployed frontend revision before and after checking the pages. [Per-page test results](evidence/about-me-after/hosted-checks.json)
+
+The shared API and worker integration test also passed locally against a disposable database with two authenticated fixture identities. A current production account session was outside this test run. Earlier coursework records and Git history can retain previously public material.

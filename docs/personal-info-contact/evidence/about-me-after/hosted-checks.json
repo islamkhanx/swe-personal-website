@@ -1,0 +1,131 @@
+{
+  "checkedAt": "2026-12-06T18:49:40.883685+00:00",
+  "site": "https://swe-personal-website.onrender.com",
+  "results": [
+    {
+      "locale": "en",
+      "page": "profile",
+      "checks": {
+        "document_language": true,
+        "previously_public_goals_absent_in_all_languages": true,
+        "school_name_and_city": true,
+        "grade_9_full_achievement_and_exam_copy": true,
+        "grade_10_full_achievement_and_exam_copy": true,
+        "grade_11_full_achievement_and_exam_copy": true,
+        "school_exam_numbers": true,
+        "two_sports_and_exact_stats": true,
+        "work_before_education_before_interests": true,
+        "career_dates_order": true,
+        "no_project_cards_or_sidebar_on_home": true,
+        "visible_native_chart_after_intro": true,
+        "ten_reported_points": true,
+        "all_semester_values_and_unreported_term": true,
+        "coursework_before_school": true,
+        "guest_state_contains_no_member_goal_list": true
+      },
+      "http": 200,
+      "url": "https://swe-personal-website.onrender.com/en/?about-review-verification=69c6781170884cd39ad6a294f458d63f",
+      "pass": true
+    },
+    {
+      "locale": "en",
+      "page": "projects",
+      "checks": {
+        "document_language": true,
+        "previously_public_goals_absent_in_all_languages": true,
+        "two_project_cards": true,
+        "storyboard_grouping": true,
+        "storyboard_actions": true,
+        "interview_grouping": true,
+        "interview_actions": true
+      },
+      "http": 200,
+      "url": "https://swe-personal-website.onrender.com/en/projects/?about-review-verification=fe08281e44f34370a4f687024d918707",
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "page": "profile",
+      "checks": {
+        "document_language": true,
+        "previously_public_goals_absent_in_all_languages": true,
+        "school_name_and_city": true,
+        "grade_9_full_achievement_and_exam_copy": true,
+        "grade_10_full_achievement_and_exam_copy": true,
+        "grade_11_full_achievement_and_exam_copy": true,
+        "school_exam_numbers": true,
+        "two_sports_and_exact_stats": true,
+        "work_before_education_before_interests": true,
+        "career_dates_order": true,
+        "no_project_cards_or_sidebar_on_home": true,
+        "visible_native_chart_after_intro": true,
+        "ten_reported_points": true,
+        "all_semester_values_and_unreported_term": true,
+        "coursework_before_school": true,
+        "guest_state_contains_no_member_goal_list": true
+      },
+      "http": 200,
+      "url": "https://swe-personal-website.onrender.com/ru/?about-review-verification=e37926e3824b4e25ac8d1d43ed9296d0",
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "page": "projects",
+      "checks": {
+        "document_language": true,
+        "previously_public_goals_absent_in_all_languages": true,
+        "two_project_cards": true,
+        "storyboard_grouping": true,
+        "storyboard_actions": true,
+        "interview_grouping": true,
+        "interview_actions": true
+      },
+      "http": 200,
+      "url": "https://swe-personal-website.onrender.com/ru/projects/?about-review-verification=87c80dcaf70f48dca1f906dc0d79d134",
+      "pass": true
+    },
+    {
+      "locale": "kk",
+      "page": "profile",
+      "checks": {
+        "document_language": true,
+        "previously_public_goals_absent_in_all_languages": true,
+        "school_name_and_city": true,
+        "grade_9_full_achievement_and_exam_copy": true,
+        "grade_10_full_achievement_and_exam_copy": true,
+        "grade_11_full_achievement_and_exam_copy": true,
+        "school_exam_numbers": true,
+        "two_sports_and_exact_stats": true,
+        "work_before_education_before_interests": true,
+        "career_dates_order": true,
+        "no_project_cards_or_sidebar_on_home": true,
+        "visible_native_chart_after_intro": true,
+        "ten_reported_points": true,
+        "all_semester_values_and_unreported_term": true,
+        "coursework_before_school": true,
+        "guest_state_contains_no_member_goal_list": true
+      },
+      "http": 200,
+      "url": "https://swe-personal-website.onrender.com/kk/?about-review-verification=416695f428b94c7da9e7f7b06d0a8478",
+      "pass": true
+    },
+    {
+      "locale": "kk",
+      "page": "projects",
+      "checks": {
+        "document_language": true,
+        "previously_public_goals_absent_in_all_languages": true,
+        "two_project_cards": true,
+        "storyboard_grouping": true,
+        "storyboard_actions": true,
+        "interview_grouping": true,
+        "interview_actions": true
+      },
+      "http": 200,
+      "url": "https://swe-personal-website.onrender.com/kk/projects/?about-review-verification=de4a1c46937f4ae5a86d295c8e64221d",
+      "pass": true
+    }
+  ],
+  "passed": true,
+  "staticReleaseRevision": "4401992ea9f01e81377caf1bc82ef5b95b792122"
+}
