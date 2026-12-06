@@ -30,3 +30,7 @@ The [first published implementation](https://github.com/islamkhanx/swe-personal-
 Testing surfaced an accessible-name mismatch, a stalled Chromium audio-worklet startup and recognition errors in the initial Kazakh model. The [capture and speech revision](https://github.com/islamkhanx/swe-personal-website/commit/f5be58a5c803f2dad4498ed4461d88b125bebd70) added a bounded PCM fallback and a dedicated Kazakh recognizer. The [tested revision](https://github.com/islamkhanx/swe-personal-website/commit/434f7fd1190fcd0d8556df3fec19cb827539dfff) also improved English response time and tested the complete browser journey in all three languages. [Results and remaining release checks](test-results.md)
 
 The owner selected local implementation testing with deployment pending and explicitly authorized publication of voice code, tests, documentation and the shared links to the project repository. The evidence contains fictional QA data only.
+
+## Owner review and release · 6 December 2026
+
+The owner used a saved Kazakh interview to explain why the prompts needed a factual answer and why the completed-turn count did not answer “Did I pass?” The revision introduced three junior roles, two connected questions per role, a visible scoring rule and consistent portfolio navigation. After deployment the owner reviewed and accepted the changes. [Walkthrough and seven screenshots](owner-review-2026-12-06/README.md) · [Dialogue and release decisions](owner-review-2026-12-06/dialogue.md) · [Retest results](owner-review-2026-12-06/retests.md)

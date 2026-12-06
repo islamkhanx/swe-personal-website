@@ -22,6 +22,8 @@ The feature can run on its own origin during development. Its standalone entry p
 
 Keep the interview language fixed once a session exists. Speech processing uses memory, and PostgreSQL holds text and progress. A disconnect or failed transcription leaves the current turn available to repeat. A competing commit can only advance the current turn once. The public demo, private history and production speech engine have separate verification cases. The [traceability matrix](traceability.md) records the full site's ACs and the voice evidence each contributes.
 
+The [owner review](owner-review-2026-12-06/README.md) includes the original screenshots and transcript. The [dialogue](owner-review-2026-12-06/dialogue.md) and [retest results](owner-review-2026-12-06/retests.md) trace the five fixes through release and owner acceptance.
+
 ## Run and integrate
 
 Use Node 22+, Python 3.12, a UTF-8 PostgreSQL database and `psql`. From the repository root:

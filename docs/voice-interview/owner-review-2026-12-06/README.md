@@ -41,7 +41,7 @@ The owner spoke in English. Punctuation and capitalization have been added for r
 
 ## Scoring and outcome
 
-**01:20.** “Questions answered 2/2” counts completed turns. The result gives written coaching for each answer. The owner asked for an evaluation scale, a numeric result and a pass/no-pass practice outcome. The choice of scale and cutoff is open. [ISL-21](https://linear.app/islamkhanx/issue/ISL-21) · VI-20
+**01:20.** “Questions answered 2/2” counts completed turns. The result gives written coaching for each answer. The owner asked for an evaluation scale, a numeric result and a pass/no-pass practice outcome. The owner left the scale and cutoff open during the recording. The released rubric awards one point per question, with one of two points required to pass. [ISL-21](https://linear.app/islamkhanx/issue/ISL-21) · VI-20
 
 ![At 01:20 the completed interview shows the 2/2 count and two coaching cards. Candidate excerpts are masked.](frames/0120-assessment.png)
 
@@ -63,4 +63,4 @@ The owner spoke in English. Punctuation and capitalization have been added for r
 
 The [Linear evidence document](https://linear.app/islamkhanx/document/voice-interview-owner-walkthrough-6-december-2026-62e9ffa61f9f) contains the transcript and the same seven frames alongside the project backlog.
 
-[ISL-23](https://linear.app/islamkhanx/issue/ISL-23) tracks five [hosted regression checks](retests.md). The original walkthrough supplies the observations above. All five retests await the revised deployment. [Voice feature task](https://linear.app/islamkhanx/issue/ISL-12) · [Project QA task](https://linear.app/islamkhanx/issue/ISL-9)
+[ISL-23](https://linear.app/islamkhanx/issue/ISL-23) tracks five [hosted regression checks](retests.md). The original walkthrough supplies the observations above. The five fixes shipped in [`43dc3d5`](https://github.com/islamkhanx/swe-personal-website/commit/43dc3d5ea5f09c41c8d626b98570c1d5e4c1fb10). The owner reviewed and accepted the release. The [review dialogue](dialogue.md) records the decisions and sign-off. The [retest results](retests.md) give the observed results by environment. [Voice feature task](https://linear.app/islamkhanx/issue/ISL-12) · [Project QA task](https://linear.app/islamkhanx/issue/ISL-9)
