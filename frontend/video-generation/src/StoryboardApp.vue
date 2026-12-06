@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, watch, watchEffect } from 'vue'
 import projects from '../../../content/site/projects.json'
 import { copy, languages } from './copy.js'
+import { apiOrigin } from '../../api-origin.js'
 import SceneFrame from './SceneFrame.vue'
 import BoardEditor from './BoardEditor.vue'
 import './storyboard.css'
@@ -41,7 +42,7 @@ watchEffect(() => {
 async function api(path = '', method = 'GET', body) {
   const token = await props.identity.token?.()
   if (!token) throw new Error('signIn')
-  const res = await fetch('/api/video/storyboards' + path, {
+  const res = await fetch(apiOrigin + '/api/video/storyboards' + path, {
     method, cache: 'no-store', headers: { Authorization: 'Bearer ' + token, ...(body && { 'Content-Type': 'application/json' }) },
     body: body && JSON.stringify(body),
   })

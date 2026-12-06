@@ -1,5 +1,7 @@
 # My personal website
 
+[Render deployment and verification](docs/deployment.md) covers the static site, integrated FastAPI service, PostgreSQL, Clerk and the hosted speech and storyboard configuration.
+
 The [personal profile and contact workstream](docs/personal-info-contact/README.md) implements the three-language portfolio and public contact route. Its [acceptance matrix](docs/personal-info-contact/traceability.md) records 58 local test executions.
 
 The [video generation workstream](docs/video-generation/README.md) implements the OpenAI note-to-storyboard flow with its own Vue frontend, FastAPI router, PostgreSQL queue and [local test results](docs/video-generation/traceability.md). The feature guide includes build, run, worker and test commands.

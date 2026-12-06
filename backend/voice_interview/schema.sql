@@ -1,4 +1,5 @@
 BEGIN;
+SELECT pg_advisory_xact_lock(hashtext('pws.voice_interview.schema'));
 CREATE SCHEMA IF NOT EXISTS voice_interview;
 CREATE TABLE IF NOT EXISTS voice_interview.sessions (
     id uuid PRIMARY KEY,

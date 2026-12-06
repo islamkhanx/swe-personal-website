@@ -8,9 +8,9 @@
     "en"
   ],
   "classification": "public",
-  "publishState": "draft-not-ready-for-production",
-  "editorialStatus": "AI-assisted development-state notice; owner language review pending",
-  "runtimeControls": "planned-unverified",
+  "publishState": "course-deployment",
+  "editorialStatus": "Hosted data-flow copy; owner language review pending",
+  "runtimeControls": "See the Render deployment runbook and its verification record.",
   "sourceIds": [
     "SRC-SITE-02",
     "SRC-SITE-03"
@@ -19,14 +19,14 @@
     {
       "id": "CNT-PRIVACY-01",
       "title": {
-        "en": "Privacy notice — draft",
-        "ru": "Конфиденциальность — проект уведомления",
-        "kk": "Құпиялық туралы хабарлама — жоба"
+        "en": "Privacy notice",
+        "ru": "Конфиденциальность",
+        "kk": "Құпиялық туралы хабарлама"
       },
       "text": {
-        "en": "This website is being prepared. This draft describes the intended handling of information in its planned features. Account access and data controls have not yet been verified. The notice will be updated before the live tools are enabled.",
-        "ru": "Сайт находится в разработке. Этот проект уведомления описывает запланированную обработку информации. Работа доступа к аккаунтам и механизмов защиты данных ещё не проверена. Перед запуском инструментов уведомление будет обновлено.",
-        "kk": "Сайт әзірленіп жатыр. Хабарламаның бұл жобасында жоспарланған мүмкіндіктер аясында ақпаратты өңдеу тәртібі сипатталған. Аккаунттарға қол жеткізу және деректерді қорғау тетіктері әлі тексерілген жоқ. Құралдарды іске қоспас бұрын хабарлама жаңартылады."
+        "en": "This course website hosts a public portfolio and two private practice tools. Read the sections below before submitting a note or recording an answer.",
+        "ru": "На этом учебном сайте размещены открытое портфолио и два инструмента с личным кабинетом. Перед отправкой заметки или записью ответа ознакомьтесь с разделами ниже.",
+        "kk": "Бұл оқу сайтында ашық портфолио және жеке кабинеттегі екі құрал бар. Жазба жіберу немесе жауапты дыбысқа жазу алдында төмендегі ақпаратпен танысыңыз."
       },
       "classification": "public",
       "sourceIds": [
@@ -42,9 +42,9 @@
         "kk": "Ашық профиль және мысалдар"
       },
       "text": {
-        "en": "The public profile will contain the biographical information and materials I have selected to share. Anyone will be able to read those sections without signing in. Public demonstrations will use separately approved examples.",
-        "ru": "В открытом профиле будут биографические сведения и материалы, которые я выбрал для публикации. Эти разделы можно будет читать без входа в аккаунт. В публичных демонстрациях будут использоваться отдельно одобренные примеры.",
-        "kk": "Ашық профильде жариялауға өзім таңдаған өмірбаяндық мәліметтер мен материалдар болады. Бұл бөлімдерді аккаунтқа кірмей-ақ оқуға болады. Ашық көрсетілімдерде бөлек мақұлданған мысалдар пайдаланылады."
+        "en": "Anyone can read my selected profile information, contact page and fictional project examples without an account.",
+        "ru": "Моё портфолио, страницу контактов и вымышленные примеры проектов можно посмотреть без аккаунта.",
+        "kk": "Менің портфолиомды, байланыс парағын және жобаларға арналған ойдан құрастырылған мысалдарды тіркелмей көруге болады."
       },
       "classification": "public",
       "sourceIds": [
@@ -60,9 +60,9 @@
         "kk": "Аккаунтқа кіру"
       },
       "text": {
-        "en": "The planned sign-in method uses Google through Clerk. Signing in will unlock the additional background and future plans I select for all signed-in readers, as well as a workspace for your own tool results. Reader accounts are not public profiles.",
-        "ru": "Планируется вход через Google с помощью Clerk. После входа будут доступны дополнительные сведения обо мне и планы, которые я выберу для всех авторизованных читателей, а также личное пространство с результатами работы инструментов. Аккаунты читателей не являются публичными профилями.",
-        "kk": "Google аккаунты арқылы Clerk көмегімен кіру жоспарланған. Кіргеннен кейін аккаунтқа кірген барлық оқырманға арнап таңдаған өзім туралы қосымша мәліметтер мен болашақ жоспарларым, сондай-ақ құралдардан алған нәтижелеріңізге арналған жеке кеңістік ашылады. Оқырман аккаунттары ашық профиль болмайды."
+        "en": "Sign in with Google through Clerk to use the private tools. Clerk manages your account and session. The website uses your Clerk account ID to find your saved work.",
+        "ru": "Для работы с личными инструментами войдите через Google с помощью Clerk. Clerk управляет аккаунтом и сеансом. Сайт находит ваши сохранённые работы по идентификатору аккаунта Clerk.",
+        "kk": "Жеке құралдарды пайдалану үшін Clerk арқылы Google аккаунтымен кіріңіз. Clerk аккаунт пен сеансты басқарады. Сайт сақталған жұмыстарыңызды Clerk аккаунтының идентификаторы арқылы табады."
       },
       "classification": "public",
       "sourceIds": [
@@ -78,9 +78,9 @@
         "kk": "Сақталған жұмыстар"
       },
       "text": {
-        "en": "Saved storyboards, interview questions, completed answers and final feedback are intended to be available only to the account that created them. A connected agent will act with that account's permissions. Reading my additional profile information will not give access to another person's saved work. Storage periods and the procedure for requesting deletion are still being defined.",
-        "ru": "Сохранённые раскадровки, вопросы интервью, завершённые ответы и итоговая обратная связь должны быть доступны только создавшему их аккаунту. Подключённый агент будет действовать с правами этого аккаунта. Доступ к дополнительным сведениям обо мне не даст доступа к чужим сохранённым результатам. Сроки хранения и порядок запроса на удаление ещё определяются.",
-        "kk": "Сақталған кадрлық жоспарлар, сұхбат сұрақтары, аяқталған жауаптар және қорытынды кері байланыс тек оларды жасаған аккаунтқа қолжетімді болуы тиіс. Қосылған агент сол аккаунттың рұқсаттарымен әрекет етеді. Мен туралы қосымша мәліметтерді оқу басқа адамның сақталған жұмыстарына қол жеткізуге мүмкіндік бермейді. Сақтау мерзімдері мен жоюды сұрау тәртібі әлі анықталып жатыр."
+        "en": "Render PostgreSQL stores your storyboard notes, scenes, edits, interview questions, transcribed answers and feedback under your account. This course deployment uses a database with a 30-day lifetime from creation. Signing out ends the browser session. Your saved work stays in the database.",
+        "ru": "В PostgreSQL на Render под вашим аккаунтом хранятся заметки и сцены раскадровок, правки, вопросы интервью, расшифровки ответов и обратная связь. В этой учебной версии база доступна 30 дней с момента создания. При выходе из аккаунта сеанс браузера завершается. Работы остаются в базе.",
+        "kk": "Render платформасындағы PostgreSQL дерекқорында аккаунтыңызға тиесілі кадр жоспарының жазбалары, көріністер, түзетулер, сұхбат сұрақтары, жауап мәтіндері мен пікірлер сақталады. Бұл оқу нұсқасының дерекқоры ашылған күннен бастап 30 күнге қолжетімді. Аккаунттан шыққанда браузер сеансы аяқталады. Жұмыстарыңыз дерекқорда қалады."
       },
       "classification": "public",
       "sourceIds": [
@@ -96,9 +96,9 @@
         "kk": "Дауыстық сұхбаттар"
       },
       "text": {
-        "en": "Voice input is planned for interviews you start after allowing microphone access. The application policy is to encrypt any temporarily stored recording and delete each turn's audio as soon as it is transcribed. Audio from an abandoned or failed answer must be deleted when processing stops. Leftovers after a worker crash must be removed within 15 minutes. These controls still need testing before release. This application policy does not establish how long an external speech provider retains data.",
-        "ru": "Голосовой ввод планируется для интервью, которое вы запускаете после разрешения доступа к микрофону. Политика приложения предусматривает шифрование временно сохранённой записи и удаление аудио каждого ответа сразу после преобразования в текст. Аудио прерванного или неудавшегося ответа должно удаляться при остановке обработки. Остаточные записи после сбоя обработчика должны удаляться в течение 15 минут. Эти механизмы ещё предстоит проверить до запуска. Такая политика приложения не определяет сроки хранения данных у внешнего провайдера обработки речи.",
-        "kk": "Дауыстық енгізу микрофонға рұқсат бергеннен кейін өзіңіз бастайтын сұхбаттарда қолданылмақ. Қолданба саясаты бойынша уақытша сақталған жазба шифрланып, әр жауаптың аудиосы мәтінге айналған бойда жойылуы тиіс. Тоқтатылған немесе сәтсіз өңделген жауаптың аудиосы өңдеу тоқтағанда жойылады. Өңдеу қызметі істен шыққаннан кейін қалған жазбалар 15 минут ішінде жойылуы тиіс. Бұл тетіктерді іске қосуға дейін тексеру қажет. Қолданбаның бұл саясаты сыртқы сөйлеуді өңдеу провайдерінің деректерді қанша уақыт сақтайтынын анықтамайды."
+        "en": "When you record and submit an answer, the backend sends that audio to OpenAI for transcription. The browser and backend handle the recording in memory. The site saves the transcript and releases the recording after processing. You can discard a recording before submitting it.",
+        "ru": "Когда вы записываете и отправляете ответ, сервер передаёт аудио в OpenAI для расшифровки. Браузер и сервер обрабатывают запись в оперативной памяти. Сайт сохраняет текст и освобождает память после обработки. До отправки запись можно отменить.",
+        "kk": "Дыбыстық жауапты жібергенде, сервер оны мәтінге айналдыру үшін OpenAI қызметіне жібереді. Браузер мен сервер аудионы жедел жадта өңдейді. Сайт жауап мәтінін сақтап, өңдеу аяқталған соң жазбаны жадтан босатады. Жібергенге дейін жазбадан бас тарта аласыз."
       },
       "classification": "public",
       "sourceIds": [
@@ -114,9 +114,9 @@
         "kk": "ЖИ көмегі және материалдарыңыз"
       },
       "text": {
-        "en": "The storyboard and interview features are planned to process your notes, interview text and speech using configured AI and speech services. AI feedback is for practice, can be wrong and does not make an employment decision. Use only material you have permission to share, and leave out confidential documents and other people's identifying information.",
-        "ru": "Инструменты раскадровки и интервью предполагают обработку ваших заметок, текста интервью и речи с помощью настроенных сервисов ИИ и обработки речи. Обратная связь ИИ предназначена для практики, может содержать ошибки и не является решением о трудоустройстве. Используйте только материалы, которыми вправе делиться; не добавляйте конфиденциальные документы и сведения, позволяющие идентифицировать других людей.",
-        "kk": "Кадрлық жоспар мен сұхбат құралдары жазбаларыңызды, сұхбат мәтінін және дауысыңызды бапталған ЖИ және сөйлеуді өңдеу сервистері арқылы өңдейді деп жоспарланған. ЖИ ұсынған кері байланыс жаттығуға арналған, қате болуы мүмкін және жұмысқа қабылдау туралы шешім болып саналмайды. Бөлісуге рұқсатыңыз бар материалдарды ғана пайдаланыңыз; құпия құжаттар мен басқа адамдарды анықтауға мүмкіндік беретін мәліметтерді қоспаңыз."
+        "en": "For storyboards, OpenAI receives your note and chosen language and returns three suggested scenes. Review them before use. Interview coaching is generated from your transcribed answers using the site's practice rules. Keep confidential material and other people's identifying details out of your submissions.",
+        "ru": "Для раскадровки OpenAI получает вашу заметку и выбранный язык и предлагает три сцены. Проверьте их перед использованием. Разбор интервью формируется по правилам сайта на основе текста ваших ответов. Не отправляйте конфиденциальные материалы и персональные данные других людей.",
+        "kk": "Кадр жоспарын құру үшін OpenAI жазбаңыз бен таңдаған тіліңізді қабылдап, үш көрініс ұсынады. Қолданар алдында оларды тексеріңіз. Сұхбат бойынша пікір сайттағы жаттығу ережелеріне және жауап мәтіндеріңізге сүйенеді. Құпия материалдар мен басқа адамдарды анықтауға болатын мәліметтерді жібермеңіз."
       },
       "classification": "public",
       "sourceIds": [
@@ -132,9 +132,9 @@
         "kk": "Сервистер, cookie файлдары және сақтау"
       },
       "text": {
-        "en": "The final data-processing details are not yet settled. Before launch, this notice must identify the configured hosting, sign-in, AI and speech services; explain what information they receive and their retention settings; and describe the cookies, any analytics and storage periods actually in use.",
-        "ru": "Окончательные условия обработки данных ещё не определены. До запуска в уведомлении должны быть указаны используемые сервисы хостинга, входа, ИИ и обработки речи, передаваемые им данные и настройки хранения. Также необходимо описать фактически используемые cookies, аналитику, если она будет, и сроки хранения.",
-        "kk": "Деректерді өңдеудің түпкілікті тәртібі әлі анықталған жоқ. Іске қосуға дейін бұл хабарламада пайдаланылатын хостинг, аккаунтқа кіру, ЖИ және сөйлеуді өңдеу сервистері, оларға берілетін ақпарат пен сақтау баптаулары көрсетілуі тиіс. Сондай-ақ нақты қолданылатын cookie файлдары, бар болса аналитика және сақтау мерзімдері сипатталуы керек."
+        "en": "Render hosts the site and API. Clerk uses browser storage and cookies for sign-in. The site uses browser storage to retry storyboard submissions and has no separate visitor analytics. OpenAI receives storyboard requests with response storage disabled. Its published API policy lists up to 30 days of default abuse-monitoring retention for those requests and no audio-transcription retention.",
+        "ru": "Сайт и API размещены на Render. Clerk использует хранилище браузера и cookie для входа. Сайт использует хранилище браузера при повторной отправке раскадровки. Отдельная аналитика посещений не подключена. Хранение ответов для запросов раскадровок в OpenAI отключено. По опубликованной политике API OpenAI данные таких запросов по умолчанию могут храниться до 30 дней для контроля злоупотреблений. Для расшифровки аудио срок хранения не предусмотрен.",
+        "kk": "Сайт пен API Render платформасында орналасқан. Clerk жүйеге кіру үшін браузер қоймасы мен cookie файлдарын пайдаланады. Сайт кадр жоспарына сұранысты қайта жіберу үшін браузер қоймасын қолданады. Келушілерге арналған бөлек аналитика қосылмаған. OpenAI қызметінде кадр жоспары сұраныстарына берілген жауаптарды сақтау өшірілген. OpenAI-дың жарияланған API саясаты бойынша, теріс пайдалануды бақылау үшін мұндай сұраныстар әдепкіде 30 күнге дейін сақталуы мүмкін. Аудионы мәтінге айналдыру сұраныстары үшін дерек сақтау қарастырылмаған."
       },
       "classification": "public",
       "sourceIds": [

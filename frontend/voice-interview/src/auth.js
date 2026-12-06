@@ -1,4 +1,5 @@
 import { reactive } from 'vue'
+import { apiOrigin } from '../../api-origin.js'
 
 export function standaloneAuth() {
   const state = reactive({ status: 'loading', user: null })
@@ -17,8 +18,11 @@ export function standaloneAuth() {
   async function load() {
     try {
       if (!window.Clerk?.loaded) {
-        const reply = await fetch('/api/voice/config')
-        const { publishable_key: key } = await reply.json()
+        let key = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
+        if (!key) {
+          const reply = await fetch(apiOrigin + '/api/voice/config')
+          key = (await reply.json()).publishable_key
+        }
         if (!key) throw new Error('missing configuration')
         const host = atob(key.replace(/^pk_(test|live)_/, '')).replace(/\$$/, '')
         if (!/^[a-z0-9.-]+$/i.test(host)) throw new Error('invalid configuration')

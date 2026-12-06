@@ -158,11 +158,12 @@ def test_vc12_deployed_https_demo_and_private_boundary(engines):
     url = os.getenv("VOICE_RELEASE_URL", "").rstrip("/")
     if not url:
         pytest.skip("Requires the deployed public HTTPS URL")
+    api_origin = os.getenv("RELEASE_API_ORIGIN", url).rstrip("/")
     origin = urlparse(url)
     assert origin.scheme == "https" and origin.hostname not in ("localhost", "127.0.0.1", "::1")
     sha = os.getenv("VOICE_RELEASE_SHA", "")
     assert re.fullmatch(r"[a-f0-9]{40}", sha), "Set VOICE_RELEASE_SHA to the expected full commit"
-    assert httpx.get(url + "/api/voice/config", timeout=30).json()["revision"] == sha
+    assert httpx.get(api_origin + "/api/voice/config", timeout=30).json()["revision"] == sha
     browser = engines.chromium.launch(**chromium_launch_options())
     try:
         tab = browser.new_page()
@@ -174,7 +175,7 @@ def test_vc12_deployed_https_demo_and_private_boundary(engines):
             expect(tab).to_have_url(re.compile(f"/{locale}/app/interviews"))
             clip = httpx.get(url + f"/voice-assets/q1-{locale}-1.mp3", timeout=30)
             assert clip.is_success and clip.headers["content-type"].startswith("audio/")
-        assert httpx.get(url + "/api/voice/interviews", timeout=30).status_code in (401, 403)
+        assert httpx.get(api_origin + "/api/voice/interviews", timeout=30).status_code in (401, 403)
     finally:
         browser.close()
 

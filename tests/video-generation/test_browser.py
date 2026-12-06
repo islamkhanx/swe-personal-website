@@ -170,6 +170,7 @@ def test_sb23_deployed_demo_and_auth_boundary(engines):
     url = os.getenv("STORYBOARD_RELEASE_URL", "").rstrip("/")
     if not url:
         pytest.skip("Deployment pending; set STORYBOARD_RELEASE_URL for the HTTPS smoke")
+    api_origin = os.getenv("RELEASE_API_ORIGIN", url).rstrip("/")
     origin = urlparse(url)
     assert origin.scheme == "https" and origin.hostname not in ("localhost", "127.0.0.1", "::1")
     browser = launch(engines)
@@ -179,7 +180,7 @@ def test_sb23_deployed_demo_and_auth_boundary(engines):
         expect(page.get_by_text(SAMPLES["input"]["en"])).to_be_visible()
         page.locator("a.vg-primary").click()
         expect(page.get_by_role("button", name="Sign in with Google")).to_be_visible()
-        assert httpx.get(url + "/api/video/storyboards", timeout=30).status_code in (401, 403)
+        assert httpx.get(api_origin + "/api/video/storyboards", timeout=30).status_code in (401, 403)
     finally:
         browser.close()
 

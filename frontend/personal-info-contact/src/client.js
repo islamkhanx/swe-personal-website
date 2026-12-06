@@ -1,6 +1,7 @@
 import { createApp, h, reactive, shallowRef } from 'vue'
 import ReaderPanel from './ReaderPanel.vue'
 import { copyFor } from './copy.js'
+import { apiOrigin } from '../../api-origin.js'
 import './style.css'
 
 const locale = document.documentElement.lang
@@ -28,7 +29,7 @@ async function readDetails() {
   try {
     const token = await session.value.getToken()
     if (!token || request.signal.aborted) throw new Error('Ended session')
-    const response = await fetch('/api/profile/' + locale + '/details', {
+    const response = await fetch(apiOrigin + '/api/profile/' + locale + '/details', {
       headers: { Authorization: 'Bearer ' + token }, cache: 'no-store',
       credentials: 'omit', signal: request.signal
     })

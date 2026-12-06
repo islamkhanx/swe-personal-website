@@ -5,7 +5,8 @@ test('PC-22 · HTTPS deployed revision, contact and privacy in all three locales
   expect(process.env.PROFILE_DEPLOY_URL, 'provide the actual release URL').toMatch(/^https:\/\//)
   expect(['localhost', '127.0.0.1', '[::1]']).not.toContain(new URL(baseURL).hostname)
   expect(revision, 'provide the full tested Git commit').toMatch(/^[a-f\d]{40}$/)
-  const release = await request.get('/api/profile/revision')
+  const apiOrigin = process.env.RELEASE_API_ORIGIN || baseURL
+  const release = await request.get(new URL('/api/profile/revision', apiOrigin).href)
   expect(release.status()).toBe(200)
   expect((await release.json()).revision).toBe(revision)
   for (const locale of ['kk', 'ru', 'en']) {
@@ -17,5 +18,5 @@ test('PC-22 · HTTPS deployed revision, contact and privacy in all three locales
     await expect(page.locator('html')).toHaveAttribute('lang', locale)
     await expect(page.locator('main h1')).toBeVisible()
   }
-  expect((await request.get('/api/profile/en/details')).status()).toBe(401)
+  expect((await request.get(new URL('/api/profile/en/details', apiOrigin).href)).status()).toBe(401)
 })

@@ -1,0 +1,4 @@
+# Dependencies for the integrated Render API and its in-process worker.
+-r video_generation/requirements.txt
+-r personal_info_contact/requirements.txt
+numpy==2.5.5

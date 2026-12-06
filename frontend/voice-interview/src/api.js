@@ -1,3 +1,5 @@
+import { apiOrigin } from '../../api-origin.js'
+
 export function voiceApi(auth) {
   return async function request(path = '', options = {}) {
     let token
@@ -5,7 +7,7 @@ export function voiceApi(auth) {
     if (!token) throw new Error('sign_in')
     let response
     try {
-      response = await fetch('/api/voice/interviews' + path, {
+      response = await fetch(apiOrigin + '/api/voice/interviews' + path, {
         ...options, cache: 'no-store',
         headers: { ...options.headers, Authorization: 'Bearer ' + token },
       })

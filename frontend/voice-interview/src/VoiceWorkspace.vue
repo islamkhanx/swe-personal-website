@@ -4,6 +4,7 @@ import { copy } from './copy'
 import { languages, voicePath } from './routes'
 import { voiceApi } from './api'
 
+const hostedSpeech = import.meta.env.VITE_HOSTED_SPEECH === 'openai'
 const props = defineProps({ locale: String, auth: Object })
 const t = copy[props.locale], api = voiceApi(props.auth)
 const language = ref(props.locale), history = ref(null), error = ref(''), starting = ref(false)
@@ -35,6 +36,7 @@ onBeforeUnmount(() => controller.abort())
     <button class="vi-quiet" @click="auth.signOut()">{{ t.signOut }}</button></div>
   <div class="vi-grid">
     <section class="vi-panel vi-padded"><h2>{{ t.startTitle }}</h2>
+      <p v-if="hostedSpeech">{{ t.hostedSpeech }}</p>
       <form @submit.prevent="start"><label for="practice-language">{{ t.practiceLang }}</label>
         <select id="practice-language" v-model="language" required :disabled="starting">
           <option v-for="(name, lang) in languages" :key="lang" :value="lang" :lang="lang">{{ name }}</option>

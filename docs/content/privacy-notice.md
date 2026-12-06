@@ -1,12 +1,8 @@
 # Visitor privacy notice — English, Russian and Kazakh
 
-**T2 · 6 December 2026 · Development-state draft · Not ready for production**
+The [published notice](../../content/site/privacy.json) contains the current English, Russian and Kazakh copy for the Render course deployment. The [deployment runbook](../deployment.md) identifies the processors, storage, operating limits and checks. The original T2 draft below records the content handoff of 6 December 2026. Owner language review remains pending.
 
-[Structured notice](../../content/site/privacy.json) · [Content inventory](../content-inventory.md) · [Privacy and ethical assessment](../privacy-and-ethics.md) · [Requirements](../requirements.md) · [Acceptance tests](../acceptance-tests.md)
-
-This is authored public-safe draft copy for the planned website, not a statement that accounts, deletion, encryption or provider controls have been implemented. `publishState` remains `draft-not-ready-for-production`. Exact translations await owner language review. Do not deploy this draft as a completed production privacy notice.
-
-`SRC-SITE-02` identifies the accepted product requirements/design; `SRC-SITE-03` records original AI-assisted editing and translation. Neither source is evidence of runtime behavior. Stable content IDs `CNT-PRIVACY-01`–`08` map the following sections to the structured notice; IDs and implementation notes stay outside visitor-facing copy.
+[OpenAI API data controls](https://developers.openai.com/api/docs/guides/your-data) · [Render free database lifecycle](https://render.com/docs/free#30-day-limit)
 
 ## English
 

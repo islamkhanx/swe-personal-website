@@ -5,6 +5,7 @@ import { languages, voicePath } from './routes'
 import { voiceApi } from './api'
 import { openMicrophone } from './record'
 
+const hostedSpeech = import.meta.env.VITE_HOSTED_SPEECH === 'openai'
 const props = defineProps({ locale: String, auth: Object, id: String })
 const t = copy[props.locale], api = voiceApi(props.auth), path = '/' + props.id
 const state = ref(null), phase = ref('loading'), error = ref(''), info = ref(''), level = ref(0), heading = ref()
@@ -118,6 +119,7 @@ onBeforeUnmount(() => {
         <p class="vi-state" role="status"><i aria-hidden="true" :class="{ active: phase === 'listening' }"></i>{{ t[phase] }}</p>
         <div v-if="phase === 'listening'" class="vi-meter" aria-hidden="true"><i :style="{width: (level*100)+'%'}"></i></div>
         <p>{{ t.instruction }}</p>
+      <p v-if="hostedSpeech">{{ t.hostedSpeech }}</p>
         <div class="vi-actions">
           <button v-if="['ready', 'speaking'].includes(phase)" class="vi-primary" @click="record">{{ t.mic }}</button>
           <button v-if="phase === 'listening'" class="vi-primary" @click="finishRecording?.()">{{ t.finish }}</button>
