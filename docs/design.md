@@ -384,7 +384,7 @@ Then resolve storyboard/interview interaction details, side-project MCP operatio
 | Desktop/mobile, keyboard and languages | NFR-01–03, NFR-08; TC-17–19, TC-23 |
 | Editable sources and documented build | NFR-07; TC-12, TC-22 |
 
-The existing IDs remain stable; the owner-profile access criteria replace named-sharing criteria in this revision. The MCP interface adds FR-19, US-08, AC-19 and TC-26. All runtime results remain planned.
+The existing IDs remain stable; the owner-profile access criteria replace named-sharing criteria in this revision. The MCP interface adds FR-19, US-08, AC-19 and TC-26. Hosted verification is pending. The [voice execution record](voice-interview/test-results.md) contains observed local results.
 
 Ordinary QA references remain 20 seconds for a storyboard, 2 seconds for a preview edit, 3 seconds to the next spoken question and 10 seconds for a saved assessment. No percentile/concurrency release benchmark is reinstated.
 

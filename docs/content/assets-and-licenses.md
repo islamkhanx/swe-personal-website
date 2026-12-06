@@ -1,5 +1,7 @@
 # Site materials, provenance and licensing
 
+The [voice asset supplement](../voice-interview/assets.md) credits the six synthetic prompts, upstream voice datasets and speech engines added during ISL-12.
+
 **T2 · Inspected 6 December 2026 · Content and design stage**
 
 [Content inventory and fact sources](../content-inventory.md) · [Privacy and ethics](../privacy-and-ethics.md) · [Visual system](../visual-system.md) · [Design evidence](../evidence/design-iterations-2026-12-06.md)

@@ -36,7 +36,7 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f backend/voice_interview/schema.sql
 uvicorn backend.voice_interview.app:app --host 127.0.0.1 --port 8012
 ```
 
-Open [the English example](http://127.0.0.1:8012/en/projects/interview), [the Kazakh example](http://127.0.0.1:8012/kk/projects/interview) or [the Russian example](http://127.0.0.1:8012/ru/projects/interview). The public example works without account configuration. The live standalone room uses `DATABASE_URL`, the dedicated PWS application's `CLERK_PUBLISHABLE_KEY` and `CLERK_ISSUER`, and an explicit comma-separated `CLERK_AUTHORIZED_PARTIES` list of browser origins. Configure Google as the only provider in the shared Clerk application. The verifier reads the instance JWKS or an optional pinned PEM public key in `CLERK_JWT_KEY`. No Clerk secret or speech API key is required. The first model load downloads weights unless `VOICE_WHISPER_MODEL` points to a prepared local directory. Provision the model before serving candidates.
+Open [the English example](http://127.0.0.1:8012/en/projects/interview), [the Kazakh example](http://127.0.0.1:8012/kk/projects/interview) or [the Russian example](http://127.0.0.1:8012/ru/projects/interview). The public example works without account configuration. The live standalone room uses `DATABASE_URL`, the dedicated PWS application's `CLERK_PUBLISHABLE_KEY` and `CLERK_ISSUER`, and an explicit comma-separated `CLERK_AUTHORIZED_PARTIES` list of browser origins. Configure Google as the only provider in the shared Clerk application. The verifier reads the instance JWKS or an optional pinned PEM public key in `CLERK_JWT_KEY`. No Clerk secret or speech API key is required. English and Kazakh use the Vosk models `vosk-model-small-en-us-0.15` and `vosk-model-small-kz-0.42`. Russian uses Whisper large-v3-turbo INT8. The engines can download their models on first use. For offline operation set `VOICE_EN_MODEL`, `VOICE_KK_MODEL` and `VOICE_WHISPER_MODEL` to the respective extracted directories. Provision all three before serving candidates.
 
 | Integration | What to mount |
 | --- | --- |
@@ -46,3 +46,34 @@ Open [the English example](http://127.0.0.1:8012/en/projects/interview), [the Ka
 | Private workspace | Use the authenticated list endpoint for candidate-owned entries. Use `/:locale/app/interviews/:id` for resume/review. History and direct reads use the same verified owner. |
 | Audio and feedback | The browser records 16 kHz mono WAV in memory and stops after a speech pause or manual completion. The backend recognizes speech locally and commits text before acknowledging. Two authored questions have pre-rendered speech in each language. Coaching selects excerpts from each answer and offers a localized next step based on actions, measurements or observations. [Speech assets and credits](assets.md) |
 | Release | The actual Google sign-in, production PostgreSQL and Render deployment belong to the shared release workstream. The decision on 6 December was to keep deployment pending and run this implementation locally. |
+
+## Run the checks
+
+From the repository root and the activated Python environment, install the test dependencies and the browser engines. The suite creates synthetic accounts with ephemeral signed tokens and starts its own loopback API. Use a dedicated disposable test database. The production app never imports the fixtures.
+
+```sh
+python -m pip install -r tests/voice-interview/requirements.txt
+python -m playwright install chromium firefox webkit
+node --test tests/voice-interview/routes.test.mjs
+export VOICE_TEST_DATABASE_URL='postgresql://localhost/voice_interview_qa'
+python -m pytest tests/voice-interview -v
+```
+
+To include speech QA, put the Piper 1.9.0 model and config for each [credited voice](assets.md) in a temporary directory as `en.onnx`, `en.onnx.json`, `ru.onnx`, `ru.onnx.json`, `kk.onnx` and `kk.onnx.json`. With FFmpeg on the path:
+
+```sh
+python -m pip install piper-tts==1.9.0
+export VOICE_TEST_AUDIO_DIR=/tmp/pws-fictional-answers
+python tests/voice-interview/generate_speech.py answers /path/to/piper-voices "$VOICE_TEST_AUDIO_DIR"
+python -m pytest tests/voice-interview -v
+```
+
+On macOS, append `--ru-system-voice Milena` to the generator command to test a second Russian speaker. English and Kazakh use the same generated scripts on both platforms. `VOICE_SINGLE_PROCESS_CHROMIUM=1` selects in-process Chromium for hosts that restrict child renderers. Set `VOICE_SECOND_CHROMIUM` to a second Chromium executable to run VC-13. The optional installed-browser fixture serves the production build with a synthetic microphone and ephemeral identity at `http://127.0.0.1:8712/en/app/interviews`:
+
+```sh
+PYTHONPATH=. python tests/voice-interview/browser_fixture.py
+```
+
+Use `?denied` on a fixture session URL to exercise microphone denial. The fixture's accessibility/audio button audits the rendered feature and decodes all six prompts. Use normal browser controls to start, speak through the synthetic device and reopen the completed session. The production entry serves only the public example or an authenticated workspace.
+
+For the deferred release smoke, set `VOICE_RELEASE_URL` to the public HTTPS origin and `VOICE_RELEASE_SHA` to its reviewed 40-character Git commit. The release API reads Render's `RENDER_GIT_COMMIT`. Run `python -m pytest tests/voice-interview/test_public_contract.py -k vc12` to verify the revision, all three public demos, app links, question audio and private API boundary. [Execution results](test-results.md) · [Acceptance matrix](traceability.md)

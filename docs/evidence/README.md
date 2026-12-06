@@ -62,3 +62,7 @@ These are authored-content refinements of the selected website direction. They d
 ## T2 content review
 
 [6 December 2026 content review](t2-content-review-2026-12-06.md) records the site-wide inventory, source/rights reconciliation, school/goals update, fictional project examples and privacy/ethics coverage. It distinguishes editorial checks and publication authorization from final personal inputs and runtime acceptance.
+
+## Voice interview
+
+The [voice implementation record](../voice-interview/implementation-evidence.md) links the original request, first usable version and fixes made during testing. The [acceptance matrix](../voice-interview/traceability.md) maps all 19 criteria. The [execution report](../voice-interview/test-results.md) records browser, API and speech outcomes, including the deferred hosted check.

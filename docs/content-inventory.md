@@ -1,5 +1,7 @@
 # Content inventory, sources and rights
 
+ISL-12 adds six public synthetic question prompts, two per language, distinct from user recordings. Their public text, audio sources and classifications are recorded in the [voice asset supplement](voice-interview/assets.md). Only the fictional QA scripts are versioned. Their rendered answer recordings stay in the local test environment.
+
 **T2 · Updated 6 December 2026 · Site-wide content, source and disclosure inventory**
 
 [Profile, school and goals](content/profile-overview.md) · [Projects and examples](content/projects.md) · [Visitor privacy draft](content/privacy-notice.md) · [Assets and licenses](content/assets-and-licenses.md) · [Work copy in three languages](content/work-experience.md) · [Structured work content](../content/profile/work.json) · [Education copy in three languages](content/education.md) · [Structured education content](../content/profile/education.json) · [Education GPA data](content/education-gpa.csv) · [Privacy and ethical risk assessment](privacy-and-ethics.md) · [Requirements](requirements.md) · [ISL-7](https://linear.app/islamkhanx/issue/ISL-7)
