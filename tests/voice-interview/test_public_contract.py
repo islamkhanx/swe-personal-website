@@ -64,6 +64,63 @@ def test_vc02_demo_links_to_signed_out_app(page, base):
     expect(page.get_by_text(re.compile(r"sign in", re.I)).first).to_be_visible()
 
 
+@pytest.mark.parametrize(("locale", "width", "sign_out", "sign_in"), [
+    ("en", 1280, "Sign out", "Sign in with Google"),
+    ("kk", 320, "Шығу", "Google арқылы кіру"),
+    ("ru", 390, "Выйти", "Войти через Google"),
+])
+def test_vi21_vi22_identity_and_sign_out_across_routes(page, base, locale, width, sign_out, sign_in):
+    """Exercise the rendered room, public demo and saved result with a local identity fixture."""
+    session = "00000000-0000-4000-8000-000000000001"
+    workspace = f"/{locale}/app/interviews"
+    demo = f"/{locale}/projects/interview"
+    result = f"{workspace}/{session}"
+    page.set_viewport_size({"width": width, "height": 850})
+    page.add_init_script("""window.Clerk = {
+      loaded: true, user: sessionStorage.getItem('signed-out') ? null : {id: 'test-user'},
+      session: {getToken: async () => 'local-test-session'}, addListener: () => () => {},
+      signOut: () => { sessionStorage.setItem('signed-out', '1'); location.reload() }
+    }""")
+    page.route("**/api/voice/interviews", lambda route: route.fulfill(json=[{
+        "id": session, "language": "en", "complete": True, "completed": 2, "updated_at": "2026-12-06",
+    }]))
+    page.route(f"**/api/voice/interviews/{session}", lambda route: route.fulfill(json={
+        "id": session, "language": "en", "questions": [{"number": 1, "text": "What changed?"}],
+        "answers": ["A test case."], "assessment": [{"turn": 1, "excerpt": "A test case.", "advice": "Compare outcomes."}],
+    }))
+
+    header = page.get_by_role("banner")
+    account = header.get_by_role("button", name=sign_out, exact=True)
+
+    def check_header():
+        brand = header.get_by_role("link", name="Islamkhan Serikbayev", exact=True)
+        expect(brand).to_have_attribute("href", f"/{locale}/")
+        expect(brand.locator('[aria-hidden="true"]')).to_be_visible()
+        expect(page.get_by_role("button", name=sign_out, exact=True)).to_have_count(1)
+        expect(account).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        bounds = account.bounding_box()
+        return round(bounds["x"] + bounds["width"]), round(bounds["y"])
+
+    page.goto(base + demo)
+    position = check_header()
+    header.locator(f'a[href="{workspace}"]').click()
+    assert check_header() == position
+    page.locator(f'main a[href="{result}"]').click()
+    expect(page.get_by_text("Compare outcomes.")).to_be_visible()
+    assert check_header() == position
+    header.locator(f'a[href="{demo}"]').click()
+    assert check_header() == position
+    header.locator(".vi-langs a").last.focus()
+    page.keyboard.press("Tab")
+    expect(account).to_be_focused()
+    page.keyboard.press("Enter")
+    expect(account).to_have_count(0)
+    page.goto(base + result)
+    expect(page.get_by_role("button", name=sign_in, exact=True)).to_be_visible()
+    expect(page.get_by_text("Compare outcomes.")).to_have_count(0)
+
+
 @pytest.mark.parametrize("locale", ["kk", "ru", "en"])
 def test_vc03_demo_has_localized_content_and_title(page, base, locale):
     open_demo(page, base, locale)

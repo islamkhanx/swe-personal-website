@@ -13,6 +13,9 @@ def recognition(samples, language):
     if (controls / "hold").is_file():
         (controls / "entered").touch()
         time.sleep(60)
+    scripted = controls / "answer.txt"
+    if scripted.is_file():
+        return scripted.read_text(encoding="utf-8")
     return {"en": "I compared twelve blue tickets.", "ru": "Я сравнил двенадцать заявок.",
             "kk": "Мен он екі өтінімді салыстырдым."}[language]
 

@@ -27,17 +27,19 @@
 .vi h3, .vi label { font-size: .84rem; font-weight: 650; color: var(--muted); }
 .vi .vi-skip { position: absolute; z-index: 10; left: 1rem; top: -8rem; background: var(--ink); color: var(--bg); padding: .7rem; }
 .vi .vi-skip:focus { top: .5rem; }
-.vi-top { background: #11151a; border-bottom: 1px solid var(--line); }
-.vi-top-inner, .vi main { width: min(1136px, 100%); margin: 0 auto; padding-inline: clamp(16px, 4vw, 48px); }
-.vi-top-inner { min-height: 70px; display: flex; align-items: center; flex-wrap: wrap; gap: 1.4rem; }
+.vi-top { background: #0c0e11; border-bottom: 1px solid #2b313b; }
+.vi main { width: min(1136px, 100%); margin: 0 auto; padding-inline: clamp(16px, 4vw, 48px); }
+.vi-top-inner { max-width: 1240px; margin: auto; padding-inline: clamp(1.15rem, 4.1vw, 4rem); min-height: 4.65rem; display: flex; align-items: center; gap: clamp(.8rem, 3.2vw, 3.4rem); }
 .vi-top-inner nav, .vi-langs, .vi-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
-.vi-top-inner nav { margin-left: auto; gap: 1.1rem; }
+.vi-top-inner nav { gap: clamp(.9rem, 2vw, 2.05rem); }
 .vi-top-inner a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
 .vi-top-inner nav a { color: var(--muted); font-size: .89rem; }
 .vi-top-inner nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: .42rem; }
-.vi-brand { font-weight: 650; gap: .7rem; font-size: 1rem; }
-.vi-monogram { display: grid; place-content: center; font: 600 .95rem/1 ui-monospace, monospace; letter-spacing: -.07em; color: var(--amber); width: 31px; height: 31px; border: 1px solid #876d47; border-radius: 5px; }
-.vi-langs { gap: 0; }
+.vi-brand { gap: .72rem; font-size: 1rem; font-weight: 620; letter-spacing: -.035em; }
+.vi-brand-mark { flex: none; position: relative; width: 1.15rem; height: 1.15rem; border: 2px solid #eea547; border-radius: 2px; }
+.vi-brand-mark::after { content: ""; position: absolute; inset: 3px -2px -2px 3px; background: #eea547; border: solid #0c0e11; border-width: 2px 0 0 2px; }
+.vi .vi-account { flex: none; font-size: .82rem; border-color: #525a66; border-radius: 4px; padding: .42rem .8rem; background: #171c24; }
+.vi-langs { margin-left: auto; flex-wrap: nowrap; gap: 0; }
 .vi-langs a { padding: .4rem; font: .77rem/1 ui-monospace, monospace; color: var(--muted); }
 .vi-langs a[aria-current="true"] { color: var(--amber); text-decoration: underline; }
 .vi main { padding-block: clamp(38px, 6vw, 76px) 4.5rem; }
@@ -73,12 +75,28 @@
 .vi-history li, .vi-dialogue li { border-bottom: 1px solid var(--line); padding: .8rem 0; }
 .vi-history li > * { display: block; }
 .vi-history a { margin-bottom: .3rem; }
-@media (max-width: 720px) {
-  .vi-top-inner { padding-block: .6rem .25rem; gap: .15rem .6rem; }
-  .vi-top-inner nav { width: 100%; order: 3; margin-left: 0; }
-  .vi-langs { margin-left: auto; }
+@media (max-width: 730px) {
+  .vi-top-inner { min-height: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-block: .8rem .5rem; gap: .15rem .6rem; }
+  .vi-top-inner nav { grid-area: 2 / 1; gap: .1rem .8rem; }
+  .vi-langs { grid-area: 1 / 2; }
+  .vi .vi-account { grid-area: 2 / 2; justify-self: end; font-size: .75rem; }
   .vi-grid { grid-template-columns: minmax(0, 1fr); }
   .vi-aside { margin-top: .5rem; }
   .vi-intro { margin-bottom: 1.5rem; }
   .vi-heading-row { flex-wrap: wrap; margin-bottom: .8rem; }
 }
+
+.vi .vi-padded select { max-width: 100%; }
+.vi-rubric { max-width: 54ch; margin: .7rem 0; }
+.vi-rubric p, .vi-result > p:last-child { color: var(--muted); }
+.vi-review { max-width: 48rem; }
+.vi-result {
+  border-top: 2px solid var(--amber);
+  padding: 1rem 0 1.5rem;
+}
+.vi .vi-outcome { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; margin: .5rem 0; }
+.vi-outcome strong { color: var(--amber); font-size: 1.6rem; }
+.vi-turn-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.vi-turn-heading span { color: var(--ink); font-size: .87rem; font-variant-numeric: tabular-nums; }
+.vi-review h4 { color: var(--muted); font-size: .85rem; margin: 1rem 0 .3rem; }
+.vi-review blockquote { color: var(--ink); }

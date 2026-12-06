@@ -7,5 +7,5 @@ const route = matchVoiceRoute(location.pathname)
 if (route) {
   const auth = standaloneAuth()
   createApp(VoiceInterview, { route, auth }).mount('#app')
-  if (route.view !== 'demo') void auth.load()
+  void auth.load()
 }

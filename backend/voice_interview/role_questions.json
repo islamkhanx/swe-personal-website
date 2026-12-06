@@ -1,0 +1,44 @@
+{
+  "java": {
+    "en": [
+      "An empty Java HashSet receives the string red twice. How many elements does it contain? Give one number.",
+      "Now add the string blue to that same set, then add blue again. How many elements does the set contain now? Give one number."
+    ],
+    "ru": [
+      "В пустой HashSet в Java дважды добавили строку red. Сколько элементов теперь в множестве? Назовите одно число.",
+      "В то же множество добавили строку blue, а затем ещё раз blue. Сколько элементов теперь в множестве? Назовите одно число."
+    ],
+    "kk": [
+      "Java тіліндегі бос HashSet жиынына red жолын екі рет қостық. Жиында қанша элемент бар? Бір сан айтыңыз.",
+      "Сол жиынға blue жолын қостық, содан кейін blue жолын тағы бір рет қостық. Енді жиында қанша элемент бар? Бір сан айтыңыз."
+    ]
+  },
+  "data": {
+    "en": [
+      "A sales table has three rows. The price values are ten, NULL and twenty. What does COUNT(price) return? Give one number.",
+      "For those same three rows, replace COUNT(price) with COUNT(*). What does the query return now? Give one number."
+    ],
+    "ru": [
+      "В таблице продаж три строки. Значения столбца price — десять, NULL и двадцать. Что вернёт COUNT(price)? Назовите одно число.",
+      "Для тех же трёх строк заменим COUNT(price) на COUNT(*). Что теперь вернёт запрос? Назовите одно число."
+    ],
+    "kk": [
+      "Сату кестесінде үш жол бар. price бағанының мәндері — он, NULL және жиырма. COUNT(price) қандай сан қайтарады? Бір сан айтыңыз.",
+      "Сол үш жол үшін COUNT(price) орнына COUNT(*) қолдансақ, сұрау енді қандай сан қайтарады? Бір сан айтыңыз."
+    ]
+  },
+  "ml": {
+    "en": [
+      "A classifier predicts four positives. Three are true positives and one is a false positive. What is its precision as a whole percentage? Give one number.",
+      "The same classifier now makes one additional false-positive prediction. The three true positives stay the same. What is its new precision as a whole percentage? Give one number."
+    ],
+    "ru": [
+      "Классификатор дал четыре положительных прогноза. Три из них верные, один ложный. Чему равна метрика precision в целых процентах? Назовите одно число.",
+      "Тот же классификатор дал ещё один ложноположительный прогноз. Истинно положительных по-прежнему три. Чему теперь равна метрика precision в целых процентах? Назовите одно число."
+    ],
+    "kk": [
+      "Классификатор төрт оң болжам жасады. Оның үшеуі дұрыс, біреуі жалған. Precision көрсеткіші неше пайыз? Бір бүтін сан айтыңыз.",
+      "Сол классификатор тағы бір жалған оң болжам жасады. Дұрыс оң болжам саны үшеу болып қалды. Енді precision көрсеткіші неше пайыз? Бір бүтін сан айтыңыз."
+    ]
+  }
+}

@@ -1,14 +1,20 @@
 # Synthetic question audio and QA sources
 
-The six public MP3 files speak the six authored questions in [the question bank](../../backend/voice_interview/questions.json). Each session stores its question text and versioned audio path. The text next to **Hear question** is the transcript. All six assets are synthetic speech. No interviewee took part in recording them.
+The [role question bank](../../backend/voice_interview/role_questions.json) supplies 18 spoken prompts across Java development, data analysis and machine learning. Each role has two questions in English, Russian and Kazakh. Six older recordings still serve [the original question bank](../../backend/voice_interview/questions.json) for saved sessions. Each session stores the question text and versioned audio path. The text next to **Hear question** is the transcript.
 
 | Output | Piper voice | Voice dataset credit and terms reported by the model card |
 | --- | --- | --- |
-| q1-en-1.mp3, q1-en-2.mp3 | en_US-ljspeech-medium | Keith Ito, LJ Speech Dataset, public domain. [Voice card](https://huggingface.co/rhasspy/piper-voices/blob/a6a610ca99eea18a5730d7db5b46ad129b80d5ac/en/en_US/ljspeech/medium/MODEL_CARD) |
-| q1-ru-1.mp3, q1-ru-2.mp3 | ru_RU-denis-medium | OHF-Voice voice datasets, CC0, fine-tuned from the CC0 Flemish base identified by the authors. [Voice card](https://huggingface.co/rhasspy/piper-voices/blob/a6a610ca99eea18a5730d7db5b46ad129b80d5ac/ru/ru_RU/denis/medium/MODEL_CARD) |
-| q1-kk-1.mp3, q1-kk-2.mp3 | kk_KZ-iseke-x_low | Institute of Smart Systems and Artificial Intelligence, Kazakh TTS. Original authored prompts were synthesized using the Iseke voice and encoded as MP3. [Voice card](https://huggingface.co/rhasspy/piper-voices/blob/a6a610ca99eea18a5730d7db5b46ad129b80d5ac/kk/kk_KZ/iseke/x_low/MODEL_CARD) · [Dataset](https://github.com/IS2AI/Kazakh_TTS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `v2-*-en-*.mp3`, `q1-en-*.mp3` | en_US-ljspeech-medium | Keith Ito, LJ Speech Dataset, public domain. [Voice card](https://huggingface.co/rhasspy/piper-voices/blob/a6a610ca99eea18a5730d7db5b46ad129b80d5ac/en/en_US/ljspeech/medium/MODEL_CARD) |
+| `v2-*-ru-*.mp3`, `q1-ru-*.mp3` | ru_RU-denis-medium | OHF-Voice voice datasets, CC0, fine-tuned from the CC0 Flemish base identified by the authors. [Voice card](https://huggingface.co/rhasspy/piper-voices/blob/a6a610ca99eea18a5730d7db5b46ad129b80d5ac/ru/ru_RU/denis/medium/MODEL_CARD) |
+| `v2-*-kk-*.mp3`, `q1-kk-*.mp3` | kk_KZ-iseke-x_low | Institute of Smart Systems and Artificial Intelligence, Kazakh TTS. Original authored prompts were synthesized using the Iseke voice and encoded as MP3. [Voice card](https://huggingface.co/rhasspy/piper-voices/blob/a6a610ca99eea18a5730d7db5b46ad129b80d5ac/kk/kk_KZ/iseke/x_low/MODEL_CARD) · [Dataset](https://github.com/IS2AI/Kazakh_TTS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-Piper 1.9.0 and FFmpeg generated the prompts offline. The repository distributes these six outputs. Voice weights stay with their upstream publishers. The QA generator can create fictional answers in a temporary directory using the same voices. On macOS it can also synthesize an independent Russian sample using the installed Milena voice. QA recordings and model weights stay outside Git.
+Piper 1.9.0 and FFmpeg generated the prompts offline. The SQL expressions are spoken aloud, including the star in `COUNT(*)`. The Russian and Kazakh synthesis texts spell technical terms phonetically. Voice weights stay with their upstream publishers. The QA generator can create fictional answers in a temporary directory using the same voices. On macOS it can also synthesize an independent Russian sample using the installed Milena voice. QA recordings and model weights stay outside Git.
+
+With the three credited Piper models and matching configs named `en.onnx`, `ru.onnx`, `kk.onnx` and `*.onnx.json`, regenerate the role audio from the repository root.
+
+```sh
+python tests/voice-interview/generate_speech.py role-prompts /path/to/piper-voices frontend/voice-interview/public/voice-assets
+```
 
 The hosted backend sends each submitted turn to OpenAI for transcription. The standalone version supports local recognition with the following models. [Hosted voice configuration](../deployment.md)
 

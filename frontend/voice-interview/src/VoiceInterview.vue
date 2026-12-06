@@ -23,7 +23,9 @@ watchEffect(() => {
     <a class="vi-skip" href="#voice-main">{{ text.skip }}</a>
     <header class="vi-top">
       <div class="vi-top-inner">
-        <a class="vi-brand" :href="voicePath(route.locale, 'demo')"><span class="vi-monogram" aria-hidden="true">IS</span>{{ text.title }}</a>
+        <a class="vi-brand" :href="'/' + route.locale + '/'">
+          <i class="vi-brand-mark" aria-hidden="true"></i><span>Islamkhan Serikbayev</span>
+        </a>
         <nav :aria-label="text.nav">
           <a :href="voicePath(route.locale, 'demo')" :aria-current="route.view === 'demo' ? 'page' : undefined">{{ text.demo }}</a>
           <a :href="voicePath(route.locale, 'workspace')" :aria-current="route.view !== 'demo' ? 'page' : undefined">{{ text.workspace }}</a>
@@ -32,6 +34,7 @@ watchEffect(() => {
           <a v-for="(name, lang) in languages" :key="lang" :href="voicePath(lang, route.view, route.id)"
              :lang="lang" :hreflang="lang" :aria-label="lang.toUpperCase() + ' · ' + name" :aria-current="route.locale === lang ? 'true' : undefined">{{ lang.toUpperCase() }}</a>
         </div>
+        <button v-if="auth.state.status === 'member'" class="vi-account" type="button" @click="auth.signOut()">{{ text.signOut }}</button>
       </div>
     </header>
     <main id="voice-main" tabindex="-1">

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
-import { copy } from './copy'
+import { copy, scoringRule } from './copy'
 import { languages, voicePath } from './routes'
 import { voiceApi } from './api'
 import { openMicrophone } from './record'
@@ -106,12 +106,12 @@ onBeforeUnmount(() => {
 <template>
   <a class="vi-back" :href="voicePath(locale, 'workspace')"><span aria-hidden="true">←</span> {{ t.back }}</a>
   <div class="vi-intro"><h1 ref="heading" tabindex="-1">{{ state?.assessment ? t.saved : t.session }}</h1>
-    <p v-if="state">{{ languages[state.language] }} · {{ t.progress }} {{ state.answers.length }}/{{ state.questions.length }}</p></div>
+    <p v-if="state"><template v-if="state.role">{{ t[state.role] }} · </template>{{ languages[state.language] }} · {{ t.progress }} {{ state.answers.length }}/{{ state.questions.length }}</p></div>
   <div v-if="error" class="vi-error" role="alert"><p>{{ t[error] || t.service_unavailable }}</p>
     <button v-if="error !== 'not_found'" @click="load">{{ t.reload }}</button></div>
   <p v-if="phase === 'loading'" role="status">{{ t.loading }}</p>
-  <div v-if="state" class="vi-grid">
-    <section v-if="current" class="vi-panel">
+  <div v-if="current" class="vi-grid">
+    <section class="vi-panel">
       <div class="vi-panel-head"><h2>{{ t.question }} {{ current.number }}</h2>
         <button v-if="['ready','speaking'].includes(phase)" @click="phase === 'speaking' ? stopPlayer() : playback()">{{ phase === 'speaking' ? t.stopPlay : t.play }}</button></div>
       <div class="vi-line"><p ref="questionHeading" class="vi-question vi-active-question" tabindex="-1" :lang="state.language">{{ current.text }}</p></div>
@@ -119,7 +119,7 @@ onBeforeUnmount(() => {
         <p class="vi-state" role="status"><i aria-hidden="true" :class="{ active: phase === 'listening' }"></i>{{ t[phase] }}</p>
         <div v-if="phase === 'listening'" class="vi-meter" aria-hidden="true"><i :style="{width: (level*100)+'%'}"></i></div>
         <p>{{ t.instruction }}</p>
-      <p v-if="hostedSpeech">{{ t.hostedSpeech }}</p>
+        <p v-if="hostedSpeech">{{ t.hostedSpeech }}</p>
         <div class="vi-actions">
           <button v-if="['ready', 'speaking'].includes(phase)" class="vi-primary" @click="record">{{ t.mic }}</button>
           <button v-if="phase === 'listening'" class="vi-primary" @click="finishRecording?.()">{{ t.finish }}</button>
@@ -127,17 +127,38 @@ onBeforeUnmount(() => {
         </div><p v-if="info" role="status">{{ t[info] }}</p>
       </div>
     </section>
-    <article v-else class="vi-panel"><div class="vi-panel-head"><h2>{{ t.coaching }}</h2></div>
-      <div v-for="item in state.assessment" :key="item.turn" class="vi-line vi-coach">
-        <h3>{{ t.answer }} {{ item.turn }}</h3><blockquote :lang="state.language">{{ item.excerpt }}</blockquote>
-        <p :lang="state.language">{{ item.advice }}</p>
-      </div><p class="vi-footnote">{{ t.practiceOnly }}</p>
-    </article>
     <aside class="vi-aside"><h2>{{ state.answers.length ? t.dialogue : t.how }}</h2>
       <p v-if="!state.answers.length">{{ t.handling }}</p>
       <ol v-else class="vi-dialogue"><li v-for="(answer, i) in state.answers" :key="i">
-        <strong :lang="state.language">{{ state.questions[i].text }}</strong><p :lang="state.language">{{ answer }}</p>
+        <h3>{{ t.question }} {{ state.questions[i].number }}</h3>
+        <strong :lang="state.language">{{ state.questions[i].text }}</strong>
+        <p :lang="state.language">{{ answer }}</p>
       </li></ol>
     </aside>
   </div>
+  <section v-else-if="state?.assessment" class="vi-review">
+    <div v-if="state.result" class="vi-result">
+      <h2>{{ t.result }}</h2>
+      <p class="vi-outcome">
+        <strong>{{ state.result.passed ? t.pass : t.noPass }}</strong>
+        <span>{{ t.score }} {{ state.result.score }}/{{ state.result.max_score }}</span>
+      </p>
+      <p>{{ scoringRule(t, state.result.pass_score, state.result.max_score) }}</p>
+    </div>
+    <div class="vi-panel">
+      <div class="vi-panel-head"><h2>{{ t.coaching }}</h2></div>
+      <article v-for="item in state.assessment" :key="item.turn" :data-turn="item.turn" class="vi-line vi-coach">
+        <div class="vi-turn-heading">
+          <h3>{{ t.question }} {{ item.turn }}</h3>
+          <span v-if="item.score != null">{{ t.score }} {{ item.score }}/{{ item.max_score }}</span>
+        </div>
+        <p class="vi-question" :lang="state.language">{{ state.questions[item.turn - 1].text }}</p>
+        <h4>{{ t.answer }}</h4>
+        <blockquote :lang="state.language">{{ state.answers[item.turn - 1] }}</blockquote>
+        <h4>{{ t.coaching }}</h4>
+        <p :lang="state.language">{{ item.advice }}</p>
+      </article>
+      <p class="vi-footnote">{{ t.practiceOnly }}</p>
+    </div>
+  </section>
 </template>

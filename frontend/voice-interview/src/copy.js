@@ -1,5 +1,16 @@
 export const copy = {
   en: {
+    role: 'Interview role',
+    java: 'Junior Java developer',
+    data: 'Junior data analyst',
+    ml: 'Junior machine learning engineer',
+    rubric: 'Scoring criteria',
+    scoringRule: 'Answer each question with one number. Each correct answer earns 1 point. The pass mark is {pass}/{max}.',
+    result: 'Practice result',
+    pass: 'Pass',
+    noPass: 'No pass',
+    score: 'Score',
+    role_conflict: 'This interview was already started for another role.',
     title: 'Interview practice', demo: 'Example interview', workspace: 'Practice room', session: 'Your interview',
     skip: 'Skip to content', nav: 'Interview navigation', pageLang: 'Interface language', sample: 'Illustrative example',
     question: 'Question', answer: 'Answer', coaching: 'Practice feedback', followUp: 'Follow-up question',
@@ -31,6 +42,17 @@ export const copy = {
     language_conflict: 'This interview was already started in another language.', upload_timeout: 'The upload timed out. Refresh your progress and try again.',
   },
   ru: {
+    role: 'Должность',
+    java: 'Младший Java-разработчик',
+    data: 'Младший аналитик данных',
+    ml: 'Младший инженер машинного обучения',
+    rubric: 'Критерии оценки',
+    scoringRule: 'Ответьте на каждый вопрос одним числом. За каждый верный ответ начисляется 1 балл. Проходной балл — {pass}/{max}.',
+    result: 'Результат тренировки',
+    pass: 'Зачёт',
+    noPass: 'Незачёт',
+    score: 'Баллы',
+    role_conflict: 'Это интервью уже началось для другой должности.',
     title: 'Тренировка интервью', demo: 'Пример интервью', workspace: 'Практика', session: 'Ваше интервью',
     skip: 'К содержанию', nav: 'Навигация по интервью', pageLang: 'Язык интерфейса', sample: 'Иллюстративный пример',
     question: 'Вопрос', answer: 'Ответ', coaching: 'Обратная связь', followUp: 'Уточняющий вопрос',
@@ -62,6 +84,17 @@ export const copy = {
     language_conflict: 'Интервью уже началось на другом языке.', upload_timeout: 'Время отправки истекло. Обновите диалог и попробуйте снова.',
   },
   kk: {
+    role: 'Лауазым',
+    java: 'Бастапқы деңгейдегі Java әзірлеушісі',
+    data: 'Бастапқы деңгейдегі деректер талдаушысы',
+    ml: 'Бастапқы деңгейдегі машиналық оқыту инженері',
+    rubric: 'Бағалау критерийлері',
+    scoringRule: 'Әр сұраққа бір санмен жауап беріңіз. Әр дұрыс жауапқа 1 ұпай беріледі. Өту шегі — {pass}/{max} ұпай.',
+    result: 'Жаттығу нәтижесі',
+    pass: 'Өттіңіз',
+    noPass: 'Өтпедіңіз',
+    score: 'Ұпай',
+    role_conflict: 'Бұл сұхбат басқа лауазым бойынша басталған.',
     title: 'Сұхбатқа дайындық', demo: 'Сұхбат үлгісі', workspace: 'Жаттығу бөлмесі', session: 'Сұхбатыңыз',
     skip: 'Мазмұнға өту', nav: 'Сұхбат бөлімдері', pageLang: 'Интерфейс тілі', sample: 'Көрнекі мысал',
     question: 'Сұрақ', answer: 'Жауап', coaching: 'Кері байланыс', followUp: 'Нақтылау сұрағы',
@@ -92,4 +125,8 @@ export const copy = {
     not_found: 'Бұл сұхбат аккаунтыңызға қолжетімсіз.', out_of_order: 'Ағымдағы сұрақты көру үшін жауаптарды жаңартыңыз.',
     language_conflict: 'Бұл сұхбат басқа тілде басталған.', upload_timeout: 'Жүктеу уақыты аяқталды. Сақталған жауаптарды жаңартып, қайта көріңіз.',
   },
+}
+
+export function scoringRule(text, passScore = 1, maxScore = 2) {
+  return text.scoringRule.replace('{pass}', passScore).replace('{max}', maxScore)
 }

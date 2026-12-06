@@ -22,10 +22,12 @@ def chromium():
 
 def identity(page, site, owner="voice-qa-browser"):
     script = """
+        const signedIn = !sessionStorage.getItem('qa-signed-out');
         window.Clerk = {
-          user: {id: %s}, session: {getToken: async () => %s},
+          user: signedIn ? {id: %s} : null, session: signedIn ? {getToken: async () => %s} : null,
           load: async () => {}, addListener: () => () => {},
-          signOut: () => location.reload(), redirectToSignIn: () => {}
+          signOut: () => { sessionStorage.setItem('qa-signed-out', '1'); location.reload() },
+          redirectToSignIn: () => { sessionStorage.removeItem('qa-signed-out'); location.reload() }
         }
     """ % (json.dumps(owner), json.dumps(site.token(owner)))
     page.route("https://voice-qa.invalid/**", lambda route: route.fulfill(
@@ -119,7 +121,7 @@ def test_vi11_switch_ui_preserves_session_and_language(chromium, fast_site):
         page.goto(fast_site.url + "/en/app/interviews")
         page.get_by_label("Interview language").select_option("kk")
         page.get_by_role("button", name="Start interview").click()
-        question = "Өзіңіз шешкен бір мәселе туралы айтып беріңіз. Не істедіңіз?"
+        question = json.loads((ROOT / "backend/voice_interview/role_questions.json").read_text())["java"]["kk"][0]
         expect(page.get_by_text(question)).to_be_visible()
         session = page.url.split("/")[-1]
         page.get_by_role("link", name="Русский").click()

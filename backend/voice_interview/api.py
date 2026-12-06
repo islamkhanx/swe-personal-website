@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict
 from .auth import current_owner
 from .speech import MAX_BYTES, pcm_samples, transcribe
 from .store import InterviewStore, needs_answer
+from .role_practice import Role
 
 
 class PrivateRoute(APIRoute):
@@ -33,6 +34,7 @@ class NewInterview(BaseModel):
     model_config = ConfigDict(extra="forbid")
     session_id: UUID
     language: Literal["kk", "ru", "en"]
+    role: Role | None = None
 
 
 async def read_audio(request):
@@ -55,7 +57,7 @@ def create_router(dsn, owner_dependency=current_owner, recognizer=transcribe):
 
     @router.post("")
     async def create(data: NewInterview, owner: str = Depends(owner_dependency)):
-        return await store.create(owner, data.session_id, data.language)
+        return await store.create(owner, data.session_id, data.language, data.role)
 
     @router.get("")
     async def history(owner: str = Depends(owner_dependency)):
