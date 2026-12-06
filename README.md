@@ -9,7 +9,7 @@ I’m building this site for **portfolio visitors** who already know me or are d
 
 Both tools will work in Kazakh, Russian and English, including spoken interviews. Running either tool requires sign-in. Each person can reopen their saved storyboards and final assessments. The interview service discards raw audio after processing.
 
-[Requirements and scope](docs/requirements.md) · [Agile backlog](https://linear.app/islamkhanx/project/swe-personal-website-1be25c688f77) · [Repository instructions](AGENTS.md)
+[Requirements and scope](docs/requirements.md) · [Acceptance tests by audience](docs/acceptance-tests.md) · [Agile backlog](https://linear.app/islamkhanx/project/swe-personal-website-1be25c688f77) · [Repository instructions](AGENTS.md)
 
 ## How the project is delivered
 
@@ -17,7 +17,7 @@ Both tools will work in Kazakh, Russian and English, including spoken interviews
 | --- | --- |
 | GitHub | Version the approved scope, requirements, design sources, implementation and public-safe test and release evidence. Link each substantive change to its Linear issue. |
 | Linear | Prioritize work across two iterations. Keep issue status, dependencies, open decisions and the five teacher checkpoints here. Record actual feedback and the change it prompted. |
-| Render | Deploy the website over HTTPS from the reviewed GitHub revision. Verify the hosted public and private journeys, then record the deployed commit, URL, date and limitations. |
+| Render | Deploy the reviewed GitHub revision over HTTPS. Verify that portfolio visitors can explore the work and find contact details, video creators can preview an edit, and interview candidates can get feedback on their answers. Record the deployed commit, URL, date and limitations. |
 
 The course brief is attached to the Linear project as `pasted.md`. Its requirements apply throughout delivery. The owner decides additional features and publication boundaries through Q&A. Record each decision in the requirements document before implementing it.
 
