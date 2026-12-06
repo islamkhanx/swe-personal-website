@@ -108,20 +108,33 @@ These IDs cover the course requirements and the owner’s choices for the person
 
 ## Non-functional requirements
 
-| ID | Quality | How it will be checked |
-| --- | --- | --- |
-| NFR-01 | Responsiveness | On mobile and desktop, check project demos and contact navigation, the storyboard editor and scene preview, and voice interview and feedback controls. Include private profile sharing and long translated labels. Check for clipping, horizontal scrolling and unreachable controls. |
-| NFR-02 | Usability | Observe whether a portfolio visitor can find relevant work and the contact route, a video creator can revise a scene and see the change, and an interview candidate can find feedback about an answer. Include language switching and finding a shared profile. Record where a tester needed help and what was fixed. |
-| NFR-03 | Accessibility | Verify page titles, headings, keyboard navigation, visible focus, labels, text alternatives and the correct page language. For a recorded service demo, supply captions or an equivalent text walkthrough. Include a manual pass. |
-| NFR-04 | Privacy and rights | Check every published personal fact, asset and evidence capture against the content inventory, approval and any required license or consent. |
-| NFR-05 | Security | Require HTTPS and a threat model. Enforce profile ownership and sharing permissions on protected reads and writes. Require an active session to run either service. Test as the owner, recipient, unrelated member and guest, including after sign-out. Check validation and secret handling. |
-| NFR-06 | Performance | Measure the portfolio visitor’s wait for home to load, the creator’s wait for the first editable preview, and the candidate’s waits for the next question and final assessment. Measure sign-in separately. Record the device, network and service state. Agree pass thresholds with the owner. |
-| NFR-07 | Maintainability | Keep content and presentation separate where practical, document setup and commands, and keep editable design sources. Verify a clean checkout can follow the documented build and test steps. |
-| NFR-08 | Language quality | Use UTF-8 and declare the active language. Review terminology and factual parity across translations. Check the descriptions, controls, progress and error messages for both services in all three languages and inspect Kazakh and Cyrillic characters on the hosted site. |
-| NFR-09 | Data durability | Recheck saved profiles, visibility, recipient grants, editable storyboards and final assessments after a service restart or redeploy. Each account must retain the same access to its saved data. |
-| NFR-10 | Interview audio retention | Discard raw interview audio after processing. Verify cleanup of temporary media in the website and service, including failed or abandoned runs, and check that logs and storage contain no raw audio. See AC-08. |
+Each condition applies to a specific function. The [QA register](acceptance-tests.md#quality-checks) describes how to collect evidence from the candidate release.
+
+| ID | Quality | Functional scope | Release condition | Evidence |
+| --- | --- | --- | --- | --- |
+| NFR-01 | Responsive layout | FR-01, FR-06, FR-07, FR-13, FR-14, FR-15, FR-16 | On the supported mobile and desktop browsers, all three audience tasks and profile sharing can be completed in each locale. Zero required controls clipped or unreachable and zero unintended page-wide horizontal scrolling, including with the longest translated labels. | TC-17 |
+| NFR-02 | Usability | FR-01, FR-06, FR-13, FR-14, FR-15, FR-16 | A tester given only the task goal can reach a public demo and the approved contact route, revise a scene and see the edit, locate feedback on their own answer, and find a profile shared with their account. An assisted or incomplete attempt is recorded for a retest. | TC-01, TC-13, TC-16, TC-18 |
+| NFR-03 | Accessibility | FR-01, FR-06, FR-07, FR-14, FR-15, FR-16 | Every interactive control in the tested journeys has an accessible name, keyboard operation and visible focus. Each main page has a meaningful title, heading and language declaration. Each informative image has a text alternative and each recorded public demo has captions or an equivalent walkthrough. | TC-01, TC-19, TC-23 |
+| NFR-04 | Privacy and rights | FR-02, FR-03, FR-04, FR-06, FR-10, FR-16, FR-17 | Every published personal fact, asset and evidence capture has an inventory entry and appropriate approval. External items also have a source and any required license or consent. Zero excluded personal details, credentials or private service outputs appear in the public site, build, repository or public evidence. | TC-14, TC-16, TC-20 |
+| NFR-05 | Access control | FR-09, FR-10, FR-11, FR-12, FR-13, FR-16, FR-17 | The deployed URL uses HTTPS. Only an authenticated account can start a live job. A profile owner and named recipient can read the shared profile. An unrelated account or guest receives no private content from the page, data or direct asset request. A profile share grants no access to saved service outputs. After logout, the next protected request is denied. The threat model covers reads, writes, input validation and secrets. | TC-02, TC-13, TC-14, TC-20 |
+| NFR-06 | Service latency | FR-14, FR-15, FR-17, FR-18 | On the hosted site, the editable storyboard is ready within 20 s, an edit is visible in its preview within 2 s, the next interview question is audible within 3 s, and the saved assessment is visible within 10 s. Measure each interval at the client using the events below. | TC-03, TC-04, TC-05, TC-06, TC-21 |
+| NFR-07 | Maintainability | FR-01 through FR-18 | From a fresh checkout of the candidate revision, a developer or CI runner can build the site and run its documented tests using the declared prerequisites, configuration and commands. The build and tests succeed with zero undocumented manual fixes. The README links the editable design sources. Keep content and presentation separate where practical. | TC-12, TC-22 |
+| NFR-08 | Language quality | FR-07, FR-08, FR-14, FR-15, FR-18 | Across Kazakh, Russian and English, every main page switches to the equivalent topic and declares the selected language. Published content, metadata, controls and tested errors contain zero missing strings, untranslated fallbacks or broken UTF-8 characters. The owner verifies factual parity. Complete a storyboard and spoken interview in each language. | TC-09, TC-10, TC-23 |
+| NFR-09 | Durability and ownership | FR-09, FR-11, FR-12, FR-13, FR-17 | Once a save succeeds, the owner can reopen the same edited scene and final assessment after a fresh sign-in, a service restart and a redeploy. All tested content, ownership, visibility and named grants match their recorded pre-restart values. | TC-07, TC-13, TC-14 |
+| NFR-10 | Raw audio retention | FR-15, FR-17 | After speech processing ends, zero raw interview recordings remain in the website or service’s stored outputs, temporary media or logs. Check completed, failed and abandoned runs. The saved assessment from a completed interview remains available to its owner. | TC-07, TC-08 |
 
 NFR-05 applies to direct requests for protected files as well as to the page that links to them. [OWASP authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+
+### Service latency targets
+
+The owner set these four limits for the live tools. Record elapsed time from the user action to the usable result, including network and queue time within that interval. Use a representative note of roughly 300 words for the generation benchmark. Report each language separately.
+
+| Function | Start event | End event | Limit |
+| --- | --- | --- | --- |
+| Generate a storyboard (FR-14) | Creator submits the note | Generated storyboard is loaded in the editor and its scenes can be edited and previewed | 20 s |
+| Preview a scene edit (FR-14) | Creator commits the scene change | The rendered preview visibly contains that change | 2 s |
+| Advance an interview turn (FR-15) | End of the candidate’s spoken answer | The first speech of the next question is audible to the candidate | 3 s |
+| Finish an interview (FR-15, FR-17) | Candidate finishes the interview | The final assessment is displayed and its save to that account has succeeded | 10 s |
 
 ## Risks and responses
 
@@ -150,7 +163,7 @@ Render documents idle shutdown for free web services and loss of local filesyste
 | Who may edit each profile, visibility granularity and initial visibility | Determines the mutation permissions and what a first-time account publishes. | Scope interview |
 | Which OAuth provider and how an owner selects or removes a recipient | Determines the sign-in and sharing paths to demonstrate. | Scope interview |
 | Which public contact destination, biographical facts and assets may be used | Required subjects can be specified now. The owner supplies or approves their actual content. | Requirements and content inventory |
-| Pass thresholds for page load, storyboard generation, interview turns and the final assessment | Defines how long a visitor should wait at each step. | Non-functional requirements |
+| Benchmark load, percentile and handling of a cold service for the four agreed latency limits | Defines the traffic and service state in which the release must meet NFR-06. | Non-functional requirements |
 
 ## Two-iteration backlog
 
